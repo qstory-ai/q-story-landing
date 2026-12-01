@@ -88,7 +88,8 @@ test('시안 에셋(로고·삽화)이 들어 있고 Pretendard를 쓴다', asyn
     assert.ok(info.size > 5_000, `${asset}가 비어 있지 않아야 한다`);
   }
   assert.match(html, /src="\/assets\/qstory-logo\.png"/);
-  assert.match(html, /pretendard@v1\.3\.9/);
+  assert.match(html, /as="font" type="font\/woff2" crossorigin/);
+  assert.doesNotMatch(html, /href="https:\/\/cdn\.jsdelivr\.net/);
   assert.match(styles, /Pretendard Variable/);
 });
 

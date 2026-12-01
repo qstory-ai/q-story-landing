@@ -1,6 +1,8 @@
 node_modules/
 dist/
 public/assets/responsive/
+src/generated/
+public/fonts/OFL.txt
 .env
 .vercel/
 *.log
