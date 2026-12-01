@@ -6,6 +6,12 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.qstory.ai.kr" }],
+      "destination": "https://qstory.ai.kr/:path*",
+      "permanent": true
+    },
+    {
       "source": "/qr",
       "destination": "/?utm_source=qr&utm_medium=offline&utm_campaign=qr-main",
       "permanent": false
