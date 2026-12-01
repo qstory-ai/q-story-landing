@@ -50,7 +50,16 @@
         ]
       }
     </script>
-    <link rel="preload" href="/assets/hero-tablet-v2.webp" as="image" type="image/webp" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="preload"
+      href="/assets/hero-tablet-v2.webp"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+      imagesrcset="/assets/responsive/hero-tablet-v2-480.webp 480w, /assets/responsive/hero-tablet-v2-960.webp 960w, /assets/responsive/hero-tablet-v2-1440.webp 1440w, /assets/responsive/hero-tablet-v2-1920.webp 1920w, /assets/hero-tablet-v2.webp 2480w"
+      imagesizes="(max-width: 899px) 100vw, (max-width: 1440px) 86.111vw, 1240px"
+    />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
@@ -70,7 +79,7 @@
     <header class="site-header" data-header>
       <div class="header-bar">
         <a class="header-logo" href="#top" aria-label="큐스토리(Q-Story) 홈">
-          <img src="/assets/qstory-logo.png" alt="큐스토리(Q-Story)" width="113" height="38" />
+          <img src="/assets/qstory-logo.png" srcset="/assets/responsive/qstory-logo-128.webp 128w, /assets/responsive/qstory-logo-256.webp 256w, /assets/responsive/qstory-logo-384.webp 384w, /assets/qstory-logo.png 899w" sizes="(max-width: 899px) 96px, 113px" alt="큐스토리(Q-Story)" width="113" height="38" />
         </a>
         <nav class="header-nav" aria-label="주요 메뉴">
           <a href="#about">큐스토리 소개</a>
@@ -111,6 +120,9 @@
             <img
               class="hero-tablet"
               src="/assets/hero-tablet-v2.webp"
+              srcset="/assets/responsive/hero-tablet-v2-480.webp 480w, /assets/responsive/hero-tablet-v2-960.webp 960w, /assets/responsive/hero-tablet-v2-1440.webp 1440w, /assets/responsive/hero-tablet-v2-1920.webp 1920w, /assets/hero-tablet-v2.webp 2480w"
+              sizes="(max-width: 899px) 100vw, (max-width: 1440px) 86.111vw, 1240px"
+              fetchpriority="high"
               alt="태블릿 화면 속 헨젤과 그레텔이 숲길에서 하얀 새를 바라보는 장면"
               width="1240"
               height="650"
@@ -343,7 +355,7 @@
     <footer class="site-footer">
       <div class="stage footer-stage">
         <div class="footer-brand">
-          <img src="/assets/qstory-logo.png" alt="큐스토리(Q-Story)" width="115" height="39" loading="lazy" />
+          <img src="/assets/qstory-logo.png" srcset="/assets/responsive/qstory-logo-128.webp 128w, /assets/responsive/qstory-logo-256.webp 256w, /assets/responsive/qstory-logo-384.webp 384w, /assets/qstory-logo.png 899w" sizes="115px" alt="큐스토리(Q-Story)" width="115" height="39" loading="lazy" />
           <p>아이의 호기심이 멈추지 않도록</p>
         </div>
         <div class="footer-col footer-company">

@@ -21,6 +21,8 @@ npm test
 npm run build
 ```
 
+`dev`와 `build` 실행 전 원본 표지 이미지·로고에서 화면 크기별 WebP를 자동 생성한다. 생성 위치는 `public/assets/responsive/`이며 Git에는 원본과 생성 스크립트만 보관한다. 원본을 바꾸면 `npm run images:build`로 다시 생성한다. 홈 이미지의 `srcset`·`sizes`와 preload의 `imagesrcset`·`imagesizes`는 서로 일치하도록 유지한다.
+
 ## Vercel
 
 - Root Directory: `.`

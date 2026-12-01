@@ -16,16 +16,16 @@
   --neutral-300: #d6cedf;
   --neutral-400: #b5abbf;
   --neutral-500: #94889f;
-  --neutral-600: #766b80;
+  --neutral-600: #706578;
   --neutral-700: #5a5062;
   --neutral-800: #3f3846;
   --neutral-900: #27222d;
   --sky-500: #5eb6f6;
-  --sky-700: #2f7cb0;
+  --sky-700: #246a9b;
   --pink-500: #ff6685;
   --pink-700: #bc3857;
   --green-500: #7bd9a6;
-  --green-700: #45996c;
+  --green-700: #286b43;
   --red: #fa5252;
   --ivory: #fffdf8;
   --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -130,17 +130,17 @@ button {
 }
 
 .lead--muted {
-  color: var(--neutral-500);
+  color: var(--neutral-600);
 }
 
 .note {
   font-size: 14px;
   line-height: 20px;
-  color: var(--neutral-500);
+  color: var(--neutral-600);
 }
 
 .note--light {
-  color: var(--neutral-300);
+  color: var(--purple-50);
 }
 
 .note--xs {
@@ -393,7 +393,7 @@ button {
   font-size: 24px;
   line-height: 34px;
   font-weight: 600;
-  color: var(--neutral-500);
+  color: var(--neutral-600);
 }
 
 .hero-visual {
@@ -476,7 +476,7 @@ button {
   font-size: 18px;
   line-height: 24px;
   font-weight: 500;
-  color: var(--neutral-500);
+  color: var(--neutral-600);
 }
 
 .about-note {
@@ -720,7 +720,7 @@ button {
   font-size: 18px;
   line-height: 24px;
   font-weight: 500;
-  color: var(--neutral-500);
+  color: var(--neutral-600);
 }
 
 .moment-card img {
@@ -1096,7 +1096,7 @@ button {
   font-size: 16px;
   line-height: 24px;
   font-weight: 500;
-  color: var(--neutral-500);
+  color: var(--neutral-600);
 }
 
 /* ---- 9. 함께하기 ---- */
@@ -1145,7 +1145,7 @@ button {
   font-size: 18px;
   line-height: 24px;
   font-weight: 500;
-  color: var(--neutral-500);
+  color: var(--neutral-600);
 }
 
 .together-card--pink { left: 120px; background: #fff2f5; border-color: var(--pink-500); }
@@ -1179,7 +1179,7 @@ button {
   font-size: 24px;
   line-height: 30px;
   font-weight: 500;
-  color: var(--purple-400);
+  color: var(--purple-500);
   white-space: nowrap;
 }
 
@@ -1297,7 +1297,7 @@ button {
   background: none;
   font-size: 14px;
   line-height: 20px;
-  color: var(--neutral-500);
+  color: var(--neutral-600);
 }
 
 .footer-legal-note {
@@ -1319,7 +1319,7 @@ button {
   margin-top: 25px;
   font-size: 14px;
   line-height: 20px;
-  color: var(--neutral-500);
+  color: var(--neutral-600);
 }
 
 .copy-toast {
@@ -1431,7 +1431,7 @@ button {
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: var(--neutral-400);
+  color: var(--neutral-600);
 }
 
 .field input:focus,
@@ -1530,7 +1530,7 @@ button {
   font-size: 18px;
   line-height: 24px;
   font-weight: 500;
-  color: var(--neutral-400);
+  color: var(--neutral-600);
   cursor: pointer;
 }
 
@@ -1549,7 +1549,7 @@ button {
   margin-top: 10px;
   font-size: 12px;
   line-height: 18px;
-  color: var(--neutral-500);
+  color: var(--neutral-600);
 }
 
 .partner-submit {

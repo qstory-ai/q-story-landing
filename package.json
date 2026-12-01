@@ -4,13 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "images:build": "node scripts/build-responsive-images.mjs",
+    "predev": "npm run images:build",
     "dev": "vite",
+    "prebuild": "npm run images:build",
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test tests/landing.test.mjs tests/motion.test.mjs"
   },
   "devDependencies": {
     "jsdom": "^25.0.1",
+    "sharp": "0.35.6",
     "vite": "^7.1.7"
   }
 }
