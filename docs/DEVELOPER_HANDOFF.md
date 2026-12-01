@@ -78,3 +78,24 @@ npm run build
 ## 7. 롤백
 
 이전이 완료될 때까지 기존 Vercel 프로젝트 `qstory-beta-landing`은 삭제하지 않는다. 새 배포에 문제가 있으면 도메인을 기존 정상 배포로 다시 연결한다. 도메인 등록업체의 DNS 레코드나 네임서버는 이 Vercel 프로젝트 이전 작업에서 삭제·변경하지 않는다.
+
+## 8. 검색 노출 운영
+
+- 공식 대표 주소는 `https://qstory.ai.kr/`이다. `www.qstory.ai.kr` 요청은 경로와 유입 쿼리를 유지해 대표 도메인으로 308 이동한다. 기존 `/qr`의 307과 UTM 규칙은 유지한다.
+- 홈과 협업 문의 페이지는 각자의 canonical URL을 가진다. 주소에 UTM이나 세션 값이 있어도 canonical에는 포함하지 않는다.
+- 한글 이름 `큐스토리`와 영문 이름 `Q-Story`를 제목·본문·로고 대체 텍스트에 함께 사용한다. 홈의 `WebSite`·`Organization` JSON-LD는 실제 브랜드명, 연락처, 공식 인스타그램을 설명한다.
+- `public/robots.txt`는 크롤링을 허용하고 `https://qstory.ai.kr/sitemap.xml`을 안내한다. 사이트맵에는 공개 페이지 `/`와 `/partner`만 포함한다. 새 공개 페이지를 추가할 때 canonical과 사이트맵을 함께 갱신한다. QR·UTM·앱 로그인 URL은 넣지 않는다.
+- 메타 정보와 구조화 데이터는 정적 HTML에 포함한다. 검색엔진이 자바스크립트를 실행해야만 읽을 수 있는 방식으로 옮기지 않는다.
+
+### Search Console에서 확인할 항목
+
+아래 항목은 사이트 소유 권한이 있는 Google 계정에서 진행한다. 코드 배포만으로 Search Console 등록이나 색인 생성 요청이 완료되지는 않는다.
+
+1. [Google Search Console](https://search.google.com/search-console)에 `qstory.ai.kr` 도메인 속성이 있는지 확인한다. 없다면 등록 후 안내받은 DNS TXT로 소유권을 확인한다. 또는 `https://qstory.ai.kr/` URL 접두어 속성을 사용하고 제공된 HTML 파일/메타 태그로 확인한다. 확인 값은 Google이 발급한 실제 값만 사용한다.
+2. Sitemaps에서 `https://qstory.ai.kr/sitemap.xml`을 제출하고 처리 결과를 확인한다. robots.txt를 통한 발견은 가능하지만 Search Console 제출 상태와는 별개다.
+3. URL 검사에서 홈과 `/partner`의 실제 URL을 테스트하고 색인 생성을 요청한다. Google이 선택한 대표 URL도 확인한다.
+4. 실적에서 `큐스토리`, `Q-Story`, `QStory` 검색어의 노출·클릭과 공식 도메인 유입을 확인한다. 제목·사이트 이름과 순위 반영 시점은 Google의 재수집·색인 처리에 따라 달라진다.
+
+배포 후 홈·협업 문의·robots·사이트맵·공유 이미지가 200인지, www의 경로/쿼리 보존과 QR의 307이 유지되는지 확인한다. 존재하지 않는 경로는 404를 반환해야 한다.
+
+참고: [Google 사이트 이름](https://developers.google.com/search/docs/appearance/site-names), [제목 링크](https://developers.google.com/search/docs/appearance/title-link), [대표 URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [사이트맵 제출](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).

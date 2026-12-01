@@ -73,7 +73,7 @@ test('문의 메일은 선택 가능한 글자와 복사 버튼으로 보인다'
 
 test('대표 QR 주소를 랜딩 홈으로 임시 리다이렉트한다', async () => {
   const vercelConfig = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'));
-  assert.deepEqual(vercelConfig.redirects, [
+  assert.deepEqual(vercelConfig.redirects.filter((rule) => rule.source === '/qr'), [
     {
       source: '/qr',
       destination: '/?utm_source=qr&utm_medium=offline&utm_campaign=qr-main',
