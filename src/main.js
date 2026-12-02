@@ -33,9 +33,11 @@ function autoplay(root, next, ms) {
   let hovering = false;
   let focused = false;
   let userPaused = false;
-  root.addEventListener('mouseenter', () => (hovering = true));
-  root.addEventListener('mouseleave', () => (hovering = false));
-  root.addEventListener('focusin', (event) => (focused = event.target !== toggle));
+  // 마우스일 때만 멈춘다. 터치 화면은 탭하면 mouseenter만 오고 mouseleave가 오지 않아서 한 번 누르면 영영 멈췄다(QA 12-02).
+  root.addEventListener('pointerenter', (event) => (hovering = event.pointerType === 'mouse'));
+  root.addEventListener('pointerleave', () => (hovering = false));
+  // 키보드 초점일 때만 멈춘다. 휴대폰에서 점을 탭하면 버튼에 초점이 남아 자동 넘김이 멈춰 버렸다.
+  root.addEventListener('focusin', (event) => (focused = event.target !== toggle && event.target.matches?.(':focus-visible') === true));
   root.addEventListener('focusout', () => (focused = false));
   toggle?.addEventListener('click', () => {
     userPaused = !userPaused;
