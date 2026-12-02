@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { faqData, mobileHeader, mobileSections } from './mobile.mjs';
+import { mobileHeroSizes, mobileSrcset } from '../responsive-images.mjs';
 
 const [outDir, landingDir] = process.argv.slice(2).map((p) => path.resolve(p));
 const require = createRequire(path.join(landingDir, 'package.json'));
@@ -115,8 +116,13 @@ const PARTNERS = {
 };
 const outLink = (href, name) => ({ href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${name} 자세히 보기(새 창)` });
 const researchLinks = (root) => {
-  retag(node(root, '1332:1765'), 'a', outLink(PARTNERS.meso, '연세대학교 아동가족학회 MESO'));
-  retag(node(root, '1332:1770'), 'a', outLink(PARTNERS.lab, '연세대학교 발달심리 연구실'));
+  for (const [id, href, label] of [
+    ['1332:1765', PARTNERS.meso, '연세대학교 아동가족학회 MESO'],
+    ['1332:1770', PARTNERS.lab, '연세대학교 발달심리 연구실'],
+  ]) {
+    const link = retag(node(root, id), 'a', outLink(href, label));
+    link.insertAdjacentHTML('afterbegin', `<span class="sr-only">${label} </span>`);
+  }
 };
 
 const plain = (id, h, { secId, heading, label, mobile, tweak } = {}) => {
@@ -294,16 +300,14 @@ const html = `<!doctype html>
       }
     </script>
     <link rel="preload" href="/assets/figma/hero1/0af1a.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
-    <link rel="preload" href="/assets/mobile/hero.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
-    <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@800&display=swap" />
+    <link rel="preload" href="/assets/mobile/hero.webp" as="image" type="image/webp" media="(max-width: 767px)" imagesrcset="${mobileSrcset('hero')}" imagesizes="${mobileHeroSizes}" fetchpriority="high" />
+    <link rel="preload" href="/src/generated/round-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/generated/round-extrabold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/landing.css" />
     <link rel="stylesheet" href="/src/mobile.css" />
     <script>
       // 시안(1440px)을 화면 폭에 맞춰 줄인다. 첫 화면이 튀지 않게 그리기 전에 정한다.
-      document.documentElement.style.setProperty('--z', String(Math.min(1, window.innerWidth / 1440)));
+      document.documentElement.style.setProperty('--z', String(window.innerWidth < 768 ? 1 : (window.innerWidth * 0.8) / 1440));
     </script>
     <script type="module" src="/src/main.js"></script>
   </head>

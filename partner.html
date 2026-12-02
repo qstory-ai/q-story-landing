@@ -20,13 +20,14 @@
     <meta name="twitter:card" content="summary_large_image" />
     <title>교육기관·콘텐츠 협업 문의 | 큐스토리(Q-Story)</title>
     <link rel="icon" href="/assets/qstory-icon.png" type="image/png" />
-    <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin />
     <!-- 머리글은 랜딩과 같은 시안 메뉴 막대를 쓴다(landing.css·mobile.css). 이 화면 본문은 partner.css. -->
+    <link rel="preload" href="/src/generated/round-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/generated/round-extrabold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/landing.css" />
     <link rel="stylesheet" href="/src/mobile.css" />
     <link rel="stylesheet" href="/src/partner.css" />
     <script>
-      document.documentElement.style.setProperty('--z', String(Math.min(1, window.innerWidth / 1440)));
+      document.documentElement.style.setProperty('--z', String(window.innerWidth < 768 ? 1 : (window.innerWidth * 0.8) / 1440));
     </script>
     <script type="module" src="/src/partner.js"></script>
   </head>
@@ -37,7 +38,7 @@
     <header class="site-header" data-header>
       <div class="header-bar"><div class="art fig" style="--h:84px"><div class="n-1332-1835"><a class="n-1332-1836" href="/" aria-label="Q-Story 홈"><div class="n-1332-1836-a8"><img alt="Q-Story" class="n-1332-1836-a8-a9" src="/assets/figma/hero1/fb6f9.svg"></div></a><nav class="n-1332-1848 header-nav" aria-label="주요 메뉴"><a class="n-1332-1849" href="/#about">Q-story 소개</a><a class="n-1332-1850" href="/#how">이용방법</a><a class="n-1332-1852" href="/#faq">자주 묻는 질문</a><a class="n-1332-1851" href="/#together" aria-current="page">함께하기</a></nav><div class="n-1332-1853"><a class="header-login" data-app-login="" data-cta-location="partner-header-login" href="https://demo.qstory.ai.kr/login">로그인/회원가입</a><a class="n-1332-1854" href="/#start" data-player-link="" data-cta-location="partner-header"><p class="n-I1332-1854_9-413">무료 체험하기</p></a><button class="n-1332-1855" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button=""><div class="n-1332-1856"></div><div class="n-1332-1857"></div><div class="n-1332-1858"></div></button></div></div></div></div>
       <div class="m m-bar">
-        <a class="m-logo" href="/" aria-label="Q-Story 홈"><picture><source media="(min-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="/assets/figma/hero1/fb6f9.svg" alt="Q-Story" width="112" height="40" decoding="async"></picture></a>
+        <a class="m-logo" href="/" aria-label="Q-Story 홈"><picture><source media="(min-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="/assets/figma/hero1/fb6f9.svg" alt="Q-Story" width="112" height="40" loading="eager" decoding="async" fetchpriority="high"></picture></a>
         <a class="m-bar-login" data-app-login data-cta-location="partner-header-mobile-login" href="https://demo.qstory.ai.kr/login">로그인</a>
         <a class="m-bar-cta" href="/#start" data-player-link data-cta-location="partner-header-mobile">무료 체험</a>
         <button type="button" class="m-menu-button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>

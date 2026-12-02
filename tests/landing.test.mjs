@@ -96,9 +96,12 @@ test('시안 에셋은 모두 로컬 파일이고 글꼴은 나눔스퀘어라�
     const info = await stat(new URL(`public${src}`, root));
     assert.ok(info.size > 0, `${src}가 비어 있지 않아야 한다`);
   }
-  for (const weight of ['400', '700', '800']) assert.match(landingCss, new RegExp(`font-weight: ${weight};`));
-  assert.match(landingCss, /NanumSquareRoundEB\.woff2/);
-  assert.match(html, /family=Nanum\+Gothic:wght@800/);
+  const fontBuild = await readFile(new URL('scripts/build-fonts.mjs', root), 'utf8');
+  assert.match(fontBuild, /QStory Round/);
+  assert.match(fontBuild, /NanumSquareRound/);
+  assert.match(landingCss, /generated\/fonts\.css/);
+  assert.match(await readFile(new URL('src/figma.css', root), 'utf8'), /QStory Gothic/);
+  assert.doesNotMatch(html, /fonts\.googleapis\.com/);
   assert.doesNotMatch(html, /pretendard/i);
 });
 
@@ -218,7 +221,10 @@ test('그림은 WebP와 지연 로딩으로 받는다', async () => {
   const body = html.slice(html.indexOf('<main'));
   const imgs = body.match(/<img[^>]*>/g) ?? [];
   assert.ok(imgs.length > 40);
-  imgs.forEach((tag) => assert.match(tag, /loading="lazy" decoding="async"/, tag.slice(0, 80)));
+  imgs.forEach((tag) => assert.match(tag, /loading="(?:lazy|eager)" decoding="async"/, tag.slice(0, 80)));
+  const eager = imgs.filter((tag) => tag.includes('loading="eager"'));
+  assert.equal(eager.length, 1, '첫 화면의 주 이미지만 먼저 받는다');
+  assert.match(eager[0], /fetchpriority="high"/);
   imgs.forEach((tag) => assert.equal((tag.match(/\sloading=/g) ?? []).length, 1, tag.slice(0, 80)));
   // 모바일 그림은 768px 이상에서 빈 GIF를 고르게 해 데스크톱에서 받지 않는다.
   const mobileImgs = body.match(/<img[^>]*src="\/assets\/mobile\/[^>]*>/g) ?? [];

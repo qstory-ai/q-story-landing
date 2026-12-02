@@ -23,7 +23,7 @@ npm run build
 
 `dev`와 `build` 실행 전 원본 표지 이미지·로고에서 화면 크기별 WebP를 자동 생성한다. 생성 위치는 `public/assets/responsive/`이며 Git에는 원본과 생성 스크립트만 보관한다. 원본을 바꾸면 `npm run images:build`로 다시 생성한다. 홈 이미지의 `srcset`·`sizes`와 preload의 `imagesrcset`·`imagesizes`는 서로 일치하도록 유지한다.
 
-글꼴도 `dev`·`build` 전에 `fonts:build`로 생성한다. HTML·JS·CSS에 사용된 글자만 동일 도메인의 WOFF2 한 개로 먼저 제공하며, 문의 폼에 다른 글자를 입력하면 기존 Pretendard 글꼴 조각을 필요한 만큼 불러온다. 원본·라이선스·생성 방식은 `resources/fonts/README.md`를 참고한다.
+글꼴도 `dev`·`build` 전에 `fonts:build`로 생성한다. 현재 시안의 나눔스퀘어라운드·나눔고딕에서 HTML·JS·CSS에 사용된 글자만 WOFF2로 만들고, 주로 쓰는 두 굵기를 동일 도메인에서 먼저 제공한다. 문의 폼에 다른 글자를 입력할 때만 원본 글꼴을 불러온다. 모바일 이미지 7종도 화면 크기에 맞는 WebP를 생성한다. 원본·라이선스·생성 방식은 `resources/fonts/README.md`를 참고한다.
 
 ## Vercel
 

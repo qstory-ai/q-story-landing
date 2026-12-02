@@ -6,27 +6,15 @@
   협업 문의 화면(partner.html)도 이 파일과 mobile.css로 같은 머리글을 쓰고, 본문은 partner.css에 있다.
 */
 @import './figma.css';
+@import './generated/fonts.css';
 
-/* 나눔스퀘어라운드: 네이버 배포 CSS는 굵기마다 이름(…B, …EB)을 따로 써서, 한 이름에 굵기 셋을 묶어 다시 선언한다. */
-@font-face {
-  font-family: 'NanumSquareRound';
-  font-weight: 400;
-  font-display: swap;
-  src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundR.woff2) format('woff2');
-}
-
-@font-face {
-  font-family: 'NanumSquareRound';
-  font-weight: 700;
-  font-display: swap;
-  src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundB.woff2) format('woff2');
-}
-
-@font-face {
-  font-family: 'NanumSquareRound';
-  font-weight: 800;
-  font-display: swap;
-  src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundEB.woff2) format('woff2');
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 :root {
@@ -56,7 +44,7 @@ body {
   margin: 0;
   background: #fff;
   color: var(--ink);
-  font-family: 'NanumSquareRound', sans-serif;
+  font-family: 'QStory Round', 'NanumSquareRound', sans-serif;
   font-weight: 700;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -71,7 +59,7 @@ body {
 
 :where(.fig) {
   line-height: 1.5;
-  font-family: 'NanumSquareRound', sans-serif;
+  font-family: 'QStory Round', 'NanumSquareRound', sans-serif;
 }
 
 /* 한글은 어절 단위로 줄을 바꾼다(디자인시스템 줄바꿈 규칙). 시안 변환값 word-break: break-word는 글자 중간에서도 끊는다. */
@@ -240,7 +228,7 @@ body {
   border: 1.5px solid var(--purple);
   border-radius: 999px;
   color: var(--purple);
-  font-family: 'NanumSquareRound', sans-serif;
+  font-family: 'QStory Round', 'NanumSquareRound', sans-serif;
   font-size: 16px;
   font-weight: 800;
   line-height: 24px;

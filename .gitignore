@@ -3,6 +3,7 @@ dist/
 public/assets/responsive/
 src/generated/
 public/fonts/OFL.txt
+public/fonts/Nanum-OFL.txt
 .env
 .vercel/
 *.log

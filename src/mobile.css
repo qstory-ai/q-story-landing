@@ -106,6 +106,7 @@
 }
 
 .m-chip--orange {
+  color: var(--ink);
   background: var(--orange);
 }
 
@@ -148,7 +149,7 @@
 }
 
 .m-em--orange {
-  color: var(--orange);
+  color: #b44705;
 }
 
 .m-em--blue {
@@ -429,6 +430,14 @@
   color: rgba(255, 255, 255, 0.9);
 }
 
+/* Pink and green backgrounds need dark text to remain readable. */
+.m-hero-slide[data-m-slide='1'] .m-title,
+.m-hero-slide[data-m-slide='1'] .m-sub,
+.m-hero-slide[data-m-slide='2'] .m-title,
+.m-hero-slide[data-m-slide='2'] .m-sub {
+  color: var(--ink);
+}
+
 .m-hero .m-btn {
   margin-top: var(--sp-4);
 }
@@ -469,12 +478,12 @@
 }
 
 .m-chip--hero-pink {
-  color: #ff6685;
+  color: #9c2448;
   background: #ffe0e8;
 }
 
 .m-chip--hero-green {
-  color: #5fbe8a;
+  color: #236541;
   background: #dcf7e8;
 }
 
@@ -689,11 +698,11 @@
 }
 
 .m-point .m-card-title {
-  color: #fff;
+  color: var(--ink);
 }
 
 .m-point.is-open .m-card-title {
-  color: var(--orange);
+  color: #b44705;
 }
 
 /* 누를 영역은 항목 줄 전체(높이 56px). */
@@ -949,7 +958,7 @@
   gap: var(--sp-1) var(--sp-4);
   font-size: 14px;
   line-height: 22px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .m-foot-group a {
@@ -985,7 +994,7 @@
 .m-copy {
   font-size: 12px; /* Caption */
   line-height: 18px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.95);
 }
 
 /* ---- 새 시안(1401:1381)에서 더한 부품 ---- */
