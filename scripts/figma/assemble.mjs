@@ -250,6 +250,7 @@ const html = `<!doctype html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#7550d3" />
     <meta name="google-site-verification" content="izJaBQ-itL7yJEHVC8X6aEsfW_dO1H7CrOh0iZlty-k" />
+    <meta name="naver-site-verification" content="6b6799a44fcb1a6511288230f34c55568d38e7da" />
     <meta name="description" content="${DESCRIPTION}" />
     <link rel="canonical" href="https://qstory.ai.kr/" />
     <meta property="og:type" content="website" />
