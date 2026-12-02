@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-`VITE_PLAYER_URL`을 실제 헨젤과 그레텔 서비스 주소로 바꾼다. 값이 없거나 올바른 `http(s)` 주소가 아니면 체험 버튼은 이동하지 않고 준비 중 안내를 보여 준다.
+무료 체험 버튼은 `VITE_APP_URL`(비우면 https://demo.qstory.ai.kr) 뒤에 `/stories/SLEEP/before`를 붙인 주소로 간다. 회원가입 없이 《나 대신 좀 자 줘!》 읽기 전 활동부터 시작한다.
 
 ## 검사와 빌드
 

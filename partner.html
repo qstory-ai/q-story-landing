@@ -20,9 +20,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <title>교육기관·콘텐츠 협업 문의 | 큐스토리(Q-Story)</title>
     <link rel="icon" href="/assets/qstory-icon.png" type="image/png" />
-    <link rel="preload" href="/src/generated/qstory-ui.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/src/generated/fonts.css" />
-    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin />
+    <!-- 머리글은 랜딩과 같은 시안 메뉴 막대를 쓴다(landing.css·mobile.css). 이 화면 본문은 partner.css. -->
+    <link rel="stylesheet" href="/src/landing.css" />
+    <link rel="stylesheet" href="/src/mobile.css" />
+    <link rel="stylesheet" href="/src/partner.css" />
     <script>
       document.documentElement.style.setProperty('--z', String(Math.min(1, window.innerWidth / 1440)));
     </script>
@@ -31,116 +33,136 @@
   <body class="partner-page">
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
+    <!-- figma-header -->
     <header class="site-header" data-header>
-      <div class="header-bar">
-        <a class="header-logo" href="/" aria-label="큐스토리(Q-Story) 홈">
-          <img src="/assets/qstory-logo.png" srcset="/assets/responsive/qstory-logo-128.webp 128w, /assets/responsive/qstory-logo-256.webp 256w, /assets/responsive/qstory-logo-384.webp 384w, /assets/qstory-logo.png 899w" sizes="(max-width: 899px) 96px, 113px" alt="큐스토리(Q-Story)" width="113" height="38" />
-        </a>
-        <nav class="header-nav" aria-label="주요 메뉴">
-          <a href="/#about">큐스토리 소개</a>
-          <a href="/#how">이용방법</a>
-          <a href="/#faq">자주 묻는 질문</a>
-          <a href="/#together" aria-current="page">함께하기</a>
-        </nav>
-        <div class="header-actions">
-          <a class="btn-outline-sm" data-app-login data-cta-location="partner-login" href="https://demo.qstory.ai.kr/login">로그인/회원가입</a>
-          <a class="btn-fill-sm" data-player-link data-cta-location="partner-header" href="/#start">무료로 체험하기</a>
-          <button class="menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>
-            <svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 1.5h20M1 8h20M1 14.5h20" /></svg>
-          </button>
-        </div>
+      <div class="header-bar"><div class="art fig" style="--h:84px"><div class="n-1332-1835"><a class="n-1332-1836" href="/" aria-label="Q-Story 홈"><div class="n-1332-1836-a8"><img alt="Q-Story" class="n-1332-1836-a8-a9" src="/assets/figma/hero1/fb6f9.svg"></div></a><nav class="n-1332-1848 header-nav" aria-label="주요 메뉴"><a class="n-1332-1849" href="/#about">Q-story 소개</a><a class="n-1332-1850" href="/#how">이용방법</a><a class="n-1332-1852" href="/#faq">자주 묻는 질문</a><a class="n-1332-1851" href="/#together" aria-current="page">함께하기</a></nav><div class="n-1332-1853"><a class="header-login" data-app-login="" data-cta-location="partner-header-login" href="https://demo.qstory.ai.kr/login">로그인/회원가입</a><a class="n-1332-1854" href="/#start" data-player-link="" data-cta-location="partner-header"><p class="n-I1332-1854_9-413">무료 체험하기</p></a><button class="n-1332-1855" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button=""><div class="n-1332-1856"></div><div class="n-1332-1857"></div><div class="n-1332-1858"></div></button></div></div></div></div>
+      <div class="m m-bar">
+        <a class="m-logo" href="/" aria-label="Q-Story 홈"><picture><source media="(min-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="/assets/figma/hero1/fb6f9.svg" alt="Q-Story" width="112" height="40" decoding="async"></picture></a>
+        <a class="m-bar-login" data-app-login data-cta-location="partner-header-mobile-login" href="https://demo.qstory.ai.kr/login">로그인</a>
+        <a class="m-bar-cta" href="/#start" data-player-link data-cta-location="partner-header-mobile">무료 체험</a>
+        <button type="button" class="m-menu-button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+          <span aria-hidden="true"></span>
+        </button>
       </div>
       <div class="site-menu" id="site-menu" hidden data-menu>
         <nav aria-label="전체 메뉴">
-          <a href="/#about">큐스토리 소개</a>
+          <a href="/#about">Q-Story 소개</a>
           <a href="/#how">이용방법</a>
           <a href="/#faq">자주 묻는 질문</a>
-          <a href="/#together">함께하기</a>
+          <a href="/#together" aria-current="page">함께하기</a>
+          <a href="/partner" data-partner-link data-cta-location="partner-menu-partner">협업 문의하기</a>
         </nav>
         <div class="site-menu-actions">
-          <a class="btn-outline-sm" data-app-login data-cta-location="partner-menu-login" href="https://demo.qstory.ai.kr/login">로그인/회원가입</a>
-          <a class="btn-fill-sm" data-player-link data-cta-location="partner-menu" href="/#start">무료로 체험하기</a>
+          <a class="menu-login" data-app-login data-cta-location="partner-menu-login" href="https://demo.qstory.ai.kr/login">로그인/회원가입</a>
+          <a class="menu-start" data-player-link data-cta-location="partner-menu" href="/#start">무료로 체험하기</a>
         </div>
       </div>
     </header>
+    <!-- /figma-header -->
 
+    <!-- Figma 1410:119 협업 문의(입력 1408:401, 접수 1404:246, 오류 1404:280) -->
     <main id="main" class="partner-main">
       <section class="partner" aria-labelledby="partner-title" data-partner-view="form">
-        <h1 id="partner-title" class="partner-title">큐스토리와 함께하기</h1>
-        <p class="partner-lead">아이들의 질문과 상상이 더 넓은 세상으로 이어질 수 있도록, 큐스토리(Q-Story)는 다양한 파트너와의 협업을 기다립니다.</p>
+        <h1 id="partner-title" class="partner-title">Q-story와 <em>함께</em> 만들어가요</h1>
+        <p class="partner-lead">아이들의 질문과 상상이 더 넓은 세상으로 이어질 수 있도록, <br />교육기관·출판사·창작자 여러분의 협업 제안을 기다립니다.</p>
 
         <form class="partner-form" data-partner-form novalidate>
-          <fieldset class="field field--chips">
-            <legend>문의유형<em aria-hidden="true">*</em></legend>
-            <div class="chips">
-              <label class="chip-option"><input type="radio" name="role" value="ORGANIZATION" checked /><span>교육기관</span></label>
-              <label class="chip-option"><input type="radio" name="role" value="PUBLISHER" /><span>콘텐츠</span></label>
-              <label class="chip-option"><input type="radio" name="role" value="OTHER" /><span>기타</span></label>
-            </div>
-          </fieldset>
+          <div class="partner-card">
+            <fieldset class="field">
+              <legend class="field-label">문의 유형<em aria-hidden="true">*</em></legend>
+              <div class="type-options">
+                <label class="type-option">
+                  <input type="radio" name="role" value="ORGANIZATION" checked />
+                  <img src="/assets/figma/together/486a0.webp" alt="" width="60" height="60" />
+                  <span class="type-text"><strong>교육기관</strong><small>유치원·학원·방과후 수업</small></span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="role" value="PUBLISHER" />
+                  <img src="/assets/figma/together/7b0df.webp" alt="" width="60" height="60" />
+                  <span class="type-text"><strong>출판사 · 창작자</strong><small>원작의 상호작용 동화화</small></span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="role" value="OTHER" />
+                  <img src="/assets/figma/think/eaf8f.webp" alt="" width="60" height="60" />
+                  <span class="type-text"><strong>기타</strong><small>그 밖의 협업 제안</small></span>
+                </label>
+              </div>
+            </fieldset>
 
-          <div class="field">
-            <label for="pf-name">성함<em aria-hidden="true">*</em></label>
-            <input id="pf-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="담당자 성함" required />
-            <p class="field-error" id="pf-name-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="pf-affiliation">소속 기관/기업명<em aria-hidden="true">*</em></label>
-            <input id="pf-affiliation" name="affiliation" type="text" autocomplete="organization" maxlength="100" placeholder="기관 또는 기업명" required />
-            <p class="field-error" id="pf-affiliation-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="pf-job">직급/역할</label>
-            <input id="pf-job" name="jobTitle" type="text" autocomplete="organization-title" maxlength="60" placeholder="직급 또는 담당 역할 (대표, 팀장, 교사, 콘텐츠 담당자 등)" />
-            <p class="field-error" id="pf-job-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="pf-phone">전화번호</label>
-            <input id="pf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" />
-            <p class="field-error" id="pf-phone-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="pf-email">이메일<em aria-hidden="true">*</em></label>
-            <input id="pf-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="example@company.com" required />
-            <p class="field-error" id="pf-email-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="pf-message">문의 내용<em aria-hidden="true">*</em></label>
-            <textarea id="pf-message" name="message" maxlength="2000" rows="4" placeholder="어떤 협업을 생각하고 계신가요?" required></textarea>
-            <p class="field-error" id="pf-message-error" hidden></p>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="pf-name">성함<em aria-hidden="true">*</em></label>
+                <input id="pf-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="담당자 성함" required />
+                <p class="field-error" id="pf-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="pf-affiliation">소속 기관 / 기업명<em aria-hidden="true">*</em></label>
+                <input id="pf-affiliation" name="affiliation" type="text" autocomplete="organization" maxlength="100" placeholder="기관 또는 기업명" required />
+                <p class="field-error" id="pf-affiliation-error" hidden></p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="pf-job">직급 / 역할</label>
+                <input id="pf-job" name="jobTitle" type="text" autocomplete="organization-title" maxlength="60" placeholder="대표, 팀장, 교사, 콘텐츠 담당자 등" />
+                <p class="field-error" id="pf-job-error" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="pf-phone">전화번호</label>
+                <input id="pf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" />
+                <p class="field-error" id="pf-phone-error" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="pf-email">이메일<em aria-hidden="true">*</em></label>
+              <input id="pf-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="example@company.com" required />
+              <p class="field-error" id="pf-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field-label" for="pf-message">문의 내용<em aria-hidden="true">*</em></label>
+              <div class="textarea-box">
+                <textarea id="pf-message" name="message" maxlength="1000" rows="5" placeholder="어떤 협업을 생각하고 계신가요? 기관 규모, 대상 연령, 원하는 일정 등을 적어주시면 더 정확히 안내드릴게요." required></textarea>
+                <span class="counter" aria-live="polite" data-counter>0 / 1000</span>
+              </div>
+              <p class="field-error" id="pf-message-error" hidden></p>
+            </div>
           </div>
 
           <div class="consent">
-            <label class="consent-check">
-              <input type="checkbox" name="consent" required />
-              <span>개인정보 수집 및 이용에 동의합니다.<em aria-hidden="true">*</em></span>
-            </label>
-            <p class="consent-detail">수집 항목: 성함, 소속, 직급/역할·전화번호(선택), 이메일, 문의 내용 · 목적: 협업 문의 답변과 협의 · 보관: 수집일로부터 1년 뒤 파기. 동의하지 않으면 문의를 보낼 수 없어요.</p>
+            <div class="consent-row">
+              <label class="consent-check">
+                <input type="checkbox" name="consent" required />
+                <span>개인정보 수집 및 이용에 동의합니다. <em>(필수)</em></span>
+              </label>
+              <button class="consent-more" type="button" aria-expanded="false" aria-controls="pf-consent-detail" data-consent-toggle>내용 보기</button>
+            </div>
+            <p class="consent-detail" id="pf-consent-detail" hidden>수집 항목: 성함, 소속, 직급/역할·전화번호(선택), 이메일, 문의 내용 · 목적: 협업 문의 답변과 협의 · 보관: 수집일로부터 1년 뒤 파기. 동의하지 않으면 문의를 보낼 수 없어요.</p>
             <p class="field-error field-error--center" id="pf-consent-error" hidden></p>
           </div>
 
-          <button class="btn-cta partner-submit" type="submit" data-partner-submit>
-            문의 보내기
-            <svg class="arrow" viewBox="0 0 12 10" aria-hidden="true"><path d="M0 5h11M7 1l4 4-4 4" /></svg>
-          </button>
+          <button class="p-btn p-btn--fill partner-submit" type="submit" data-partner-submit>문의 보내기 →</button>
         </form>
       </section>
 
       <section class="partner-result" data-partner-view="success" hidden aria-labelledby="partner-ok-title" tabindex="-1">
-        <span class="result-icon result-icon--ok" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 21l6 6 12-13" /></svg></span>
-        <h1 id="partner-ok-title" class="result-title">협업 문의가 접수되었어요.</h1>
-        <p class="result-text">Q-Story에 관심을 가져주셔서 감사합니다. <br />보내주신 내용을 확인한 후 입력하신 이메일로 연락드리겠습니다.</p>
-        <a class="btn-cta result-button" href="/">홈으로 돌아가기</a>
+        <span class="result-icon result-icon--ok" aria-hidden="true"><img src="/assets/figma/partner/971e6.svg" alt="" width="56" height="56" /></span>
+        <h1 id="partner-ok-title" class="result-title">협업 문의가 접수되었어요</h1>
+        <p class="result-text">Q-story에 관심을 가져주셔서 감사합니다.<br />보내주신 내용을 확인한 뒤, 입력하신 이메일로 연락드릴게요.</p>
+        <div class="result-actions">
+          <button class="p-btn p-btn--line" type="button" data-partner-again>다른 문의 하기</button>
+          <a class="p-btn p-btn--fill" href="/">홈으로 가기 →</a>
+        </div>
       </section>
 
       <section class="partner-result" data-partner-view="error" hidden aria-labelledby="partner-err-title" tabindex="-1">
-        <span class="result-icon result-icon--error" aria-hidden="true"><svg viewBox="0 0 56 50"><path d="M24.5 4.2a4 4 0 0 1 7 0l22 38.5a4 4 0 0 1-3.5 6H6a4 4 0 0 1-3.5-6Z" /><path class="mark" d="M28 17v13M28 37v.5" /></svg></span>
-        <h1 id="partner-err-title" class="result-title result-title--error">문의 전송 중 문제가 발생했어요.</h1>
-        <p class="result-text">일시적인 연결 문제일 수 있어요. <br />인터넷 연결 상태를 확인한 후 다시 시도해 주세요. <br />문제가 계속된다면 공식 이메일로 문의해주세요.</p>
-        <p class="result-email"><a href="mailto:qstoryai@gmail.com" data-email>qstoryai@gmail.com</a><button class="copy-button" type="button" data-copy-email aria-label="이메일 주소 복사">복사</button></p>
-        <button class="btn-cta result-button" type="button" data-partner-retry>다시 시도하기</button>
+        <span class="result-icon result-icon--error" aria-hidden="true">!</span>
+        <h1 id="partner-err-title" class="result-title">문의 전송 중 문제가 발생했어요</h1>
+        <p class="result-text">일시적인 연결 문제일 수 있어요. 인터넷 연결 상태를 확인한 후 다시 시도해 주세요.<br />문제가 계속된다면 <a href="mailto:qstoryai@gmail.com" data-email>qstoryai@gmail.com</a> 으로 문의해 주세요.</p>
+        <div class="result-actions">
+          <a class="p-btn p-btn--line p-btn--strong" href="mailto:qstoryai@gmail.com">이메일로 문의하기</a>
+          <button class="p-btn p-btn--fill p-btn--flat" type="button" data-partner-retry>다시 시도하기</button>
+        </div>
       </section>
-      <p class="copy-toast" data-copy-toast role="status" aria-live="polite"></p>
     </main>
   </body>
 </html>

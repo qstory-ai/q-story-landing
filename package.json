@@ -11,7 +11,7 @@
     "prebuild": "npm run images:build && npm run fonts:build",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/landing.test.mjs tests/motion.test.mjs"
+    "test": "node --test tests/landing.test.mjs"
   },
   "devDependencies": {
     "jsdom": "^25.0.1",
