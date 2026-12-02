@@ -1,0 +1,614 @@
+/*
+  협업 문의 화면(Figma 1410:119). 머리글은 랜딩과 같은 시안 메뉴 막대(landing.css·mobile.css)를 쓰고,
+  본문(입력 1408:401 · 접수 1404:246 · 오류 1404:280)은 무대 zoom 없이 일반 흐름으로 짠다.
+  값은 시안 그대로, 굵기만 랜딩과 같은 규칙으로 한 단계 올렸다(400->700, 700->800).
+*/
+:root {
+  --p-ink: #27222d;
+  --p-muted: #766b80;
+  --p-sub: #94889f;
+  --p-line: #d6cedf;
+  --p-line-soft: #e8e2ee;
+  --p-holder: #b5abbf;
+  --p-pink: #ff6685;
+  --p-purple-300: #b9a2ef;
+  --p-purple-800: #4f2f9e;
+}
+
+/* 머리글 '함께하기' 아래 활성 막대(시안 73x3, 막대 위에서 62px) */
+.partner-page .header-nav a[aria-current] {
+  position: relative;
+}
+
+.partner-page .header-nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -13px;
+  width: 73px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--purple);
+  translate: -50% 0;
+}
+
+.partner-page .m-menu a[aria-current] {
+  color: var(--purple);
+}
+
+.partner-main {
+  padding: calc(84px * var(--z) + 40px) 24px 160px;
+  color: var(--p-ink);
+}
+
+/* ---- 입력 화면 ---- */
+.partner {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.partner-title,
+.result-title {
+  margin: 0;
+  font-size: 36px; /* Heading 1 (시안 45) */
+  line-height: 46px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--p-ink);
+  word-break: keep-all;
+}
+
+.partner-title em {
+  font-style: normal;
+  color: var(--purple);
+}
+
+.partner-lead {
+  margin: 20px 0 0;
+  font-size: 18px; /* Body Large (시안 20) */
+  line-height: 1.75;
+  font-weight: 700;
+  color: var(--p-muted);
+  word-break: keep-all;
+}
+
+.partner-form {
+  margin-top: 56px;
+  text-align: left;
+}
+
+.partner-card {
+  display: grid;
+  gap: 36px;
+  padding: 56px;
+  border: 1px solid var(--p-line);
+  border-radius: 32px;
+  background: #fff;
+}
+
+.field {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.field-label {
+  display: flex;
+  gap: 4px;
+  padding: 0;
+  font-size: 18px; /* Body Large (시안 20) */
+  line-height: 28px;
+  font-weight: 800;
+  color: var(--p-ink);
+}
+
+.field-label em {
+  font-style: normal;
+  color: var(--p-pink);
+}
+
+.partner-form input[type='text'],
+.partner-form input[type='tel'],
+.partner-form input[type='email'],
+.partner-form textarea {
+  width: 100%;
+  height: 60px;
+  padding: 0 24px;
+  border: 1px solid var(--p-line);
+  border-radius: 20px;
+  background: #fff;
+  font: inherit;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--p-ink);
+  transition: border-color 0.15s ease;
+}
+
+.partner-form textarea {
+  display: block;
+  height: 200px;
+  padding: 20px 24px 48px;
+  resize: vertical;
+}
+
+.partner-form ::placeholder {
+  color: var(--p-holder);
+  opacity: 1;
+}
+
+.partner-form input:focus,
+.partner-form textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(117, 80, 211, 0.15);
+}
+
+.partner-form [aria-invalid='true'] {
+  border-color: var(--p-pink);
+}
+
+.textarea-box {
+  position: relative;
+}
+
+.counter {
+  position: absolute;
+  right: 24px;
+  bottom: 16px;
+  font-size: 14px; /* Body Small (시안 15) */
+  line-height: 22px;
+  color: var(--p-sub);
+  pointer-events: none;
+}
+
+.field-error {
+  margin: 0;
+  font-size: 14px; /* Body Small (시안 15) */
+  line-height: 22px;
+  color: #e0365a;
+}
+
+.field-error--center {
+  text-align: center;
+}
+
+/* 문의 유형 카드 */
+.type-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.type-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1.5px solid var(--p-line-soft);
+  border-radius: 24px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.type-option:hover {
+  border-color: #97d2fd;
+}
+
+.type-option:has(input:checked) {
+  border: 2px solid #97d2fd;
+  padding: 17.5px 19.5px;
+  background: #bfe4ff;
+  box-shadow: 0 8px 24px rgba(46, 31, 69, 0.07);
+}
+
+.type-option:has(input:focus-visible) {
+  outline: 3px solid #ffd447;
+  outline-offset: 3px;
+}
+
+/* 라디오 자체는 숨기고 카드 전체를 누르게 한다(키보드 화살표 이동은 그대로 된다). */
+.type-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.type-option img {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.type-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.type-text strong {
+  font-size: 18px; /* Body Large (시안 20) */
+  line-height: 28px;
+  font-weight: 800;
+  color: var(--p-ink);
+  word-break: keep-all;
+}
+
+.type-text small {
+  font-size: 14px; /* Body Small (시안 15) */
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--p-muted);
+  word-break: keep-all;
+}
+
+/* 동의 */
+.consent {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.consent-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+}
+
+.consent-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 800;
+  color: #5a5062;
+  cursor: pointer;
+}
+
+.consent-check em {
+  font-style: normal;
+  color: var(--p-pink);
+}
+
+.consent-check input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 1.5px solid var(--p-holder);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.consent-check input::before {
+  content: '';
+  width: 12px;
+  height: 7px;
+  border: solid #fff;
+  border-width: 0 0 2.5px 2.5px;
+  rotate: -45deg;
+  translate: 0 -1px;
+  opacity: 0;
+}
+
+.consent-check input:checked {
+  border-color: var(--purple);
+  background: var(--purple);
+}
+
+.consent-check input:checked::before {
+  opacity: 1;
+}
+
+.consent-check input[aria-invalid='true'] {
+  border-color: var(--p-pink);
+}
+
+.consent-more {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--p-sub);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.consent-more:hover {
+  color: var(--purple);
+}
+
+.consent-detail {
+  max-width: 720px;
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #f7f4fb;
+  font-size: 14px; /* Body Small (시안 15) */
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--p-muted);
+  text-align: left;
+  word-break: keep-all;
+}
+
+/* ---- 버튼 ---- */
+.p-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 36px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 18px; /* Body Large (시안 20) */
+  line-height: 28px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.p-btn--fill {
+  background: var(--purple);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(166, 93, 237, 0.35);
+}
+
+.p-btn--fill:hover {
+  background: var(--p-purple-800);
+}
+
+.p-btn--flat {
+  box-shadow: none;
+}
+
+.p-btn--line {
+  border: 1.5px solid var(--p-purple-300);
+  background: #fff;
+  color: var(--purple);
+}
+
+.p-btn--strong {
+  border-color: var(--purple);
+}
+
+.p-btn--line:hover {
+  background: #f6f2fd;
+}
+
+.p-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.partner-submit {
+  display: flex;
+  margin: 40px auto 0;
+}
+
+/* ---- 접수 · 오류 화면 ---- */
+.partner-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 47px;
+  text-align: center;
+}
+
+.partner-result[hidden] {
+  display: none;
+}
+
+.partner-result:focus {
+  outline: none;
+}
+
+.result-icon {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 32px;
+  border-radius: 50%;
+}
+
+.result-icon--ok {
+  background: #dcf7e8;
+}
+
+.result-icon--error {
+  background: #ffe0e8;
+  font-size: 48px;
+  line-height: 60px;
+  font-weight: 800;
+  color: var(--p-pink);
+}
+
+.result-text {
+  margin: 20px 0 0;
+  font-size: 18px; /* Body Large (시안 20) */
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--p-muted);
+  word-break: keep-all;
+}
+
+.result-text a {
+  color: var(--purple);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.result-text a:hover {
+  text-decoration: underline;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 44px;
+}
+
+/* ---- 태블릿 ---- */
+@media (max-width: 1023px) {
+  .partner-card {
+    padding: 40px 32px;
+  }
+
+  .type-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- 모바일(랜딩과 같은 767px 기준) ---- */
+@media (max-width: 767px) {
+  .partner-main {
+    padding: calc(var(--m-bar) + 32px) var(--m-gutter) 96px;
+  }
+
+  .partner-title,
+  .result-title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .partner-lead,
+  .result-text {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .partner-lead br {
+    display: none;
+  }
+
+  .partner-form {
+    margin-top: 32px;
+  }
+
+  .partner-card {
+    gap: 28px;
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .field-label {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .partner-form input[type='text'],
+  .partner-form input[type='tel'],
+  .partner-form input[type='email'],
+  .partner-form textarea {
+    height: 52px;
+    padding: 0 18px;
+    border-radius: 16px;
+    font-size: 16px;
+  }
+
+  .partner-form textarea {
+    height: 180px;
+    padding: 16px 18px 44px;
+  }
+
+  .type-option {
+    padding: 14px 16px;
+  }
+
+  .type-option:has(input:checked) {
+    padding: 13.5px 15.5px;
+  }
+
+  .type-option img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .type-text strong {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .consent-check {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .consent-more {
+    font-size: 14px; /* Body Small (시안 15) */
+  }
+
+  .partner-submit {
+    width: 100%;
+  }
+
+  .partner-result {
+    padding-top: 24px;
+  }
+
+  .result-icon {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 24px;
+  }
+
+  .result-icon img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .result-icon--error {
+    font-size: 48px;
+  }
+
+  .result-actions {
+    flex-direction: column;
+    align-self: stretch;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .p-btn {
+    font-size: 16px;
+  }
+}

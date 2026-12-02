@@ -1,19 +1,18 @@
-// 협업 문의 화면(Figma "협업 문의화면"·"성공"·"오류"). 백엔드 POST /v1/partnership-inquiries(데모 앱 프록시 경유).
+// 협업 문의 화면(Figma 1410:119 입력·접수·오류). 백엔드 POST /v1/partnership-inquiries(데모 앱 프록시 경유).
 import {
   landingMetadata,
   partnershipUrl,
   trackGaEvent,
   trackLandingEvent,
   wireCtas,
-  wireEmailCopy,
   wireMenu,
   wireZoom,
 } from './tracking.js';
 
-wireZoom();
+// 머리글은 랜딩과 같은 1440px 무대라 랜딩(main.js)과 같은 배율 규칙을 쓴다.
+wireZoom({ mobileWidth: 768, maxZoom: Infinity, scale: 0.8 });
 wireCtas();
 wireMenu();
-wireEmailCopy();
 trackLandingEvent('landing_view', { page: 'partner', entry: landingMetadata.utm_source || 'direct' });
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -120,4 +119,23 @@ form?.addEventListener('submit', async (event) => {
   }
 });
 
+const message = document.getElementById('pf-message');
+const counter = document.querySelector('[data-counter]');
+const updateCount = () => {
+  if (counter && message) counter.textContent = `${message.value.length} / ${message.maxLength}`;
+};
+message?.addEventListener('input', updateCount);
+form?.addEventListener('reset', () => setTimeout(updateCount));
+
+// '내용 보기'는 동의 문구 아래에 수집 항목·보관 기간을 펼친다.
+const consentToggle = document.querySelector('[data-consent-toggle]');
+const consentDetail = document.getElementById('pf-consent-detail');
+consentToggle?.addEventListener('click', () => {
+  const open = consentDetail.hidden;
+  consentDetail.hidden = !open;
+  consentToggle.setAttribute('aria-expanded', String(open));
+  consentToggle.textContent = open ? '내용 접기' : '내용 보기';
+});
+
 document.querySelector('[data-partner-retry]')?.addEventListener('click', () => show('form'));
+document.querySelector('[data-partner-again]')?.addEventListener('click', () => show('form'));

@@ -10,6 +10,7 @@ const tracking = await readFile(new URL('src/tracking.js', root), 'utf8');
 const partnerJs = await readFile(new URL('src/partner.js', root), 'utf8');
 const landingCss = await readFile(new URL('src/landing.css', root), 'utf8');
 const mobileCss = await readFile(new URL('src/mobile.css', root), 'utf8');
+const partnerCss = await readFile(new URL('src/partner.css', root), 'utf8');
 const exampleEnv = await readFile(new URL('.env.example', root), 'utf8');
 const viteConfig = await readFile(new URL('vite.config.js', root), 'utf8');
 const script = `${main}\n${tracking}`;
@@ -22,7 +23,7 @@ test('Figma 시안 순서대로 첫 화면부터 바닥글까지 구역을 둔�
   assert.match(html, /<footer class="site-footer sec--purple">/);
   assert.equal((html.match(/<section /g) ?? []).length, 11, 'Figma 1401:1381의 구역 11개');
   [/아이의 질문으로/, /AI가 답을 알려주는 시대,/, /대화하는 동화/, /리포트에서 아이의 생각을 발견해요/,
-    /자주 묻는 질문/, /더 많은 아이와 이야기를, 함께 만들어가요\./].forEach((copy) => assert.match(html, copy));
+    /자주 묻는 질문/, /Q-Story와 함께할 교육·콘텐츠 파트너를 찾습니다\./, /이야기 너머로 생각을 넓혀요/].forEach((copy) => assert.match(html, copy));
 });
 
 test('무료 체험 CTA는 환경변수 기반 플레이어 주소로, 세션·유입 정보를 붙여 연결된다', () => {
@@ -57,8 +58,11 @@ test('협업 문의 폼은 시안 항목을 받고 데모 프록시의 partnersh
   ['name="role"', 'value="ORGANIZATION"', 'value="PUBLISHER"', 'value="OTHER"', 'name="name"', 'name="affiliation"',
     'name="jobTitle"', 'name="phone"', 'name="email"', 'name="message"', 'name="consent"'].forEach((field) =>
     assert.ok(partnerHtml.includes(field), field));
-  assert.match(partnerHtml, /협업 문의가 접수되었어요\./);
-  assert.match(partnerHtml, /문의 전송 중 문제가 발생했어요\./);
+  assert.match(partnerHtml, /협업 문의가 접수되었어요/);
+  assert.match(partnerHtml, /문의 전송 중 문제가 발생했어요</);
+  assert.match(partnerHtml, /<!-- figma-header -->\s*<header/, '협업 문의 화면도 랜딩과 같은 머리글');
+  assert.match(partnerHtml, /href="\/#together" aria-current="page"/);
+  assert.match(partnerHtml, /maxlength="1000"/);
   assert.match(partnerHtml, /수집일로부터 1년/);
   assert.match(tracking, /\/api\/qstory\/v1\/partnership-inquiries/);
   assert.match(partnerJs, /privacyConsent/);
@@ -218,7 +222,8 @@ test('글씨는 디자인시스템 단계(48·36·30·24·18·16·14·12px)만 �
   const allowed = new Set(['48', '36', '30', '24', '18', '16', '14', '12', '0']);
   const sizes = [...`${figmaCss}
 ${landingCss}
-${mobileCss}`.matchAll(/font-size:\s*(\d+)px/g)].map((m) => m[1]);
+${mobileCss}
+${partnerCss}`.matchAll(/font-size:\s*(\d+)px/g)].map((m) => m[1]);
   assert.ok(sizes.length > 100);
   sizes.forEach((size) => assert.ok(allowed.has(size), `${size}px는 디자인시스템 단계가 아니다`));
 });

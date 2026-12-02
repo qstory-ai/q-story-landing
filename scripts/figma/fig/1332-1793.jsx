@@ -3,7 +3,7 @@ const img3DYellowHero = `${assetPathPrefix}/12287.png`;
 const imgImage = `${assetPathPrefix}/0af1a.png`;
 const imgImage6 = `${assetPathPrefix}/6c456.png`;
 const imgImage24 = `${assetPathPrefix}/80e4f.png`;
-const imgQStoryOriginalVectorWordmark = `${assetPathPrefix}/6093b.svg`;
+const imgQStoryOriginalVectorWordmark = `${assetPathPrefix}/fb6f9.svg`;
 const imgEllipse = `${assetPathPrefix}/8abc3.svg`;
 const imgIcon = `${assetPathPrefix}/116c5.svg`;
 const imgIcon1 = `${assetPathPrefix}/34b20.svg`;
@@ -64,7 +64,7 @@ export default function Component01() {
           </p>
         </div>
         <div className="absolute content-stretch flex gap-[16px] items-center left-[1064px] top-[20px]" data-node-id="1332:1853" data-name="Actions">
-          <div className="bg-[var(--purple\/500,#7550d3)] content-stretch drop-shadow-[0px_8px_10px_rgba(166,93,237,0.35)] flex h-[44px] items-center justify-center px-[30px] relative rounded-[999px] shrink-0 w-[200px]" data-node-id="1332:1854" data-name="Button/Soft Primary">
+          <div className="bg-[var(--purple\/500,#7550d3)] content-stretch flex h-[44px] items-center justify-center px-[30px] relative rounded-[999px] shrink-0 w-[200px]" data-node-id="1332:1854" data-name="Button/Soft Primary">
             <p className="[word-break:break-word] font-['NanumSquareRound:ExtraBold'] leading-[30px] not-italic relative shrink-0 text-[20px] text-[color:var(--base\/white,white)] whitespace-nowrap" data-node-id="I1332:1854;9:413">
               무료 체험하기
             </p>

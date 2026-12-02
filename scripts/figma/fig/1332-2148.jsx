@@ -2,7 +2,7 @@ const assetPathPrefix = "https://www.figma.com/api/mcp/asset/8081e4c3-f375-4aae-
 const img = `${assetPathPrefix}/0af1a.png`;
 const imgShape = `${assetPathPrefix}/f50bd.svg`;
 const imgEllipse16 = `${assetPathPrefix}/8a9cb.svg`;
-const imgGroup132 = `${assetPathPrefix}/ee490.svg`;
+const imgGroup132 = `${assetPathPrefix}/0a620.svg`;
 const imgIcon = `${assetPathPrefix}/116c5.svg`;
 const imgIcon1 = `${assetPathPrefix}/34b20.svg`;
 const imgArrow = `${assetPathPrefix}/9ed78.svg`;
@@ -51,10 +51,10 @@ export default function Component11() {
         </p>
       </div>
       <div className="absolute h-[20px] left-[715px] top-[131px] w-[10px]" data-node-id="1332:2160" data-name="spacer" />
-      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['NanumSquareRound:ExtraBold'] leading-[0] left-1/2 not-italic text-[0px] text-black text-center top-[151px] tracking-[-0.45px] whitespace-nowrap" data-node-id="1332:2161">
-        <span className="leading-[55px] text-[45px]">{`아이의 질문을 `}</span>
-        <span className="leading-[55px] text-[45px] text-[color:var(--skyblue\/500,#5eb6f6)]">리포트</span>
-        <span className="leading-[55px] text-[45px]">로 확인해요</span>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['NanumSquareRound:ExtraBold'] leading-[0] left-[calc(50%+0.5px)] not-italic text-[45px] text-black text-center top-[151px] tracking-[-0.45px] whitespace-nowrap" data-node-id="1332:2161">
+        <span className="leading-[55px]">{`우리 아이의 독서활동을 `}</span>
+        <span className="leading-[55px] text-[color:var(--skyblue\/500,#5eb6f6)]">리포트</span>
+        <span className="leading-[55px]">로 확인해요</span>
       </p>
       <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[30px] left-[78px] not-italic text-[20px] text-white top-[314.07px] whitespace-nowrap" data-node-id="1332:2162">
         함께 읽어주지 못해도,

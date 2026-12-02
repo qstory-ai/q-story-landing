@@ -3,7 +3,7 @@
   - figma.css: 시안 노드마다 하나씩 만든 규칙(.n-<노드 id>). scripts/figma 변환기(convert.mjs·assemble.mjs)로 생성했고 손으로 고치지 않는다.
   - mobile.css: 767px 이하에서 무대 대신 보여 주는 세로 흐름 화면(.m)과 여백 토큰(--sp-*).
   - 이 파일: 시안을 1440px 무대(.art)에 놓고 화면 폭에 맞춰 zoom(--z)으로 줄이는 틀, 그리고 상호작용 부품.
-  협업 문의 화면(partner.html)은 예전 styles.css를 그대로 쓴다.
+  협업 문의 화면(partner.html)도 이 파일과 mobile.css로 같은 머리글을 쓰고, 본문은 partner.css에 있다.
 */
 @import './figma.css';
 

@@ -4,7 +4,7 @@ const imgImage6 = `${assetPathPrefix}/6c456.png`;
 const imgVector = `${assetPathPrefix}/f9432.svg`;
 const imgIcon = `${assetPathPrefix}/116c5.svg`;
 const imgIcon1 = `${assetPathPrefix}/34b20.svg`;
-const imgGroup82 = `${assetPathPrefix}/6bd18.svg`;
+const imgGroup82 = `${assetPathPrefix}/3d548.svg`;
 const imgFrame84 = `${assetPathPrefix}/83edc.svg`;
 
 export default function Component09() {
@@ -13,11 +13,11 @@ export default function Component09() {
       <div className="absolute bg-[var(--orange\/500,#fd7b26)] h-[531.373px] left-[78px] rounded-[48px] top-[299.11px] w-[1280px]" data-node-id="1332:2087" />
       <div className="absolute bg-[var(--base\/white,white)] h-[184.028px] left-[124.71px] rounded-[24px] shadow-[0px_4px_12px_0px_rgba(46,31,69,0.07)] top-[573.47px] w-[494.291px]" data-node-id="1332:2089" />
       <p className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[35px] left-[148.71px] not-italic text-[#fd7b26] text-[25px] top-[609.57px] whitespace-nowrap" data-node-id="1332:2090">
-        생생한 삽화와 음성 낭독
+        이야기 너머로 생각을 넓혀요
       </p>
       <div className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[0] left-[148.71px] not-italic text-[20px] text-[color:var(--ink\/600,#5e5577)] top-[669.02px] whitespace-nowrap" data-node-id="1332:2091">
-        <p className="leading-[30px] mb-0">생생한 동화 삽화와 음성을 통해</p>
-        <p className="leading-[30px]">이야기 속으로 빠져들어요.</p>
+        <p className="leading-[30px] mb-0 whitespace-pre">{`더 알고 싶은 것을 탐구하거나 떠오른 `}</p>
+        <p className="leading-[30px] whitespace-pre">상상을 다양한 활동으로 발전시켜요</p>
       </div>
       <div className="absolute flex inset-[68.91%_59.49%_30.42%_39.68%] items-center justify-center" data-node-id="1332:2092" style={{ containerType: "size" }}>
         <div className="flex-none h-[100cqw] rotate-90 w-[100cqh]">
@@ -90,7 +90,7 @@ export default function Component09() {
       </div>
       <div className="absolute h-[81px] left-[125.02px] top-[362.23px] w-[490px]" data-node-id="1346:9019">
         <p className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[35px] left-[25px] not-italic text-[25px] text-[color:var(--base\/white,white)] top-[23px] whitespace-nowrap" data-node-id="1346:9020">
-          자유롭게 멈추고 물어봐요
+          이야기 속으로 빠져들어요
         </p>
         <div className="absolute h-[81px] left-0 top-0 w-[490px]" data-node-id="1346:9021">
           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame84} />
@@ -98,7 +98,7 @@ export default function Component09() {
       </div>
       <div className="absolute h-[81px] left-[125.02px] top-[467.18px] w-[490px]" data-node-id="1346:9024">
         <p className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[35px] left-[25px] not-italic text-[25px] text-[color:var(--base\/white,white)] top-[23px] whitespace-nowrap" data-node-id="1346:9025">
-          캐릭터가 먼저 말을 걸어요
+          큐돌이와 생각을 나눠요
         </p>
         <div className="absolute h-[81px] left-0 top-0 w-[490px]" data-node-id="1346:9026">
           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame84} />

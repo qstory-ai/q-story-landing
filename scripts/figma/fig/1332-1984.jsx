@@ -122,16 +122,16 @@ export default function Component07() {
       </div>
       <div className="[word-break:break-word] absolute bg-[var(--base\/white,white)] content-stretch drop-shadow-[0px_4px_6px_rgba(46,31,69,0.07)] flex flex-col gap-[24px] h-[184.028px] items-start left-[125px] not-italic pb-[28px] pl-[24px] pr-[172px] pt-[36px] rounded-[24px] top-[363.23px] w-[494.291px] whitespace-nowrap" data-node-id="1346:8723">
         <p className="font-['NanumSquareRound:Bold'] leading-[35px] relative shrink-0 text-[#fd7b26] text-[25px]" data-node-id="1332:2031">
-          자유롭게 멈추고 물어봐요
+          이야기 속으로 빠져들어요
         </p>
         <div className="font-['NanumSquareRound:Regular'] leading-[0] relative shrink-0 text-[20px] text-[color:var(--ink\/600,#5e5577)]" data-node-id="1332:2032">
-          <p className="leading-[30px] mb-0">궁금한 순간, 이야기를 잠시 멈추고</p>
-          <p className="leading-[30px]">등장인물에게 직접 질문할 수 있어요.</p>
+          <p className="leading-[30px] mb-0">흥미로운 소재와 생생한 그림, 음성을 만나며</p>
+          <p className="leading-[30px]">이야기 속으로 빠져들어 보세요</p>
         </div>
       </div>
       <div className="absolute h-[81px] left-[125.02px] top-[677.07px] w-[490px]" data-node-id="1346:8961">
         <p className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[35px] left-[25px] not-italic text-[25px] text-[color:var(--base\/white,white)] top-[23px] whitespace-nowrap" data-node-id="1332:2036">
-          생생한 삽화와 음성 낭독
+          이야기 너머로 생각을 넓혀요
         </p>
         <div className="absolute h-[81px] left-0 top-0 w-[490px]" data-node-id="1332:2037">
           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame84} />
@@ -139,7 +139,7 @@ export default function Component07() {
       </div>
       <div className="absolute content-stretch flex gap-[10px] items-center left-[125px] px-[25px] py-[23px] top-[571.87px]" data-node-id="1346:8969">
         <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[35px] not-italic relative shrink-0 text-[25px] text-[color:var(--base\/white,white)] whitespace-nowrap" data-node-id="1346:8970">
-          캐릭터가 먼저 말을 걸어요
+          큐돌이와 생각을 나눠요
         </p>
         <div className="absolute h-[81px] left-0 top-0 w-[490px]" data-node-id="1346:8971">
           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame85} />

@@ -64,9 +64,9 @@ export function mobileSections() {
 
   // [이름, 강조 여부, [재미, 여유, 가치] 각각 [답, 아쉬움 여부]]
   const compare = [
-    ['영상 콘텐츠', false, [['즐거워요', false], ['생겨요', false], ['마음에 걸려요', true]]],
-    ['부모와 함께 읽기', false, [['즐거워요', false], ['매일은 어려워요', true], ['좋아요', false]]],
-    ['Q-Story', true, [['스스로 즐겨요', false], ['마음 편히 쉬어요', false], ['묻고 생각해요', false]]],
+    ['영상 콘텐츠', false, [['즐거워요', false], ['생겨요', false], ['마음이 찝찝해요', true]]],
+    ['부모와 함께 읽기', false, [['즐거워요', false], ['매일은 어려워요', true], ['함께 읽고 대화해요', false]]],
+    ['Q-Story', true, [['스스로 즐겨요', false], ['마음 편히 쉬어요', false], ['스스로 묻고 생각해요', false]]],
   ];
   const axes = ['아이의 재미', '부모의 여유', '교육적 가치'];
   s.compare = `<div class="m m-wrap">
@@ -96,12 +96,12 @@ export function mobileSections() {
       </div>`;
 
   const points = [
-    ['자유롭게 멈추고 물어봐요', '궁금한 순간, 이야기를 잠시 멈추고 등장인물에게 직접 질문할 수 있어요.'],
-    ['캐릭터가 먼저 말을 걸어요', '캐릭터가 먼저 질문을 건네며 아이가 자연스럽게 생각을 하도록 이끌어요.'],
-    ['생생한 삽화와 음성 낭독', '생생한 동화 삽화와 음성을 통해 이야기 속으로 빠져들어요.'],
+    ['이야기 속으로 빠져들어요', '흥미로운 소재와 생생한 그림, 음성을 만나며 이야기 속으로 빠져들어 보세요'],
+    ['큐돌이와 생각을 나눠요', '궁금한 것을 직접 묻고, 큐돌이의 질문에 자신의 경험과 생각을 이야기해요'],
+    ['이야기 너머로 생각을 넓혀요', '더 알고 싶은 것을 탐구하거나 떠오른 상상을 다양한 활동으로 발전시켜요'],
   ];
   s.how = `<div class="m m-wrap">
-        ${head({ chip: '이용 방법', tone: 'orange', title: '듣기만 하는 동화에서,<br><em class="m-em--orange">대화하는 동화</em>로', sub: '큐돌이가 아이의 친구가 되어 함께 이야기하고, 묻고, 대답해요.' })}
+        ${head({ chip: '이용 방법', tone: 'orange', title: '듣기만 하는 동화에서,<br><em class="m-em--orange">대화하는 동화</em>로', sub: '동화 속 등장인물이 아이의 친구가 되어 함께 이야기하고, 묻고, 대답해요.' })}
         <div class="m-panel m-panel--orange">
           ${img('/assets/mobile/how.webp', 'Q-Story 동화 화면에서 아이가 큐돌이에게 저 긴 기둥이 뭐냐고 묻고 큐돌이가 답하는 모습', 622, 370, 'm-shot')}
           <ul class="m-points">${points.map(([t, d]) => `<li class="m-point"><h3 class="m-card-title">${t}</h3><p class="m-card-body">${d}</p></li>`).join('')}</ul>
@@ -121,7 +121,7 @@ export function mobileSections() {
       </div>`;
 
   s.report = `<div class="m m-wrap">
-        ${head({ title: '아이의 질문을 <em class="m-em--blue">리포트</em>로 확인해요', sub: '아이가 무엇을 궁금해하고 어떤 생각을 했는지 짧게 살펴보세요.' })}
+        ${head({ title: '우리 아이의 독서활동을<br><em class="m-em--blue">리포트</em>로 확인해요', sub: '아이가 무엇을 궁금해하고 어떤 생각을 했는지 짧게 살펴보세요.' })}
         <div class="m-panel m-panel--blue">
           <p class="m-panel-lead">함께 읽어주지 못해도,<br>아이의 생각을 만날 수 있도록</p>
           <p class="m-panel-card">아이가 남긴 질문과 관심사부터 함께 이야기할 후속 질문까지, 하나의 리포트로 만나보세요.</p>
@@ -157,12 +157,12 @@ export function mobileSections() {
       </div>`;
 
   s.together = `<div class="m m-wrap">
-        ${head({ title: '더 많은 아이와 이야기를,<br>함께 만들어가요.', sub: 'AI 독서 프로그램 도입 및 콘텐츠 공동 제작을 제안합니다.' })}
+        ${head({ title: 'Q-Story와 함께할<br>교육·콘텐츠 파트너를 찾습니다.', sub: 'AI 독서 프로그램 도입 및 콘텐츠 공동 제작을 제안합니다.' })}
         <ul class="m-cards">
-          <li><a class="m-card m-card--line-blue m-card--link" href="/partner" data-partner-link data-cta-location="together-school-mobile"><h3 class="m-card-title">교육기관 서비스 도입</h3><p class="m-card-body">어린이집/유치원·학원·도서관에서 AI 인터랙티브 동화로 차별화된 독서 교육을 시작해 보세요.</p></a></li>
-          <li><a class="m-card m-card--line-orange m-card--link" href="/partner" data-partner-link data-cta-location="together-publisher-mobile"><h3 class="m-card-title">출판사·작가 콘텐츠 제휴</h3><p class="m-card-body">원작의 가치를 살려 아이가 직접 참여하는 새로운 동화를 함께 만듭니다.</p></a></li>
+          <li><a class="m-card m-card--line-blue m-card--link" href="/partner" data-partner-link data-cta-location="together-school-mobile"><h3 class="m-card-title">교육기관 서비스 도입</h3><p class="m-card-body">어린이집·유치원·학원·도서관에서 <strong>AI 인터랙티브 동화로 차별화된 독서 교육</strong>을 시작해 보세요.</p></a></li>
+          <li><a class="m-card m-card--line-orange m-card--link" href="/partner" data-partner-link data-cta-location="together-publisher-mobile"><h3 class="m-card-title">출판사·작가 콘텐츠 제휴</h3><p class="m-card-body">원작의 가치를 살려 <strong>아이가 직접 참여하는</strong> 새로운 동화를 함께 만듭니다.</p></a></li>
         </ul>
-        <a class="m-btn m-btn--purple" href="#start" data-player-link data-cta-location="together-mobile">동화 체험하기 →</a>
+        <a class="m-btn m-btn--purple" href="/partner" data-partner-link data-cta-location="together-mobile">함께하기 →</a>
       </div>`;
 
   s.footer = `<div class="m m-wrap m-footer">

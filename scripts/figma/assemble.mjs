@@ -181,10 +181,10 @@ const faqSec = `<section class="sec" id="faq" aria-label="자주 묻는 질문">
         ${M.faq}
       </section>`;
 
-// ---- 함께하기: 카드 두 장은 협업 문의로, 아래 버튼은 시안 글자대로 동화 체험으로 잇는다.
+// ---- 함께하기: 카드 두 장과 아래 '함께하기' 버튼 모두 협업 문의로 잇는다.
 const together = load('1332-2354');
 retag(node(together, '1332:2355'), 'h2');
-retag(node(together, '1346:9036'), 'a', playerLink('together'));
+retag(node(together, '1346:9036'), 'a', { href: '/partner', 'data-partner-link': '', 'data-cta-location': 'together' });
 retag(node(together, '1332:2361'), 'a', { href: '/partner', 'data-partner-link': '', 'data-cta-location': 'together-school' });
 retag(node(together, '1332:2366'), 'a', { href: '/partner', 'data-partner-link': '', 'data-cta-location': 'together-publisher' });
 const togetherSec = `<section class="sec" id="together" aria-label="함께하기">
@@ -313,5 +313,19 @@ const html = `<!doctype html>
 </html>
 `;
 fs.writeFileSync(path.join(landingDir, 'index.html'), html);
+
+// ---- 협업 문의(partner.html)도 같은 머리글을 쓴다. 구역 이동 링크는 첫 화면(/) 기준으로 바꾸고 "함께하기"에 현재 위치 표시를 단다.
+// partner.html의 <!-- figma-header --> … <!-- /figma-header --> 사이를 통째로 갈아 끼운다.
+const partnerHeader = header
+  .replace(/href="#top"/g, 'href="/"')
+  .replace(/href="#(\w+)"/g, 'href="/#$1"')
+  .replace(/(<a class="n-1332-1851" href="\/#together")/, '$1 aria-current="page"')
+  .replace(/(<a href="\/#together")>/, '$1 aria-current="page">')
+  .replace(/data-cta-location="(header|header-mobile|menu|menu-login|menu-partner)"/g, 'data-cta-location="partner-$1"');
+const partnerFile = path.join(landingDir, 'partner.html');
+const partnerSrc = fs.readFileSync(partnerFile, 'utf8');
+const marks = /(<!-- figma-header -->)[\s\S]*?(<!-- \/figma-header -->)/;
+if (!marks.test(partnerSrc)) throw new Error('partner.html에 figma-header 표시가 없다');
+fs.writeFileSync(partnerFile, partnerSrc.replace(marks, (_, open, close) => `${open}\n    ${partnerHeader}\n    ${close}`));
 fs.copyFileSync(path.join(outDir, 'figma.css'), path.join(landingDir, 'src/figma.css'));
 console.log('index.html', html.length);
