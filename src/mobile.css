@@ -938,3 +938,10 @@
 .m-card--link .m-card-title::after {
   content: ' →';
 }
+
+/* 협력 기관 이름은 각 기관 사이트로 가는 링크다. 눌리는 곳인 줄 알게 밑줄을 둔다. */
+.m-partners a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

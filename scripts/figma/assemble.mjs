@@ -101,9 +101,21 @@ const hero = `<section class="sec" id="top" aria-roledescription="캐러셀" ari
       </section>`;
 
 // ---- 일반 구역
-const plain = (id, h, { secId, heading, label, mobile } = {}) => {
+// 연구 구역의 협력 기관 "자세히 보기"는 각 기관 사이트로 새 탭에서 연다.
+const PARTNERS = {
+  meso: 'https://www.instagram.com/mesocnf/',
+  lab: 'https://childlab.yonsei.ac.kr/',
+};
+const outLink = (href, name) => ({ href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${name} 자세히 보기(새 창)` });
+const researchLinks = (root) => {
+  retag(node(root, '1332:1765'), 'a', outLink(PARTNERS.meso, '연세대학교 아동가족학회 MESO'));
+  retag(node(root, '1332:1770'), 'a', outLink(PARTNERS.lab, '연세대학교 발달심리 연구실'));
+};
+
+const plain = (id, h, { secId, heading, label, mobile, tweak } = {}) => {
   const root = load(id);
   if (heading) retag(node(root, heading), 'h2');
+  tweak?.(root);
   const attrs = secId ? ` id="${secId}"` : '';
   return `<section class="sec"${attrs}${label ? ` aria-label="${label}"` : ''}>
         ${art(root, h)}
@@ -205,7 +217,7 @@ const sections = [
   hero,
   plain('1332-1966', 900, { secId: 'about', heading: '1332:1970', label: '부모의 마음', mobile: 'about' }),
   plain('1332-2399', 900, { heading: '1332:2466', label: 'Q-Story의 독서', mobile: 'compare' }),
-  plain('1332-1760', 900, { secId: 'research', heading: '1332:1789', label: '연구 기반 설계', mobile: 'research' }),
+  plain('1332-1760', 900, { secId: 'research', heading: '1332:1789', label: '연구 기반 설계', mobile: 'research', tweak: researchLinks }),
   how,
   plain('1332-2119', 900, { heading: '1332:2122', label: '교육적 지향점', mobile: 'think' }),
   plain('1332-2148', 900, { heading: '1332:2161', label: '리포트', mobile: 'report' }),

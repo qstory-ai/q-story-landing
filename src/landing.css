@@ -601,3 +601,14 @@ body {
     animation: none;
   }
 }
+
+/* 연구 구역 협력 기관 "자세히 보기" 링크. 시안의 흐린 글자는 그대로 두고 올렸을 때만 보라색 밑줄로 바꾼다. */
+a:is(.n-1332-1765, .n-1332-1770) {
+  text-decoration: none;
+  transition: color 0.15s;
+}
+a:is(.n-1332-1765, .n-1332-1770):is(:hover, :focus-visible) {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

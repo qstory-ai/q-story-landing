@@ -91,7 +91,7 @@ export function mobileSections() {
           .join('')}</ul>
         <div class="m-partners">
           <p class="m-partners-title">전문가와 함께 연구 · 개발 중이에요</p>
-          <ul><li>연세대학교 아동가족학회 MESO</li><li>연세대학교 발달심리 연구실</li></ul>
+          <ul><li><a href="https://www.instagram.com/mesocnf/" target="_blank" rel="noopener noreferrer">연세대학교 아동가족학회 MESO</a></li><li><a href="https://childlab.yonsei.ac.kr/" target="_blank" rel="noopener noreferrer">연세대학교 발달심리 연구실</a></li></ul>
         </div>
       </div>`;
 
