@@ -56,6 +56,9 @@ function stageTargets(root) {
 
 /** 모바일 블록(.m)은 머리말, 카드 하나하나, 버튼, 그림 단위로 움직인다. */
 function mobileTargets(block) {
+  // 첫 화면 전체를 opacity:0으로 숨기면 이미지가 도착해도 700ms 동안
+  // 표시가 늦어진다. 첫 화면은 즉시 보여주고 슬라이드 전환만 유지한다.
+  if (block.matches('.m-hero')) return [];
   const out = [];
   for (const child of block.children) {
     if (child.matches('ul, .m-faq, .m-points')) out.push(...child.children);
