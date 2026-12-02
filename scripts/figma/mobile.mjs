@@ -96,16 +96,29 @@ export function mobileSections() {
         </div>
       </div>`;
 
+  // 이용 방법: 데스크톱처럼 항목 하나가 펼쳐지고 위 태블릿 그림이 그 항목 화면으로 바뀐다.
+  // 데스크톱 아코디언과 같은 번호로 함께 움직인다(main.js). 그림은 mobile-shots.mjs가 상태별로 잘라 둔 것이다.
   const points = [
-    ['이야기 속으로 빠져들어요', '흥미로운 소재와 생생한 그림, 음성을 만나며 이야기 속으로 빠져들어 보세요'],
-    ['큐돌이와 생각을 나눠요', '궁금한 것을 직접 묻고, 큐돌이의 질문에 자신의 경험과 생각을 이야기해요'],
-    ['이야기 너머로 생각을 넓혀요', '더 알고 싶은 것을 탐구하거나 떠오른 상상을 다양한 활동으로 발전시켜요'],
+    ['이야기 속으로 빠져들어요', '흥미로운 소재와 생생한 그림, 음성을 만나며 이야기 속으로 빠져들어 보세요',
+      '/assets/mobile/how.webp', 'Q-Story 동화 읽기 화면. 아이가 종이 상자 배 앞에서 웃고 있고 아래에 대사 자막이 나온다'],
+    ['큐돌이와 생각을 나눠요', '궁금한 것을 직접 묻고, 큐돌이의 질문에 자신의 경험과 생각을 이야기해요',
+      '/assets/mobile/how-2.webp', '큐돌이와 대화하는 화면. 아이가 저 긴 기둥은 뭐냐고 묻고 큐돌이가 종이 배에 세운 돛대라고 답한다'],
+    ['이야기 너머로 생각을 넓혀요', '더 알고 싶은 것을 탐구하거나 떠오른 상상을 다양한 활동으로 발전시켜요',
+      '/assets/mobile/how-3.webp', '책 읽은 후 활동 고르기 화면. 꼬마 기자단, 오늘은 내가 동화작가, 나만의 로봇 만들기 중 동화작가가 골라져 있다'],
   ];
   s.how = `<div class="m m-wrap">
         ${head({ chip: '이용 방법', tone: 'orange', title: '듣기만 하는 동화에서,<br><em class="m-em--orange">대화하는 동화</em>로', sub: '동화 속 등장인물이 아이의 친구가 되어 함께 이야기하고, 묻고, 대답해요.' })}
-        <div class="m-panel m-panel--orange">
-          ${img('/assets/mobile/how.webp', 'Q-Story 동화 화면에서 아이가 큐돌이에게 저 긴 기둥이 뭐냐고 묻고 큐돌이가 답하는 모습', 622, 370, 'm-shot')}
-          <ul class="m-points">${points.map(([t, d]) => `<li class="m-point"><h3 class="m-card-title">${t}</h3><p class="m-card-body">${d}</p></li>`).join('')}</ul>
+        <div class="m-panel m-panel--orange m-how">
+          <div class="m-how-shots">${points
+            .map(([, , src, alt], i) => `<div class="m-how-shot${i === 0 ? ' is-on' : ''}" data-m-acc-shot="${i}"${i === 0 ? '' : ' aria-hidden="true"'}>${img(src, alt, 622, 370, 'm-shot')}</div>`)
+            .join('')}</div>
+          <ul class="m-points">${points
+            .map(
+              ([t, d], i) =>
+                `<li class="m-point${i === 0 ? ' is-open' : ''}"><h3 class="m-card-title"><button type="button" class="m-point-btn" data-m-acc-item="${i}" aria-expanded="${i === 0}" aria-controls="m-how-${i}">${t}<span class="m-point-chev" aria-hidden="true"></span></button></h3><p class="m-card-body" id="m-how-${i}"${i === 0 ? '' : ' hidden'}>${d}</p></li>`,
+            )
+            .join('')}</ul>
+          <div class="m-how-foot"><button type="button" class="auto-toggle auto-toggle--m-how" data-auto-toggle aria-pressed="false" aria-label="자동 넘김 멈추기"><span class="auto-toggle-icon" aria-hidden="true"></span></button></div>
         </div>
       </div>`;
 
