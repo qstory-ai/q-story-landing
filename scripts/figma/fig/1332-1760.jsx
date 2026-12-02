@@ -70,7 +70,7 @@ export default function Component06() {
           <p className="leading-[30px] mb-0 whitespace-pre">{`AI 기반의 반복적인 개별 대화 연습에서 `}</p>
           <p className="leading-[30px] whitespace-pre">아이들의 질문 빈도와 인지적 복잡성이 높게 나타났어요</p>
         </div>
-        <p className="[text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['NanumSquareRound:Bold'] leading-[1.75] not-italic relative shrink-0 text-[12px] text-[color:var(--ink\/400,#958daa)] text-center tracking-[-0.12px] underline whitespace-nowrap" data-node-id="1332:1786">
+        <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[1.75] not-italic relative shrink-0 text-[12px] text-[color:var(--ink\/400,#958daa)] text-center tracking-[-0.12px] whitespace-nowrap" data-node-id="1332:1786">
           Zhang et al. (2026). Journal of Applied Developmental Psychology, 107, 102014.
         </p>
       </div>
