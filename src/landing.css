@@ -221,6 +221,34 @@ body {
   color: var(--purple);
 }
 
+/* 머리글 오른쪽 묶음: 로그인/회원가입 + 무료 체험하기 + 메뉴. 시안의 오른쪽 끝(1319px)은 그대로 두고 왼쪽으로 늘린다. */
+.header-bar .n-1332-1853 {
+  left: auto;
+  right: 121px;
+}
+
+.header-bar .n-1332-1854 {
+  width: auto;
+  padding: 0 28px;
+}
+
+.header-login {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid var(--purple);
+  border-radius: 999px;
+  color: var(--purple);
+  font-family: 'NanumSquareRound', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 24px;
+  white-space: nowrap;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
 .menu-start {
   background: var(--purple);
   color: #fff;

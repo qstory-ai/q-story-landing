@@ -1,7 +1,6 @@
 // 랜딩 공통: 체험 주소·자체 통계(beta-events)·GA4·머리글·메일 복사. index.html과 partner.html이 함께 쓴다.
 import { initGoogleAnalytics } from './ga.js';
 
-const configuredPlayerUrl = import.meta.env.VITE_PLAYER_URL?.trim() ?? '';
 const configuredAnalyticsUrl = import.meta.env.VITE_ANALYTICS_URL?.trim() ?? '';
 const configuredGaMeasurementId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() ?? '';
 const configuredLandingRelease = import.meta.env.VITE_LANDING_RELEASE?.trim() ?? '';
@@ -43,7 +42,10 @@ export const loginUrl = `${appUrl}/login`;
 // 협업 문의도 같은 프록시(랜딩 출처 CORS 허용)로 백엔드 POST /v1/partnership-inquiries에 보낸다.
 export const partnershipUrl = `${appUrl}/api/qstory/v1/partnership-inquiries`;
 
-const playerUrl = getPlayerUrl(configuredPlayerUrl);
+// 무료 체험은 회원가입 없이 《나 대신 좀 자 줘!》 읽기 전 활동부터 시작한다(웹앱 /stories/SLEEP/before).
+// 예전 플레이어 주소 환경변수(헨젤과 그레텔 /demo)는 더 쓰지 않는다. 앱 주소를 바꿀 때는 VITE_APP_URL만 고치면 된다.
+export const TRIAL_PATH = '/stories/SLEEP/before';
+const playerUrl = getPlayerUrl(`${appUrl}${TRIAL_PATH}`);
 const analyticsUrl = getAnalyticsUrl(configuredAnalyticsUrl);
 
 function trafficTypeForUrl(value) {

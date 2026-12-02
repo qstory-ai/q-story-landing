@@ -46,7 +46,12 @@ menu.classList.add('header-nav');
 );
 // 메뉴 순서는 사이트 전체에서 소개 - 이용방법 - 자주 묻는 질문 - 함께하기로 통일한다(시안은 함께하기가 FAQ 앞).
 menu.append(node(menu, '1332:1851'));
-retag(node(nav, '1332:1854'), 'a', playerLink('header'));
+const headerStart = retag(node(nav, '1332:1854'), 'a', playerLink('header'));
+// 시안에는 무료 체험하기만 있지만, 가입한 보호자가 바로 서비스로 들어가도록 로그인/회원가입을 그 앞에 둔다(main 랜딩과 같게).
+headerStart.insertAdjacentHTML(
+  'beforebegin',
+  '<a class="header-login" data-app-login data-cta-location="header-login" href="https://demo.qstory.ai.kr/login">로그인/회원가입</a>',
+);
 retag(node(nav, '1332:1855'), 'button', {
   type: 'button',
   'aria-label': '메뉴 열기',
@@ -323,7 +328,7 @@ const partnerHeader = header
   .replace(/href="#(\w+)"/g, 'href="/#$1"')
   .replace(/(<a class="n-1332-1851" href="\/#together")/, '$1 aria-current="page"')
   .replace(/(<a href="\/#together")>/, '$1 aria-current="page">')
-  .replace(/data-cta-location="(header|header-mobile|menu|menu-login|menu-partner)"/g, 'data-cta-location="partner-$1"');
+  .replace(/data-cta-location="(header|header-login|header-mobile|header-mobile-login|menu|menu-login|menu-partner)"/g, 'data-cta-location="partner-$1"');
 const partnerFile = path.join(landingDir, 'partner.html');
 const partnerSrc = fs.readFileSync(partnerFile, 'utf8');
 const marks = /(<!-- figma-header -->)[\s\S]*?(<!-- \/figma-header -->)/;

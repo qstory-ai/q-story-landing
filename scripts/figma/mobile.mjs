@@ -28,6 +28,7 @@ export const faqData = [
 export function mobileHeader(logoSrc) {
   return `<div class="m m-bar">
         <a class="m-logo" href="#top" aria-label="Q-Story 홈">${img(logoSrc, 'Q-Story', 112, 40, '', true)}</a>
+        <a class="m-bar-login" data-app-login data-cta-location="header-mobile-login" href="https://demo.qstory.ai.kr/login">로그인</a>
         <a class="m-bar-cta" href="#start" data-player-link data-cta-location="header-mobile">무료 체험</a>
         <button type="button" class="m-menu-button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>
           <span aria-hidden="true"></span>

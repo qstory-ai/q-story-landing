@@ -26,12 +26,13 @@ test('Figma 시안 순서대로 첫 화면부터 바닥글까지 구역을 둔�
     /자주 묻는 질문/, /Q-Story와 함께할 교육·콘텐츠 파트너를 찾습니다\./, /이야기 너머로 생각을 넓혀요/].forEach((copy) => assert.match(html, copy));
 });
 
-test('무료 체험 CTA는 환경변수 기반 플레이어 주소로, 세션·유입 정보를 붙여 연결된다', () => {
+test('무료 체험 CTA는 웹앱의 《나 대신 좀 자 줘!》 읽기 전 활동으로, 세션·유입 정보를 붙여 연결된다', () => {
   const ctaCount = (html.match(/data-player-link/g) ?? []).length;
   assert.ok(ctaCount >= 4, '머리글·메뉴·첫 화면·시작 구역마다 체험 CTA가 있어야 한다');
   const located = html.match(/data-player-link(?:="")? data-cta-location=/g) ?? [];
   assert.equal(located.length, ctaCount);
-  assert.match(script, /import\.meta\.env\.VITE_PLAYER_URL/);
+  assert.match(script, /TRIAL_PATH = '\/stories\/SLEEP\/before'/);
+  assert.doesNotMatch(script, /VITE_PLAYER_URL/);
   assert.match(script, /new URL\(value\)/);
   assert.match(script, /VITE_ANALYTICS_URL/);
   assert.match(script, /session_id/);
@@ -43,11 +44,14 @@ test('무료 체험 CTA는 환경변수 기반 플레이어 주소로, 세션·�
   assert.match(script, /utm_campaign/);
   assert.match(script, /utm_content/);
   assert.match(script, /url\.searchParams\.set\('traffic_type'/);
-  assert.match(exampleEnv, /VITE_PLAYER_URL=https:\/\/play\.qstory\.ai\.kr(?:\r?\n|$)/);
+  assert.doesNotMatch(exampleEnv, /VITE_PLAYER_URL/);
 });
 
 test('로그인/회원가입은 웹앱 /login, 협업하기는 /partner 문의 화면으로 간다', () => {
   assert.match(html, /data-app-login[^>]*href="https:\/\/demo\.qstory\.ai\.kr\/login"/);
+  // 머리글에도 무료 체험하기와 나란히 로그인/회원가입을 둔다(데스크톱 .header-login, 모바일 .m-bar-login).
+  assert.match(html, /class="header-login" data-app-login(?:="")? data-cta-location="header-login"/);
+  assert.match(html, /class="m-bar-login" data-app-login data-cta-location="header-mobile-login"/);
   assert.match(tracking, /\$\{appUrl\}\/login/);
   assert.match(html, /href="\/partner" data-partner-link/);
   assert.match(viteConfig, /partner: 'partner\.html'/);
