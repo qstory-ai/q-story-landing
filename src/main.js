@@ -20,34 +20,46 @@ const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').ma
 /**
  * 자동 넘김. ms마다 next()를 부른다. 다음 중 하나면 넘기지 않는다.
  * - 마우스가 올라가 있거나 안에 초점이 있을 때(정지 버튼에 있는 초점은 빼고)
- * - 정지 버튼(data-auto-toggle)을 눌러 멈췄을 때
- * - 탭이 가려졌거나, 모바일이라 무대가 숨겨졌을 때
+ * - 정지 버튼(data-auto-toggle)을 눌러 멈췄을 때. 버튼이 여러 개면(첫 화면의 데스크톱·모바일) 함께 바뀐다.
+ * - 탭이 가려졌거나 root가 화면에 없을 때
  * 움직임 줄이기 설정이면 처음부터 돌리지 않고 정지 버튼도 숨긴다.
+ * 돌려주는 restart()를 부르면 기다리는 시간을 처음부터 다시 센다. 손으로 넘긴 직후 바로 또 넘어가지 않게 한다.
  */
 function autoplay(root, next, ms) {
-  const toggle = root.querySelector('[data-auto-toggle]');
+  const toggles = [...root.querySelectorAll('[data-auto-toggle]')];
   if (reducedMotion) {
-    if (toggle) toggle.hidden = true;
-    return;
+    toggles.forEach((toggle) => (toggle.hidden = true));
+    return { restart() {} };
   }
   let hovering = false;
   let focused = false;
   let userPaused = false;
+  let timer = 0;
   // 마우스일 때만 멈춘다. 터치 화면은 탭하면 mouseenter만 오고 mouseleave가 오지 않아서 한 번 누르면 영영 멈췄다(QA 12-02).
   root.addEventListener('pointerenter', (event) => (hovering = event.pointerType === 'mouse'));
   root.addEventListener('pointerleave', () => (hovering = false));
   // 키보드 초점일 때만 멈춘다. 휴대폰에서 점을 탭하면 버튼에 초점이 남아 자동 넘김이 멈춰 버렸다.
-  root.addEventListener('focusin', (event) => (focused = event.target !== toggle && event.target.matches?.(':focus-visible') === true));
+  root.addEventListener('focusin', (event) => (focused = !toggles.includes(event.target) && event.target.matches?.(':focus-visible') === true));
   root.addEventListener('focusout', () => (focused = false));
-  toggle?.addEventListener('click', () => {
-    userPaused = !userPaused;
-    toggle.setAttribute('aria-pressed', String(userPaused));
-    toggle.setAttribute('aria-label', userPaused ? '자동 넘김 다시 재생' : '자동 넘김 멈추기');
-  });
-  setInterval(() => {
-    if (userPaused || hovering || focused || document.hidden || root.getClientRects().length === 0) return;
-    next();
-  }, ms);
+  toggles.forEach((toggle) =>
+    toggle.addEventListener('click', () => {
+      userPaused = !userPaused;
+      toggles.forEach((each) => {
+        each.setAttribute('aria-pressed', String(userPaused));
+        each.setAttribute('aria-label', userPaused ? '자동 넘김 다시 재생' : '자동 넘김 멈추기');
+      });
+    }),
+  );
+  const restart = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      restart();
+      if (userPaused || hovering || focused || document.hidden || root.getClientRects().length === 0) return;
+      next();
+    }, ms);
+  };
+  restart();
+  return { restart };
 }
 
 // 머리글 메뉴: 지금 보는 구역 표시(aria-current).
@@ -71,30 +83,52 @@ if ('IntersectionObserver' in window) {
   [document.querySelector('#top'), ...sectionTargets].filter(Boolean).forEach((section) => observer.observe(section));
 }
 
-// 첫 화면: 시안 세 장을 6초마다 넘긴다(autoplay 규칙).
+// 첫 화면: 세 장을 6초마다 넘긴다(autoplay 규칙).
+// 데스크톱 시안(data-slide)과 모바일 화면(data-m-slide)이 같은 번호로 함께 넘어간다. 둘 중 하나는 CSS로 숨겨져 있다.
+// 자동 넘김은 섹션 전체에 건다. 예전엔 데스크톱 무대(.hero-art)에 걸어서 무대가 숨는 모바일에서는 한 번도 넘어가지 않았다(QA 12-02).
 const carousel = document.querySelector('[data-carousel]');
 if (carousel) {
-  const slides = [...carousel.querySelectorAll('[data-slide]')];
+  const groups = [[...carousel.querySelectorAll('[data-slide]')], [...carousel.querySelectorAll('[data-m-slide]')]];
   const dots = [...carousel.querySelectorAll('[data-dot]')];
   const HERO_BG = ['#7550d3', '#ff6685', '#7bd9a6'];
+  const count = groups[0].length || groups[1].length;
   let current = 0;
   const show = (index) => {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      const on = i === current;
+    current = (index + count) % count;
+    groups.flat().forEach((slide) => {
+      const on = Number(slide.dataset.slide ?? slide.dataset.mSlide) === current;
       slide.classList.toggle('is-on', on);
       slide.toggleAttribute('inert', !on);
       if (on) slide.removeAttribute('aria-hidden');
       else slide.setAttribute('aria-hidden', 'true');
     });
-    dots.forEach((dot, i) => {
-      if (i === current) dot.setAttribute('aria-current', 'true');
+    dots.forEach((dot) => {
+      if (Number(dot.dataset.dot) === current) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
     });
     carousel.style.setProperty('--hero-bg', HERO_BG[current]);
   };
-  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
-  autoplay(carousel.querySelector('.hero-art'), () => show(current + 1), 6000);
+  const auto = autoplay(carousel, () => show(current + 1), 6000);
+  const go = (index) => {
+    show(index);
+    auto.restart();
+  };
+  dots.forEach((dot) => dot.addEventListener('click', () => go(Number(dot.dataset.dot))));
+
+  // 모바일: 옆으로 쓸어 넘긴다. 가로로 40px 넘게, 세로보다 많이 움직였을 때만 넘겨서 세로 스크롤과 헷갈리지 않게 한다.
+  const track = carousel.querySelector('.m-hero-track');
+  let startX = 0;
+  let startY = 0;
+  track?.addEventListener('touchstart', (event) => ({ clientX: startX, clientY: startY } = event.changedTouches[0]), { passive: true });
+  track?.addEventListener(
+    'touchend',
+    (event) => {
+      const dx = event.changedTouches[0].clientX - startX;
+      const dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
 }
 
 // POINT 1: 항목을 누르면 그 항목이 펼쳐진 시안 상태로 바꾼다.

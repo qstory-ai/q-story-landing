@@ -160,9 +160,13 @@ test('자체 통계는 살아 있는 데모 프록시로 보내고 예전 Edge F
 
 test('첫 화면은 시안 세 장을 점으로 넘기고, 움직임 줄이기면 자동 넘김을 끈다', () => {
   assert.equal((html.match(/data-slide/g) ?? []).length, 3);
-  assert.equal((html.match(/data-dot/g) ?? []).length, 3);
+  assert.equal((html.match(/data-m-slide/g) ?? []).length, 3, '모바일도 세 장');
+  assert.equal((html.match(/data-dot/g) ?? []).length, 6, '데스크톱·모바일 점 세 개씩');
   assert.match(html, /data-carousel/);
-  assert.match(main, /setInterval/);
+  assert.match(main, /setTimeout/);
+  // 모바일에서는 데스크톱 무대(.hero-art)가 숨겨져 있어서, 거기에 자동 넘김을 걸면 넘어가지 않는다(QA 12-02).
+  assert.match(main, /autoplay\(carousel, /);
+  assert.match(main, /touchend/);
   assert.match(main, /prefers-reduced-motion: reduce/);
   assert.match(main, /toggleAttribute\('inert'/);
   assert.match(landingCss, /prefers-reduced-motion: reduce/);
@@ -176,12 +180,12 @@ test('POINT 1 항목은 버튼으로 시안의 세 상태를 오가고, 자주 �
   assert.equal((html.match(/<details class="m-faq-item/g) ?? []).length, 8, '모바일 목록도 같은 8개');
   assert.equal((html.match(/<details[^>]* open>/g) ?? []).length, 2, '데스크톱·모바일 목록마다 하나만 열린다');
   assert.match(main, /details\[open\]/);
-  assert.equal((main.match(/setInterval/g) ?? []).length, 1, '자동 넘김은 autoplay 하나로 돈다');
+  assert.equal((main.match(/setTimeout\(/g) ?? []).length, 1, '자동 넘김은 autoplay 하나로 돈다');
   assert.equal((main.match(/autoplay\(/g) ?? []).length, 3, '정의 하나와 첫 화면·POINT 1 호출');
 });
 
 test('자동 넘김에는 정지/재생 버튼이 있고, 누르면 aria-pressed로 상태를 알린다', () => {
-  assert.equal((html.match(/<button[^>]*data-auto-toggle[^>]*aria-pressed="false"[^>]*aria-label="자동 넘김 멈추기"/g) ?? []).length, 2);
+  assert.equal((html.match(/<button[^>]*data-auto-toggle[^>]*aria-pressed="false"[^>]*aria-label="자동 넘김 멈추기"/g) ?? []).length, 3, '첫 화면 데스크톱·모바일, POINT 1');
   assert.match(main, /setAttribute\('aria-pressed', String\(userPaused\)\)/);
   assert.match(main, /if \(userPaused \|\|/);
   assert.match(main, /toggle\.hidden = true/, '움직임 줄이기면 버튼도 숨긴다');
@@ -212,11 +216,11 @@ test('그림은 WebP와 지연 로딩으로 받는다', async () => {
   imgs.forEach((tag) => assert.equal((tag.match(/\sloading=/g) ?? []).length, 1, tag.slice(0, 80)));
   // 모바일 그림은 768px 이상에서 빈 GIF를 고르게 해 데스크톱에서 받지 않는다.
   const mobileImgs = body.match(/<img[^>]*src="\/assets\/mobile\/[^>]*>/g) ?? [];
-  assert.equal(mobileImgs.length, 3);
+  assert.equal(mobileImgs.length, 5);
   assert.equal((body.match(/<picture><source media="\(min-width: 768px\)" srcset="data:image\/gif;base64,/g) ?? []).length, (body.match(/<picture>/g) ?? []).length);
   assert.match(html, /rel="preload" href="\/assets\/figma\/hero1\/0af1a\.webp"[^>]*media="\(min-width: 768px\)"/);
   assert.match(html, /rel="preload" href="\/assets\/mobile\/hero\.webp"[^>]*media="\(max-width: 767px\)"/);
-  for (const name of ['hero', 'how', 'report']) {
+  for (const name of ['hero', 'hero-2', 'hero-3', 'how', 'report']) {
     assert.ok((await stat(new URL(`public/assets/mobile/${name}.webp`, root))).size > 0);
   }
 });

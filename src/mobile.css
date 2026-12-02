@@ -45,11 +45,6 @@
     scroll-margin-top: var(--m-bar);
   }
 
-  /* 데스크톱 첫 화면은 세 장을 돌리며 배경색을 바꾼다. 모바일은 첫 장 내용만 두므로 보라색으로 고정한다. */
-  #top {
-    background: var(--purple);
-    transition: none;
-  }
 
   main {
     padding-top: var(--m-bar);
@@ -441,6 +436,100 @@
 .m-hero-img {
   width: 100%;
   margin-top: var(--sp-8);
+}
+
+/* 첫 화면 세 장. 한 칸에 겹쳐 두어 가장 긴 장의 높이로 고정되고, 넘길 때 아래 내용이 들썩이지 않는다.
+   짧은 장은 남는 높이의 가운데에 그림을 둔다. 배경색은 데스크톱과 같이 #top의 --hero-bg를 main.js가 바꾼다. */
+.m-hero-track {
+  display: grid;
+  width: 100%;
+}
+
+.m-hero-slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  min-width: 0;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s;
+}
+
+.m-hero-slide:not(.is-on) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.m-hero-slide picture {
+  display: block;
+  width: 100%;
+  margin-block: auto;
+}
+
+.m-chip--hero-pink {
+  color: #ff6685;
+  background: #ffe0e8;
+}
+
+.m-chip--hero-green {
+  color: #5fbe8a;
+  background: #dcf7e8;
+}
+
+.m-hero-dots {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: var(--sp-1);
+}
+
+/* 점은 8px이고 누를 영역은 32px로 넓힌다. */
+.m-hero-dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.m-hero-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.m-hero-dot[aria-current='true']::before {
+  width: 22px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.m-hero-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+.auto-toggle--m-hero {
+  position: static;
+  margin-left: var(--sp-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-hero-slide,
+  .m-hero-dot::before {
+    transition: none;
+  }
 }
 
 /* ---- 문제 정의 ---- */
