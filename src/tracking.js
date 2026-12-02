@@ -133,8 +133,14 @@ export function trackLandingEvent(eventName, metadata = {}) {
       schema_version: 1,
     }),
     keepalive: true,
+    priority: 'low',
   })
-    .then((response) => response.ok)
+    .then(async (response) => {
+      // 응답 본문까지 소비해 keepalive 요청이 끝나도록 한다.
+      // 헤더만 확인하고 두면 Chromium에서 로딩 중인 요청으로 남을 수 있다.
+      await response.arrayBuffer();
+      return response.ok;
+    })
     .catch(() => false);
 }
 
