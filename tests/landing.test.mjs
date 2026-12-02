@@ -20,10 +20,9 @@ test('Figma 시안 순서대로 첫 화면부터 바닥글까지 구역을 둔�
   positions.forEach((position, index) => assert.ok(position > 0, `${ids[index]} 구역이 있어야 한다`));
   positions.slice(1).forEach((position, index) => assert.ok(position > positions[index], '시안 순서'));
   assert.match(html, /<footer class="site-footer sec--purple">/);
-  assert.equal((html.match(/<section /g) ?? []).length, 12, 'Figma 941:304의 구역 12개');
-  [/아이의 질문으로/, /AI가 답하는 시대,/, /책을 읽은 다음,/, /우리 아이의 질문이 이어지지 않아요/, /아이의 궁금증이/,
-    /아이의 질문이 만드는/, /상호작용/, /리포트/, /표현할 기회/, /시작해볼까요\?/,/자주 묻는 질문/,
-    /더 많은 아이와 이야기를, 함께 만들어가요\./].forEach((copy) => assert.match(html, copy));
+  assert.equal((html.match(/<section /g) ?? []).length, 11, 'Figma 1401:1381의 구역 11개');
+  [/아이의 질문으로/, /AI가 답을 알려주는 시대,/, /대화하는 동화/, /리포트에서 아이의 생각을 발견해요/,
+    /자주 묻는 질문/, /더 많은 아이와 이야기를, 함께 만들어가요\./].forEach((copy) => assert.match(html, copy));
 });
 
 test('무료 체험 CTA는 환경변수 기반 플레이어 주소로, 세션·유입 정보를 붙여 연결된다', () => {
@@ -72,7 +71,7 @@ test('바닥글 문의 메일은 mailto 링크로 보인다', () => {
 
 test('대표 QR 주소를 랜딩 홈으로 임시 리다이렉트한다', async () => {
   const vercelConfig = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'));
-  assert.deepEqual(vercelConfig.redirects, [
+  assert.deepEqual(vercelConfig.redirects.filter((rule) => rule.source === '/qr'), [
     {
       source: '/qr',
       destination: '/?utm_source=qr&utm_medium=offline&utm_campaign=qr-main',
@@ -184,7 +183,7 @@ test('모바일(767px 이하)은 데스크톱 무대를 숨기고 세로 흐름 
   assert.match(mobileCss, /@media \(max-width: 767px\) {\s*\.art,\s*\.header-bar {\s*display: none;/);
   assert.match(mobileCss, /@media \(min-width: 768px\) {\s*\.m {\s*display: none !important;/);
   const blocks = html.match(/<div class="m[ "]/g) ?? [];
-  assert.equal(blocks.length, 14, '머리글 + 구역 12개 + 바닥글');
+  assert.equal(blocks.length, 13, '머리글 + 구역 11개 + 바닥글');
   assert.match(html, /<button type="button" class="m-menu-button"[^>]*aria-controls="site-menu"[^>]*data-menu-button/);
   assert.match(tracking, /querySelectorAll\('\[data-menu-button\]'\)/);
   const spacing = [...mobileCss.matchAll(/--sp-\d+:\s*(\d+)px/g)].map((m) => Number(m[1]));
@@ -205,11 +204,11 @@ test('그림은 WebP와 지연 로딩으로 받는다', async () => {
   imgs.forEach((tag) => assert.equal((tag.match(/\sloading=/g) ?? []).length, 1, tag.slice(0, 80)));
   // 모바일 그림은 768px 이상에서 빈 GIF를 고르게 해 데스크톱에서 받지 않는다.
   const mobileImgs = body.match(/<img[^>]*src="\/assets\/mobile\/[^>]*>/g) ?? [];
-  assert.equal(mobileImgs.length, 4);
+  assert.equal(mobileImgs.length, 3);
   assert.equal((body.match(/<picture><source media="\(min-width: 768px\)" srcset="data:image\/gif;base64,/g) ?? []).length, (body.match(/<picture>/g) ?? []).length);
-  assert.match(html, /rel="preload" href="\/assets\/figma\/hero1\/e1737\.webp"[^>]*media="\(min-width: 768px\)"/);
-  assert.match(html, /rel="preload" href="\/assets\/mobile\/hero-tablet\.webp"[^>]*media="\(max-width: 767px\)"/);
-  for (const name of ['hero-tablet', 'tablet', 'cta-mascot']) {
+  assert.match(html, /rel="preload" href="\/assets\/figma\/hero1\/0af1a\.webp"[^>]*media="\(min-width: 768px\)"/);
+  assert.match(html, /rel="preload" href="\/assets\/mobile\/hero\.webp"[^>]*media="\(max-width: 767px\)"/);
+  for (const name of ['hero', 'how', 'report']) {
     assert.ok((await stat(new URL(`public/assets/mobile/${name}.webp`, root))).size > 0);
   }
 });

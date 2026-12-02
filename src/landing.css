@@ -1,5 +1,5 @@
 /*
-  랜딩(Figma "941:304" 섹션) 스타일.
+  랜딩(Figma "1401:1381" 섹션) 스타일.
   - figma.css: 시안 노드마다 하나씩 만든 규칙(.n-<노드 id>). scripts/figma 변환기(convert.mjs·assemble.mjs)로 생성했고 손으로 고치지 않는다.
   - mobile.css: 767px 이하에서 무대 대신 보여 주는 세로 흐름 화면(.m)과 여백 토큰(--sp-*).
   - 이 파일: 시안을 1440px 무대(.art)에 놓고 화면 폭에 맞춰 zoom(--z)으로 줄이는 틀, 그리고 상호작용 부품.
@@ -121,15 +121,6 @@ body {
   zoom: var(--z);
   /* 위아래로 나간 도형은 구역 경계에서 자른다. 옆으로는 넓은 화면에서 잘린 단면이 보이지 않게 그대로 두고,
      가로 스크롤은 html의 overflow-x: clip이 막는다. */
-  overflow-x: visible;
-  overflow-y: clip;
-}
-
-/* 시안의 구역 틀(1440px)이 overflow: clip이라 옆으로 나간 도형이 무대 끝에서 잘린다.
-   무대가 화면보다 좁을 때(배율 80%)도 도형이 화면 끝까지 이어지도록 옆으로는 풀어 준다. 위아래는 그대로 자른다. */
-.n-872-213,
-.n-922-339,
-.n-929-441 {
   overflow-x: visible;
   overflow-y: clip;
 }
@@ -303,13 +294,13 @@ body {
 
 /* 펼쳐지는 흰 카드: 접힌 알약(높이 81px) 크기에서 시작해 살짝 넘쳤다가 제자리에 붙는다.
    81 / 184 = 0.44라 처음 모양이 바로 전 상태의 알약과 겹친다. hidden이 풀려 선택자가 맞는 순간 애니메이션이 새로 돈다. */
-.acc-state:not([hidden]) :is(.n-937-1048, .n-937-1113, .n-937-1213) {
+.acc-state:not([hidden]) :is(.n-1346-8723, .n-1332-2082, .n-1332-2089) {
   transform-origin: 50% 0;
   animation: acc-snap 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 /* 카드 안 제목·설명·꺾쇠는 카드가 거의 펼쳐진 뒤 따라 들어온다. */
-.acc-state:not([hidden]) :is(.n-929-495, .n-929-496, .n-937-1047, .n-937-1114, .n-937-1115, .n-937-1116, .n-937-1214, .n-937-1215, .n-937-1216) {
+.acc-state:not([hidden]) :is(.n-1346-8723 > *, .n-1332-2080 > :not(.n-1332-2082), .n-1332-2090, .n-1332-2091, .n-1332-2092) {
   animation: acc-text-in 0.3s ease-out 0.15s both;
 }
 
@@ -360,35 +351,29 @@ body {
   color: #fff;
 }
 
-/* ---- 자주 묻는 질문: 머리말은 시안 좌표, 목록은 흐름 배치 ---- */
+/* ---- 자주 묻는 질문: 머리말은 시안 좌표, 목록은 흐름 배치 ----
+   시안(1332:2332, 높이 981): 항목은 흰 알약(높이 56, 테두리 없이 옅은 그림자)이고 10px 간격.
+   열린 항목은 연보라 바탕에 보라 Q, 답은 그 아래 10px에 흰 바탕으로 붙고 다음 항목은 답에서 40px 아래다. */
 .faq-art {
   height: auto;
-  padding: 258px 270px 117px;
+  padding: 258px 270px 85px;
 }
 
-.faq-art > .n-929-782 {
+.faq-head {
   position: absolute;
   inset: 0;
-  width: auto;
-  height: auto;
 }
 
 .faq-list {
   position: relative;
 }
 
-/* 닫힌 항목은 54px라서 항목 사이는 12px다. */
 .faq-item + .faq-item {
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .faq-item[open] + .faq-item {
-  margin-top: 21px;
-}
-
-/* 시안에서 다섯째와 여섯째 사이만 20px 가깝게 벌어져 있다. */
-.faq-item:nth-child(6) {
-  margin-top: 17.89px;
+  margin-top: 40px;
 }
 
 .faq-item summary {
@@ -396,30 +381,34 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 54px;
-  padding: 0 32px;
-  border: 1px solid #766b80; /* neutral/600 */
+  height: 56px;
+  padding: 0 40px;
   border-radius: 20px;
   background: #fff;
+  box-shadow: 0 4px 12px rgba(46, 31, 69, 0.07);
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
 
+.faq-item summary:hover {
+  background: #f6f2fd;
+}
+
 .faq-item[open] summary {
-  height: 56px;
-  border: 2px solid var(--purple);
+  background: #d5c5f5; /* purple/200 */
 }
 
 .faq-q {
   flex-shrink: 0;
   font-size: 24px; /* Heading 4 */
   font-weight: 800;
-  line-height: 30px;
-  letter-spacing: 0;
-  color: #766b80;
+  line-height: 1.4;
+  letter-spacing: -0.24px;
+  color: #766b80; /* neutral/600 */
 }
 
 .faq-item[open] .faq-q {
@@ -431,8 +420,8 @@ body {
   min-width: 1px;
   font-size: 18px; /* Body Large */
   font-weight: 700;
-  line-height: 24px;
-  color: var(--ink);
+  line-height: 30px;
+  color: #27222d; /* neutral/900 */
 }
 
 .faq-item[open] .faq-text {
@@ -460,19 +449,17 @@ body {
 }
 
 .faq-item[open] .faq-chev {
-  right: 34.5px;
   rotate: 90deg;
 }
 
 .faq-a {
-  margin-top: 10.11px;
-  padding: 20.5px 32px 14.5px;
-  border-radius: 20px;
+  margin-top: 10px;
+  padding: 10px 40px;
   background: #fff;
   font-size: 18px; /* Body Large */
   font-weight: 700;
-  line-height: 24px;
-  color: #766b80;
+  line-height: 30px;
+  color: #5a5062; /* neutral/700 */
 }
 
 /* ---- 바닥글 ---- */
@@ -538,7 +525,7 @@ body {
   margin-left: 8px;
 }
 
-/* POINT 1: 무대 좌표 기준으로 진행 점(.n-937-1199, x 697~742, y 791~799) 오른쪽 12px에 둔다. */
+/* POINT 1: 무대 좌표 기준으로 진행 점(x 697~742, y 791~799) 오른쪽 12px에 둔다. */
 .auto-toggle--acc {
   left: 754px;
   top: 783px;
@@ -548,42 +535,6 @@ body {
   outline: 2px solid #fff;
   outline-offset: 2px;
   box-shadow: 0 0 0 4px #7550d3;
-}
-
-/* ---- 시안의 그림 자리 채우기 (scripts/figma/assemble.mjs fillPlaceholders) ---- */
-/* 태블릿 화면 바탕: 헨젤과 그레텔이 빵 부스러기를 떨어뜨리는 장면. 말풍선 내용과 맞춘 그림이다. */
-.screen-scene {
-  background: #e8f2ff url('/assets/screen-breadcrumbs.webp') center / cover no-repeat;
-}
-
-/* 첫 화면 두 번째 장: 분홍 큰 원(939:1705, 553px) 안쪽에 단이 그림을 둥글게 넣는다. */
-.hero-character {
-  left: 829px;
-  top: 215px;
-  width: 470px;
-  height: 470px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-/* ---- 연구 기반 설계 카드 ---- */
-/* 시안은 칩만 카드 가운데에 있고 제목·본문·출처는 손으로 놓은 좌표라 30~50px씩 어긋나 있다.
-   모두 카드 가운데(왼쪽 81.46 + 310, 오른쪽 737.1 + 310)에 맞추고, 오른쪽 출처 높이도 왼쪽과 같게 둔다. */
-:is(.n-939-1805, .n-929-469, .n-929-470, .n-929-472) {
-  left: 391.46px;
-}
-
-:is(.n-939-1803, .n-929-477, .n-929-478, .n-929-480) {
-  left: 1047.1px;
-}
-
-:is(.n-939-1805, .n-929-469, .n-929-470, .n-929-472, .n-939-1803, .n-929-477, .n-929-478, .n-929-480) {
-  translate: -50% 0;
-  text-align: center;
-}
-
-.n-929-480 {
-  top: 591px;
 }
 
 /* ---- 은은한 움직임 (src/motion.js) ---- */
@@ -615,19 +566,19 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   /* 알약 버튼: 올리면 2px 떠오르고, 누르면 살짝 눌린다. */
-  :is(.n-872-177, .n-911-1616, .n-911-1748, .n-921-2019, .n-929-763, .n-929-841, .menu-start, .m-btn) {
+  :is(.n-1332-1854, .n-1332-1798, .n-1332-1800, .n-1332-1872, .n-1332-1927, .n-1332-2329, .n-1346-9036, .menu-start, .m-btn) {
     transition:
       transform 0.2s ease,
       box-shadow 0.2s ease;
   }
 
   @media (hover: hover) {
-    :is(.n-872-177, .n-911-1616, .n-911-1748, .n-921-2019, .n-929-763, .n-929-841, .menu-start, .m-btn):hover {
+    :is(.n-1332-1854, .n-1332-1798, .n-1332-1800, .n-1332-1872, .n-1332-1927, .n-1332-2329, .n-1346-9036, .menu-start, .m-btn):hover {
       transform: translateY(-2px);
     }
   }
 
-  :is(.n-872-177, .n-911-1616, .n-911-1748, .n-921-2019, .n-929-763, .n-929-841, .menu-start, .m-btn):active {
+  :is(.n-1332-1854, .n-1332-1798, .n-1332-1800, .n-1332-1872, .n-1332-1927, .n-1332-2329, .n-1346-9036, .menu-start, .m-btn):active {
     transform: translateY(0) scale(0.98);
   }
 

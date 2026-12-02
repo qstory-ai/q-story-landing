@@ -9,21 +9,22 @@ const require = createRequire(path.join(landingDir, 'package.json'));
 const { JSDOM } = require('jsdom');
 
 const PREFIX_FOLDER = {
-  '2dbfcfaa-ec63-4e6f-a0b2-7b023cc0429a': 'hero1',
-  '4b26b9cf-49f6-494b-b237-20254c73ce0c': 'hero2',
-  '97cbc65b-525d-4415-8662-f877f729106f': 'hero3',
-  'ca0d5e86-1148-4668-9459-9e4e9abff394': 'problem',
-  'e03cea7a-0c15-46b3-b5ec-9735928a9899': 'pain',
-  'dc52d777-cc34-4741-bac2-6094516cbc6b': 'worry',
-  '25b19a9b-2d52-4cd8-8691-bba2fc1ea826': 'transition',
-  'fa1748f3-e03b-4cc4-bea8-3860488b1290': 'research',
-  'c00c8d3b-2faa-4da1-9498-9e565186fb41': 'point1',
-  'e21b0fc0-75c2-4c58-99a0-d86e909f04b5': 'point1b',
-  '2a19ba39-c387-4e11-a8b5-e3c3182f0ebb': 'point1c',
-  'd4ea8f7a-6c45-435b-bc43-36efc9e10ae7': 'point2',
-  'b7a6c9bf-d8e9-4713-b786-06750157aad1': 'solution',
-  '1330994f-3bb4-49d4-ad79-e25e8ba203b6': 'cta',
-  'c739cfa5-89ec-4cf8-b37a-529370993b97': 'faq',
+  '459b84e7-c3af-4c16-8e88-3f6295bd4168': 'hero1',
+  'fbd18c78-cecb-41c9-b8d4-b3100ddaa9d1': 'hero2',
+  'c8cec956-e08e-40eb-acd7-54949b0d308f': 'hero3',
+  '204394d4-be24-43a4-8760-a03ff9ef1a7a': 'problem',
+  'aec9ca96-8f1a-4b05-97d8-4811c4078505': 'compare',
+  'd32f6bb2-3617-4f34-bce4-4e0419415bde': 'research',
+  '108d7af4-15fb-47ee-9221-eb237af76d2e': 'point1',
+  '27188938-a112-4eef-988c-d27f8aa801fc': 'point1b',
+  '27a745fb-611e-4ace-a84d-105535a9d0da': 'point1c',
+  'cb35a0df-d99b-46aa-8f24-a73764abb222': 'think',
+  '8081e4c3-f375-4aae-b7c5-aa06b818e7c6': 'report',
+  '87b59c89-9714-4c77-b181-42fe08514db1': 'benefit',
+  '281f8857-40e3-4e8a-9c17-1ccd12f0b607': 'cta',
+  '685063ac-7748-4792-b3f3-7517d85f1d1c': 'faq',
+  '6dd2785b-de02-44ba-b56d-0c9c17d4715f': 'together',
+  'eb030b02-f562-4e02-9e53-e754cce461f7': 'footer',
 };
 const assetRoot = path.join(landingDir, 'public/assets/figma');
 const folders = fs.readdirSync(assetRoot);
@@ -69,6 +70,14 @@ const FONT = {
   'NanumSquareRound:Bold': ["'NanumSquareRound'", 800],
   'NanumSquareRound:ExtraBold': ["'NanumSquareRound'", 800],
   'NanumGothic:Bold': ["'Nanum Gothic'", 800],
+  'NanumGothic:ExtraBold': ["'Nanum Gothic'", 800],
+  // 리포트 목업 속 작은 글자와 혜택 카드 제목. 따로 글꼴을 싣지 않고 나눔스퀘어라운드로 맞춘다.
+  'Noto_Sans_KR:Black': ["'NanumSquareRound'", 800],
+  'Noto_Sans_KR:Bold': ["'NanumSquareRound'", 800],
+  'Noto_Sans_KR:Medium': ["'NanumSquareRound'", 700],
+  'Noto_Sans_KR:DemiLight': ["'NanumSquareRound'", 700],
+  'Noto_Sans_KR:Regular': ["'NanumSquareRound'", 700],
+  'Pretendard:Bold': ["'NanumSquareRound'", 800],
 };
 
 // 디자인시스템(Figma 140:33 > Qstory > Typography 176:1439) 글씨 규격. 시안 크기를 가까운 단계로 옮긴다.
@@ -76,14 +85,18 @@ const FONT = {
 // 정수가 아닌 크기와 12px 미만은 앱 화면 목업 속 글자라 제외한다.
 const TYPE_SCALE = {
   60: ['48px', '60px', '-0.01em'], // Display
+  50: ['48px', '60px', '-0.01em'], // Display
   45: ['36px', '46px', '-0.01em'], // Heading 1
   40: ['30px', '40px', '-0.01em'], // Heading 2
+  34: ['30px', '40px', '-0.01em'], // Heading 2
+  28: ['30px', '40px', '-0.01em'], // Heading 2
   35: ['24px', '34px', '0'], // Heading 3
   30: ['24px', '34px', '0'], // Heading 3
   25: ['24px', '30px', '0'], // Heading 4
   24: ['24px', '30px', '0'], // Heading 4
   20: ['18px', '24px', '0'], // Body Large
   15: ['14px', '22px', '0'], // Body Small
+  13: ['12px', '18px', '0'], // Caption
   12: ['12px', '18px', '0'], // Caption
 };
 function applyTypeScale(decl) {
@@ -107,6 +120,9 @@ function convert(classList) {
   let ty = null;
   let sx = null;
   let sy = null;
+  let gradDir = null;
+  let gradFrom = 'transparent';
+  let gradTo = 'transparent';
   const transforms = [];
   const set = (k, v) => {
     d[k] = typeof v === 'string' ? fixCalc(v) : v;
@@ -237,12 +253,94 @@ function convert(classList) {
         case 'opacity':
           set('opacity', v);
           break;
+        case 'from':
+          gradFrom = v;
+          break;
+        case 'to':
+          gradTo = v;
+          break;
+        case 'blur':
+          set('filter', `blur(${v})`);
+          break;
+        case 'border-t':
+          set('border-top-width', v);
+          break;
         default:
+          if (process.env.LIST_UNKNOWN) { (globalThis.unk ??= new Set()).add(raw); break; }
           throw new Error(`unknown arbitrary class ${raw}`);
       }
       continue;
     }
     switch (c) {
+      case 'decoration-from-font':
+        set('text-decoration-thickness', 'from-font');
+        break;
+      case 'decoration-solid':
+        set('text-decoration-style', 'solid');
+        break;
+      case 'underline':
+        set('text-decoration-line', 'underline');
+        break;
+      case 'cursor-pointer':
+        set('cursor', 'pointer');
+        break;
+      case 'text-left':
+        set('text-align', 'left');
+        break;
+      case 'bg-gradient-to-b':
+        gradDir = 'to bottom';
+        break;
+      case 'opacity-85':
+        set('opacity', '0.85');
+        break;
+      case 'opacity-25':
+        set('opacity', '0.25');
+        break;
+      case 'border-6':
+        set('border-width', '6px');
+        break;
+      case 'min-w-full':
+        set('min-width', '100%');
+        break;
+      case 'rotate-14':
+        set('rotate', '14deg');
+        break;
+      case 'rotate-12':
+        set('rotate', '12deg');
+        break;
+      case '-rotate-18':
+        set('rotate', '-18deg');
+        break;
+      case 'justify-end':
+        set('justify-content', 'flex-end');
+        break;
+      case 'min-h-px':
+        set('min-height', '1px');
+        break;
+      case 'items-end':
+        set('align-items', 'flex-end');
+        break;
+      case 'font-black':
+        set('font-weight', 800);
+        break;
+      case 'font-bold':
+        set('font-weight', 800);
+        break;
+      case 'font-medium':
+        set('font-weight', 700);
+        break;
+      case 'font-normal':
+        set('font-weight', 700);
+        break;
+      case 'self-stretch':
+        set('align-self', 'stretch');
+        break;
+      case 'h-px':
+        set('height', '1px');
+        break;
+      case 'right-0':
+        set('right', '0');
+        break;
       case 'absolute':
       case 'relative':
         set('position', c);
@@ -389,7 +487,19 @@ function convert(classList) {
         set('border-color', '#fff');
         break;
       default:
+        if (process.env.LIST_UNKNOWN) { (globalThis.unk ??= new Set()).add(raw); break; }
         throw new Error(`unknown class ${raw}`);
+    }
+  }
+  if (gradDir) set('background-image', `linear-gradient(${gradDir}, ${gradFrom}, ${gradTo})`);
+  // Figma는 채움 없는 프레임의 그림자를 내용물 모양(투명도)대로 그린다.
+  // box-shadow로 두면 투명 PNG 뒤에 사각 그림자가 생기므로 drop-shadow로 바꾼다.
+  const sh = d['box-shadow'];
+  if (sh && !d['background-color'] && !d['background-image'] && !d['border-width'] && !sh.includes('inset')) {
+    const m = sh.match(/^(\S+) (\S+) (\S+) 0px (rgba?\([^)]*\)|#\w+)$/);
+    if (m) {
+      delete d['box-shadow'];
+      set('filter', `drop-shadow(${m[1]} ${m[2]} ${m[3]} ${m[4]})`);
     }
   }
   if (tx || ty) set('translate', `${tx ?? '0'} ${ty ?? '0'}`);
@@ -411,13 +521,17 @@ for (const file of fs.readdirSync(figDir).filter((f) => f.endsWith('.jsx'))) {
   for (const m of src.matchAll(/const (\w+) = `\$\{assetPathPrefix\}\/([\w.]+)`;/g)) consts[m[1]] = m[2];
   let body = src.slice(src.indexOf('return (') + 8, src.lastIndexOf(');'));
   body = body
+    .replace(/<motion\.(\w+)/g, '<$1')
+    .replace(/<\/motion\.(\w+)>/g, '</$1>')
+    .replace(/\u200b/g, '')
+    .replace(/ style=\{\{ "--motion-design-transform"[^}]*\} as React\.CSSProperties\}/g, '')
     .replace(/className=/g, 'class=')
     .replace(/src=\{(\w+)\}/g, (_, n) => `src="${findAsset(folder, consts[n])}"`)
     .replace(/style=\{\{ containerType: "size" \}\}/g, 'data-cq="1"')
     .replace(/\baria-hidden(?=[\s>])/g, 'aria-hidden="true"')
     .replace(/\{`([^`]*)`\}/g, (_, t) => t)
     .replace(/\{"([^"]*)"\}/g, (_, t) => t)
-    .replace(/<(\w+)((?:[^<>"]|"[^"]*")*?)\s*\/>/g, (_, tag, attrs) => (tag === 'img' ? `<img${attrs}>` : `<${tag}${attrs}></${tag}>`));
+    .replace(/<(\w+)((?:[^<>"]|"[^"]*")*?)\s*\/>/g, (_, tag, attrs) => (tag === 'img' || tag === 'br' ? `<${tag}${attrs}>` : `<${tag}${attrs}></${tag}>`));
   if (/[{}]/.test(body.replace(/"[^"]*"/g, ''))) {
     const left = body.replace(/"[^"]*"/g, '').match(/.{0,60}[{}].{0,60}/);
     throw new Error(`${file}: leftover JSX ${left?.[0]}`);
