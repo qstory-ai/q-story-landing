@@ -17,7 +17,10 @@ const out = path.resolve('public/assets/mobile');
 // [파일 이름, 구역 선택자, 무대 좌표 x, y, 너비, 높이]. 좌표는 1440px 무대 기준이다.
 const SHOTS = [
   ['hero', '#top .art', 720, 215, 710, 595],
-  ['how', '#how .art', 690, 380, 622, 370],
+  // 이용 방법은 세 상태(data-acc-state)마다 태블릿 화면이 달라서 상태별로 찍는다(7번째 칸이 상태 번호).
+  ['how', '#how .art', 690, 380, 622, 370, 0],
+  ['how-2', '#how .art', 690, 380, 622, 370, 1],
+  ['how-3', '#how .art', 690, 380, 622, 370, 2],
   ['report', '.n-1332-2148', 685, 318, 690, 477],
 ];
 
@@ -28,7 +31,14 @@ await page.goto(url, { waitUntil: 'networkidle' });
 await page.addStyleTag({ content: '.site-header{display:none!important}.rv{opacity:1!important}.hero-dots{display:none}' +
     // 리포트 구역은 물결 위쪽이 흰 바탕이라 잘라 낸 왼쪽 위 귀퉁이가 하얗게 남는다. 찍을 때만 바탕을 물결 색으로 채운다.
     '.n-1332-2148{background:#5eb6f6!important}' });
-for (const [name, selector, x, y, w, h] of SHOTS) {
+// ONLY=how,how-2 처럼 주면 그 그림만 다시 찍는다.
+const only = process.env.ONLY?.split(',');
+for (const [name, selector, x, y, w, h, state] of SHOTS) {
+  if (only && !only.includes(name)) continue;
+  if (state !== undefined) {
+    await page.evaluate((i) => document.querySelectorAll('#how [data-acc-state]').forEach((s, k) => (s.hidden = k !== i)), state);
+    await page.waitForTimeout(400);
+  }
   // 구역 전체를 찍은 뒤 무대 좌표만큼 잘라 낸다(2배 해상도라 좌표도 2배).
   const png = await page.locator(selector).first().screenshot();
   await sharp(png)

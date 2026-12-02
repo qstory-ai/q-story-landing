@@ -176,6 +176,12 @@ test('POINT 1 항목은 버튼으로 시안의 세 상태를 오가고, 자주 �
   assert.equal((html.match(/data-acc-state=/g) ?? []).length, 3);
   assert.equal((html.match(/data-acc-state="\d" hidden/g) ?? []).length, 2, '처음엔 첫 상태만 보인다');
   assert.match(html, /<button[^>]*data-acc-item="0"[^>]*aria-expanded="true"/);
+  // 모바일도 같은 세 항목을 버튼으로 펼치고, 펼친 항목의 태블릿 그림만 보인다.
+  assert.equal((html.match(/data-m-acc-item=/g) ?? []).length, 3);
+  assert.match(html, /data-m-acc-item="0" aria-expanded="true"/);
+  assert.equal((html.match(/class="m-card-body" id="m-how-\d" hidden/g) ?? []).length, 2);
+  assert.equal((html.match(/data-m-acc-shot=/g) ?? []).length, 3);
+  assert.match(main, /autoplay\(how, /);
   assert.equal((html.match(/<details class="faq-item/g) ?? []).length, 8);
   assert.equal((html.match(/<details class="m-faq-item/g) ?? []).length, 8, '모바일 목록도 같은 8개');
   assert.equal((html.match(/<details[^>]* open>/g) ?? []).length, 2, '데스크톱·모바일 목록마다 하나만 열린다');
@@ -185,7 +191,7 @@ test('POINT 1 항목은 버튼으로 시안의 세 상태를 오가고, 자주 �
 });
 
 test('자동 넘김에는 정지/재생 버튼이 있고, 누르면 aria-pressed로 상태를 알린다', () => {
-  assert.equal((html.match(/<button[^>]*data-auto-toggle[^>]*aria-pressed="false"[^>]*aria-label="자동 넘김 멈추기"/g) ?? []).length, 3, '첫 화면 데스크톱·모바일, POINT 1');
+  assert.equal((html.match(/<button[^>]*data-auto-toggle[^>]*aria-pressed="false"[^>]*aria-label="자동 넘김 멈추기"/g) ?? []).length, 4, '첫 화면 데스크톱·모바일, POINT 1 데스크톱·모바일');
   assert.match(main, /setAttribute\('aria-pressed', String\(userPaused\)\)/);
   assert.match(main, /if \(userPaused \|\|/);
   assert.match(main, /toggle\.hidden = true/, '움직임 줄이기면 버튼도 숨긴다');
@@ -216,11 +222,11 @@ test('그림은 WebP와 지연 로딩으로 받는다', async () => {
   imgs.forEach((tag) => assert.equal((tag.match(/\sloading=/g) ?? []).length, 1, tag.slice(0, 80)));
   // 모바일 그림은 768px 이상에서 빈 GIF를 고르게 해 데스크톱에서 받지 않는다.
   const mobileImgs = body.match(/<img[^>]*src="\/assets\/mobile\/[^>]*>/g) ?? [];
-  assert.equal(mobileImgs.length, 5);
+  assert.equal(mobileImgs.length, 7);
   assert.equal((body.match(/<picture><source media="\(min-width: 768px\)" srcset="data:image\/gif;base64,/g) ?? []).length, (body.match(/<picture>/g) ?? []).length);
   assert.match(html, /rel="preload" href="\/assets\/figma\/hero1\/0af1a\.webp"[^>]*media="\(min-width: 768px\)"/);
   assert.match(html, /rel="preload" href="\/assets\/mobile\/hero\.webp"[^>]*media="\(max-width: 767px\)"/);
-  for (const name of ['hero', 'hero-2', 'hero-3', 'how', 'report']) {
+  for (const name of ['hero', 'hero-2', 'hero-3', 'how', 'how-2', 'how-3', 'report']) {
     assert.ok((await stat(new URL(`public/assets/mobile/${name}.webp`, root))).size > 0);
   }
 });
@@ -233,7 +239,8 @@ ${landingCss}
 ${mobileCss}
 ${partnerCss}`.matchAll(/font-size:\s*(\d+)px/g)].map((m) => m[1]);
   assert.ok(sizes.length > 100);
-  sizes.forEach((size) => assert.ok(allowed.has(size), `${size}px는 디자인시스템 단계가 아니다`));
+  // 12px 미만은 태블릿 목업 화면 속 글자라(convert.mjs TYPE_SCALE 주석) 단계 검사에서 뺀다.
+  sizes.forEach((size) => assert.ok(allowed.has(size) || Number(size) < 12, `${size}px는 디자인시스템 단계가 아니다`));
 });
 
 test('구역은 1440px 무대를 화면 폭에 맞춰 zoom으로 맞추고, 무대 밖 도형은 잘라 낸다', () => {

@@ -1,11 +1,14 @@
 const assetPathPrefix = "https://www.figma.com/api/mcp/asset/27a745fb-611e-4ace-a84d-105535a9d0da";
-const imgP09T21 = `${assetPathPrefix}/0af1a.png`;
-const imgImage6 = `${assetPathPrefix}/6c456.png`;
+const imgImage = `${assetPathPrefix}/5ae75.png`;
+const imgImage1 = `${assetPathPrefix}/bdaf4.png`;
+const imgImage2 = `${assetPathPrefix}/a9381.png`;
 const imgVector = `${assetPathPrefix}/f9432.svg`;
-const imgIcon = `${assetPathPrefix}/116c5.svg`;
-const imgIcon1 = `${assetPathPrefix}/34b20.svg`;
 const imgGroup82 = `${assetPathPrefix}/3d548.svg`;
 const imgFrame84 = `${assetPathPrefix}/83edc.svg`;
+const imgIcon = `${assetPathPrefix}/bdd5a.svg`;
+const imgIcon1 = `${assetPathPrefix}/427e6.svg`;
+const img = `${assetPathPrefix}/ff3da.svg`;
+const imgArrow = `${assetPathPrefix}/f1acf.svg`;
 
 export default function Component09() {
   return (
@@ -38,44 +41,6 @@ export default function Component09() {
         동화 속 등장인물이 아이의 친구가 되어 함께 이야기하고, 묻고, 대답해요.
       </p>
       <div className="absolute h-[60px] left-[707px] top-[488.23px] w-[10px]" data-node-id="1332:2098" data-name="spacer" />
-      <div className="absolute bg-[var(--qstory-core-white,white)] border border-[var(--qstory-core-border,#e9e5f1)] border-solid h-[352px] left-[701px] overflow-clip rounded-[28px] top-[389px] w-[601px]" data-node-id="1332:2099" data-name="목업 · 태블릿 (white) / 독서 중01">
-        <div className="absolute bg-[var(--qstory-core-white,white)] h-[320px] left-[15px] overflow-clip rounded-[12px] top-[15px] w-[569px]" data-node-id="1332:2100" data-name="screen">
-          <div className="absolute bg-[var(--base\/white,white)] h-[320.063px] left-0 overflow-clip top-0 w-[569px]" data-node-id="1332:2101" data-name="독서 중01">
-            <div className="-translate-x-1/2 -translate-y-1/2 absolute h-[321.841px] left-1/2 top-1/2 w-[569px]" data-node-id="1332:2102" data-name="p09-t2 1">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgP09T21} />
-            </div>
-            <div className="absolute bg-gradient-to-b from-[rgba(0,0,0,0)] h-[119.431px] left-[0.59px] to-[rgba(0,0,0,0.2)] top-[201.52px] w-[568.407px]" data-node-id="1332:2103" />
-            <div className="absolute content-stretch flex h-[26.079px] items-center justify-between left-[26.67px] top-[26.67px] w-[515.656px]" data-node-id="1332:2104" data-name="상단 바">
-              <div className="bg-[var(--purple\/500,#7550d3)] border-[0.889px] border-[var(--base\/white,white)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[13.04px] shrink-0 size-[26.079px]" data-node-id="I1332:2104;650:111" data-name="btn/홈">
-                <div className="relative shrink-0 size-[13.04px]" data-node-id="I1332:2104;650:112" data-name="icon">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
-                </div>
-              </div>
-              <div className="bg-[var(--base\/white,white)] border-[0.889px] border-[var(--base\/white,white)] border-solid h-[17.781px] relative rounded-[8.891px] shrink-0 w-[118.542px]" data-node-id="I1332:2104;650:114" data-name="진행 바">
-                <div className="absolute bg-[var(--purple\/50,#f5f1fd)] h-[5.334px] left-[9.19px] rounded-[2.667px] top-[5.33px] w-[98.39px]" data-node-id="I1332:2104;650:115" data-name="트랙" />
-                <div className="absolute bg-[var(--purple\/500,#7550d3)] h-[5.334px] left-[9.19px] rounded-[2.667px] top-[5.33px] w-[29.339px]" data-node-id="I1332:2104;650:116" data-name="진행" />
-              </div>
-              <div className="bg-[var(--purple\/500,#7550d3)] border-[0.889px] border-[var(--base\/white,white)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[13.04px] shrink-0 size-[26.079px]" data-node-id="I1332:2104;650:118" data-name="btn/일시정지">
-                <div className="relative shrink-0 size-[13.04px]" data-node-id="I1332:2104;650:119" data-name="icon">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon1} />
-                </div>
-              </div>
-            </div>
-            <div className="absolute bg-[var(--base\/ivory,#fffdf8)] border-[1.778px] border-[var(--base\/white,white)] border-solid content-stretch drop-shadow-[0px_2.964px_0px_rgba(0,0,0,0.25)] flex h-[42.675px] items-center left-[26.67px] opacity-85 px-[18.078px] py-[13.929px] rounded-[14.225px] top-[240.34px] w-[438.604px]" data-node-id="1332:2105" data-name="자막 바">
-              <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[0] not-italic relative shrink-0 text-[13.336px] text-[color:var(--neutral\/800,#3f3846)] whitespace-nowrap" data-node-id="1332:2106">
-                <span className="leading-[normal]">{`“그대로 둬! `}</span>
-                <span className="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-from-font decoration-solid font-['NanumSquareRound:ExtraBold'] leading-[normal] text-[color:var(--purple\/500,#7550d3)] underline">저런 깃발</span>
-                <span className="leading-[normal] text-[color:var(--neutral\/500,#94889f)]">은 우리 배밖에 없어.”</span>
-              </p>
-            </div>
-            <div className="absolute bg-[var(--base\/ivory,#fffdf8)] border-[0.889px] border-[var(--neutral\/200,#e8e2ee)] border-solid left-[492.54px] rounded-[24.894px] size-[49.787px] top-[236.79px]" data-node-id="1332:2107" data-name="btn/큐돌이">
-              <div className="-translate-x-1/2 absolute left-[calc(50%+0.44px)] size-[50.677px] top-[-1.78px]" data-node-id="1332:2108" data-name="image 6">
-                <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage6} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
       <div className="-translate-x-1/2 absolute flex h-[7.92px] items-center justify-center left-1/2 top-[790.64px] w-[44.826px]" data-node-id="1332:2109">
         <div className="-scale-y-100 flex-none rotate-180">
           <div className="h-[7.92px] relative w-[44.826px]">
@@ -102,6 +67,94 @@ export default function Component09() {
         </p>
         <div className="absolute h-[81px] left-0 top-0 w-[490px]" data-node-id="1346:9026">
           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame84} />
+        </div>
+      </div>
+      <div className="absolute contents left-[701px] top-[388.8px]" data-node-id="1425:1921">
+        <div className="absolute bg-[var(--qstory-core-white,white)] border border-[var(--qstory-core-border,#e9e5f1)] border-solid h-[352px] left-[701px] rounded-[28px] top-[388.8px] w-[601px]" data-node-id="1425:1895" data-name="목업" />
+        <div className="absolute bg-[var(--pink\/100,#ffe0e8)] h-[320px] left-[717px] overflow-clip rounded-[24px] top-[404.8px] w-[569px]" data-node-id="1425:1843" data-name="동화작가01">
+          <div className="absolute content-stretch flex h-[27.078px] items-center justify-between left-[27.69px] top-[27.69px] w-[535.397px]" data-node-id="1425:1844" data-name="상단 바">
+            <div className="bg-[var(--purple\/500,#7550d3)] border-[0.923px] border-[var(--base\/white,white)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[13.539px] shrink-0 size-[27.078px]" data-node-id="I1425:1844;650:122" data-name="btn/홈">
+              <div className="relative shrink-0 size-[13.539px]" data-node-id="I1425:1844;650:123" data-name="icon">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
+              </div>
+            </div>
+            <div className="bg-[var(--purple\/500,#7550d3)] border-[0.923px] border-[var(--base\/white,white)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[13.539px] shrink-0 size-[27.078px]" data-node-id="I1425:1844;650:125" data-name="btn/일시정지">
+              <div className="relative shrink-0 size-[13.539px]" data-node-id="I1425:1844;650:126" data-name="icon">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon1} />
+              </div>
+            </div>
+          </div>
+          <p className="-translate-x-1/2 [word-break:break-word] absolute font-['NanumSquareRound:ExtraBold'] leading-[1.5] left-[calc(25%+150.14px)] not-italic text-[17.231px] text-[color:var(--neutral\/900,#27222d)] text-center top-[28.31px] tracking-[-0.3446px] w-[246.16px]" data-node-id="1425:1845">
+            책 읽은 후 활동
+          </p>
+          <p className="-translate-x-1/2 [word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[1.5] left-[calc(16.67%+197.66px)] not-italic text-[8px] text-[color:var(--neutral\/900,#27222d)] text-center top-[56.62px] tracking-[-0.16px] w-[266.673px]" data-node-id="1425:1846">
+            오늘은 어떤 활동을 해볼까?
+          </p>
+          <div className="absolute bg-[var(--base\/white,white)] border-[0.923px] border-[var(--neutral\/200,#e8e2ee)] border-solid content-stretch flex flex-col gap-[9.231px] h-[160.311px] items-center left-[27.69px] p-[9.231px] rounded-[14.77px] top-[80.92px] w-[170.158px]" data-node-id="1425:1847" data-name="card/꼬마 기자단">
+            <div className="bg-[var(--base\/white,white)] h-[80.002px] overflow-clip relative rounded-[11.077px] shrink-0 w-[151.696px]" data-node-id="1425:1848" data-name="삽화/꼬마 기자단">
+              <div className="absolute h-[80.002px] left-0 top-0 w-[151.696px]" data-node-id="1425:1849" data-name="image">
+                <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage} />
+              </div>
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-col gap-[3.692px] items-center not-italic overflow-clip relative shrink-0 text-[color:var(--neutral\/400,#b5abbf)] text-center w-full" data-node-id="1425:1850" data-name="텍스트">
+              <p className="font-['NanumSquareRound:ExtraBold'] leading-[1.5] min-w-full relative shrink-0 text-[14.154px] tracking-[-0.2831px] w-[min-content]" data-node-id="1425:1851">
+                꼬마 기자단
+              </p>
+              <div className="font-['NanumSquareRound:Bold'] leading-[0] relative shrink-0 text-[8px] tracking-[-0.16px] w-[128.27px]" data-node-id="1425:1852">
+                <p className="leading-[1.5] mb-0">두두를 인터뷰하고</p>
+                <p className="leading-[1.5]">나만의 신문을 만들어요</p>
+              </div>
+            </div>
+          </div>
+          <div className="absolute bg-[var(--pink\/50,#fff2f5)] border-[1.846px] border-[var(--pink\/600,#e34e6e)] border-solid content-stretch drop-shadow-[0px_3.077px_0px_rgba(0,0,0,0.25)] flex flex-col gap-[9.231px] h-[160.311px] items-center left-[calc(33.33%+14.8px)] p-[9.231px] rounded-[14.77px] top-[80.92px] w-[170.158px]" data-node-id="1425:1853" data-name="card/오늘은 내가 동화작가">
+            <div className="bg-[var(--base\/white,white)] h-[80.002px] overflow-clip relative rounded-[11.077px] shrink-0 w-[151.696px]" data-node-id="1425:1854" data-name="삽화/오늘은 내가 동화작가">
+              <div className="absolute h-[80.002px] left-0 top-0 w-[151.696px]" data-node-id="1425:1855" data-name="image">
+                <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage1} />
+              </div>
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-col gap-[3.692px] items-center not-italic overflow-clip relative shrink-0 text-center w-full" data-node-id="1425:1856" data-name="텍스트">
+              <p className="font-['NanumSquareRound:ExtraBold'] leading-[1.5] min-w-full relative shrink-0 text-[14.154px] text-[color:var(--neutral\/900,#27222d)] tracking-[-0.2831px] w-[min-content]" data-node-id="1425:1857">
+                오늘은 내가 동화작가
+              </p>
+              <div className="font-['NanumSquareRound:Bold'] leading-[0] relative shrink-0 text-[8px] text-[color:var(--neutral\/700,#5a5062)] tracking-[-0.16px] w-[129.87px]" data-node-id="1425:1858">
+                <p className="leading-[1.5] mb-0">내 생각으로</p>
+                <p className="leading-[1.5]">새로운 장면을 만들어요</p>
+              </div>
+            </div>
+            <div className="absolute left-[149.85px] size-[25.847px] top-[-9.23px]" data-node-id="1425:1859" data-name="선택 배지">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={img} />
+            </div>
+          </div>
+          <div className="absolute bg-[var(--base\/white,white)] border-[0.923px] border-[var(--neutral\/200,#e8e2ee)] border-solid content-stretch flex flex-col gap-[9.231px] h-[160.311px] items-center left-[calc(75%-50.13px)] p-[9.231px] rounded-[14.77px] top-[80.92px] w-[170.158px]" data-node-id="1425:1863" data-name="card/나만의 로봇 만들기">
+            <div className="bg-[var(--base\/white,white)] h-[80.002px] overflow-clip relative rounded-[11.077px] shrink-0 w-[151.696px]" data-node-id="1425:1864" data-name="삽화/나만의 로봇 만들기">
+              <div className="absolute h-[80.002px] left-0 top-0 w-[151.696px]" data-node-id="1425:1865" data-name="image">
+                <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage2} />
+              </div>
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-col gap-[3.692px] items-center not-italic overflow-clip relative shrink-0 text-[color:var(--neutral\/400,#b5abbf)] text-center w-full" data-node-id="1425:1866" data-name="텍스트">
+              <p className="font-['NanumSquareRound:ExtraBold'] leading-[1.5] min-w-full relative shrink-0 text-[14.154px] tracking-[-0.2831px] w-[min-content]" data-node-id="1425:1867">
+                나만의 로봇 만들기
+              </p>
+              <div className="font-['NanumSquareRound:Bold'] leading-[0] relative shrink-0 text-[8px] tracking-[-0.16px] w-[129.87px]" data-node-id="1425:1868">
+                <p className="leading-[1.5] mb-0">두두 같은 로봇 친구를</p>
+                <p className="leading-[1.5]">상상해서 만들어요</p>
+              </div>
+            </div>
+          </div>
+          <div className="-translate-x-1/2 absolute bg-[var(--purple\/500,#7550d3)] border-[0.923px] border-[var(--purple\/500,#7550d3)] border-solid content-stretch flex gap-[4.308px] h-[27.078px] items-center justify-center left-[calc(50%+0.89px)] overflow-clip pl-[12.308px] pr-[11.077px] rounded-[14.77px] top-[calc(100%-54.46px)]" data-node-id="1425:1869" data-name="btn/동화작가 시작하기">
+            <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[1.5] not-italic relative shrink-0 text-[10.462px] text-[color:var(--base\/white,white)] text-center tracking-[-0.2092px] whitespace-nowrap" data-node-id="1425:1870">
+              시작하기
+            </p>
+            <div className="flex items-center justify-center relative shrink-0" data-node-id="1425:1871">
+              <div className="flex-none rotate-180">
+                <div className="h-[6.741px] relative w-[7.864px]" data-name="arrow">
+                  <div className="absolute inset-[-5.82%_-4.99%]">
+                    <img alt="" className="block max-w-none size-full" src={imgArrow} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -131,23 +131,39 @@ if (carousel) {
   );
 }
 
-// POINT 1: 항목을 누르면 그 항목이 펼쳐진 시안 상태로 바꾼다.
-// 가만히 두면 5초마다 다음 항목으로 넘긴다(autoplay 규칙).
+// POINT 1(이용 방법): 항목을 누르면 그 항목이 펼쳐진 시안 상태로 바꾼다.
+// 데스크톱 시안(data-acc-state)과 모바일 아코디언(data-m-acc-item)이 같은 번호로 함께 바뀐다. 둘 중 하나는 CSS로 숨겨져 있다.
+// 가만히 두면 5초마다 다음 항목으로 넘긴다(autoplay 규칙). 자동 넘김은 구역 전체에 걸어서 데스크톱 무대가 숨는 모바일에서도 돈다.
 const acc = document.querySelector('[data-acc]');
-if (acc) {
+const how = acc?.closest('section');
+if (how) {
   const states = [...acc.querySelectorAll('[data-acc-state]')];
+  const mItems = [...how.querySelectorAll('[data-m-acc-item]')];
+  const mShots = [...how.querySelectorAll('[data-m-acc-shot]')];
   let current = 0;
   const show = (index) => {
     current = (index + states.length) % states.length;
     states.forEach((state, i) => (state.hidden = i !== current));
+    mItems.forEach((button, i) => {
+      const open = i === current;
+      button.setAttribute('aria-expanded', String(open));
+      button.closest('.m-point').classList.toggle('is-open', open);
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+    });
+    mShots.forEach((shot, i) => {
+      shot.classList.toggle('is-on', i === current);
+      if (i === current) shot.removeAttribute('aria-hidden');
+      else shot.setAttribute('aria-hidden', 'true');
+    });
   };
-  acc.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-acc-item]');
+  const auto = autoplay(how, () => show(current + 1), 5000);
+  how.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-acc-item], [data-m-acc-item]');
     if (!button) return;
-    show(Number(button.dataset.accItem));
-    states[current].querySelector(`[data-acc-item="${current}"]`)?.focus();
+    show(Number(button.dataset.accItem ?? button.dataset.mAccItem));
+    auto.restart();
+    if (button.dataset.accItem !== undefined) states[current].querySelector(`[data-acc-item="${current}"]`)?.focus();
   });
-  autoplay(acc, () => show(current + 1), 5000);
 }
 
 // 자주 묻는 질문: 하나를 열면 같은 목록(데스크톱·모바일 각각)의 나머지는 닫는다.
