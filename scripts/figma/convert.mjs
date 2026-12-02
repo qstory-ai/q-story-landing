@@ -66,18 +66,18 @@ function resolveVars(v) {
 // 굵기는 Figma보다 한 단계씩 올린다(2026-11-23 요청: 나눔스퀘어라운드가 화면에서 얇아 보임).
 // Regular 400 -> Bold 700, Bold 700 -> ExtraBold 800. ExtraBold는 이 글꼴의 최대라 800 그대로.
 const FONT = {
-  'NanumSquareRound:Regular': ["'NanumSquareRound'", 700],
-  'NanumSquareRound:Bold': ["'NanumSquareRound'", 800],
-  'NanumSquareRound:ExtraBold': ["'NanumSquareRound'", 800],
-  'NanumGothic:Bold': ["'Nanum Gothic'", 800],
-  'NanumGothic:ExtraBold': ["'Nanum Gothic'", 800],
+  'NanumSquareRound:Regular': ["'QStory Round','NanumSquareRound'", 700],
+  'NanumSquareRound:Bold': ["'QStory Round','NanumSquareRound'", 800],
+  'NanumSquareRound:ExtraBold': ["'QStory Round','NanumSquareRound'", 800],
+  'NanumGothic:Bold': ["'QStory Gothic'", 800],
+  'NanumGothic:ExtraBold': ["'QStory Gothic'", 800],
   // 리포트 목업 속 작은 글자와 혜택 카드 제목. 따로 글꼴을 싣지 않고 나눔스퀘어라운드로 맞춘다.
-  'Noto_Sans_KR:Black': ["'NanumSquareRound'", 800],
-  'Noto_Sans_KR:Bold': ["'NanumSquareRound'", 800],
-  'Noto_Sans_KR:Medium': ["'NanumSquareRound'", 700],
-  'Noto_Sans_KR:DemiLight': ["'NanumSquareRound'", 700],
-  'Noto_Sans_KR:Regular': ["'NanumSquareRound'", 700],
-  'Pretendard:Bold': ["'NanumSquareRound'", 800],
+  'Noto_Sans_KR:Black': ["'QStory Round','NanumSquareRound'", 800],
+  'Noto_Sans_KR:Bold': ["'QStory Round','NanumSquareRound'", 800],
+  'Noto_Sans_KR:Medium': ["'QStory Round','NanumSquareRound'", 700],
+  'Noto_Sans_KR:DemiLight': ["'QStory Round','NanumSquareRound'", 700],
+  'Noto_Sans_KR:Regular': ["'QStory Round','NanumSquareRound'", 700],
+  'Pretendard:Bold': ["'QStory Round','NanumSquareRound'", 800],
 };
 
 // 디자인시스템(Figma 140:33 > Qstory > Typography 176:1439) 글씨 규격. 시안 크기를 가까운 단계로 옮긴다.

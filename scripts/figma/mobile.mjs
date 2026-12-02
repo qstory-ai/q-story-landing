@@ -5,9 +5,16 @@
 
 // 모바일 그림. .m이 display: none이어도 Chromium은 지연 로딩 그림을 부모 구역이 가까워지면 받는다.
 // 그래서 768px 이상에서는 <source>가 1x1 빈 GIF(data URI)를 고르게 해 요청 자체를 막는다.
+import { mobileImages, mobileHeroSizes, mobileSrcset } from '../responsive-images.mjs';
+
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-const img = (src, alt, w, h, cls = '', eager = false) =>
-  `<picture><source media="(min-width: 768px)" srcset="${BLANK}"><img${cls ? ` class="${cls}"` : ''} src="${src}" alt="${alt}" width="${w}" height="${h}"${eager ? '' : ' loading="lazy"'} decoding="async"></picture>`;
+const img = (src, alt, w, h, cls = '', eager = false) => {
+  const name = src.split('/').pop().replace('.webp', '');
+  const responsive = mobileImages.includes(name)
+    ? ` srcset="${mobileSrcset(name)}" sizes="${name.startsWith('hero') ? mobileHeroSizes : 'calc(100vw - 80px)'}"`
+    : '';
+  return `<picture><source media="(min-width: 768px)" srcset="${BLANK}"><img${cls ? ` class="${cls}"` : ''} src="${src}"${responsive} alt="${alt}" width="${w}" height="${h}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}></picture>`;
+};
 const chip = (text, tone = 'purple') => `<p class="m-chip m-chip--${tone}">${text}</p>`;
 const head = ({ chip: c, tone, title, sub, tag = 'h2' }) =>
   `<div class="m-head">${c ? chip(c, tone) : ''}<${tag} class="m-title">${title}</${tag}>${sub ? `<p class="m-sub">${sub}</p>` : ''}</div>`;
@@ -39,15 +46,43 @@ export function mobileHeader(logoSrc) {
 export function mobileSections() {
   const s = {};
 
-  s.top = `<div class="m m-hero">
+  s.top = `<div class="m m-hero" data-m-hero="">
+        <div class="m-hero-track">
+        <div class="m-hero-slide is-on" data-m-slide="0" role="group" aria-roledescription="슬라이드" aria-label="1 / 3">
         <p class="m-hero-lead">책은 읽어주고 싶은데, 오늘은 조금 쉬고 싶을 때</p>
         <h1 class="m-title m-title--hero">아이에게 좋은 시간을,<br>부모에게도 나만의 시간을.</h1>
         <p class="m-sub">읽고, 묻고, 대화하며 자신의 생각을 펼치는<br>AI 인터랙티브 동화, Q-Story.</p>
         <div class="m-btns">
-          <a class="m-btn m-btn--white" href="#start" data-player-link data-cta-location="hero-mobile">동화 체험하기 →</a>
+          <a class="m-btn m-btn--white" href="#start" data-player-link="" data-cta-location="hero-mobile">동화 체험하기 →</a>
           <a class="m-btn m-btn--line" href="#how" data-cta-location="hero-how-mobile">어떻게 이용하나요? →</a>
         </div>
-        ${img('/assets/mobile/hero.webp', 'Q-Story 동화 화면. 단이가 두두에게 질문하고 두두가 듣고 있다', 710, 595, 'm-hero-img', true)}
+        ${img("/assets/mobile/hero.webp", "Q-Story 동화 화면. 단이가 두두에게 질문하고 두두가 듣고 있다", 710, 595, "m-hero-img", true)}
+        </div>
+        <div class="m-hero-slide" data-m-slide="1" role="group" aria-roledescription="슬라이드" aria-label="2 / 3" aria-hidden="true" inert="">
+        <p class="m-chip m-chip--hero-pink">호기심 쑥쑥</p>
+        <h2 class="m-title m-title--hero">동화 속 친구에게<br>직접 질문해보세요</h2>
+        <p class="m-sub">궁금한 건 마음껏 묻고,<br>나만의 생각으로 이야기를 만들어가요</p>
+        <div class="m-btns">
+          <a class="m-btn m-btn--white" href="#start" data-player-link="" data-cta-location="hero-2-mobile">동화 체험하기 →</a>
+        </div>
+        ${img("/assets/mobile/hero-2.webp", "두두와 나눈 대화. 왜 양말로 깃발을 만들었는지 묻고 두두가 대답한다", 700, 587, "m-hero-img", false)}
+        </div>
+        <div class="m-hero-slide" data-m-slide="2" role="group" aria-roledescription="슬라이드" aria-label="3 / 3" aria-hidden="true" inert="">
+        <p class="m-chip m-chip--hero-green">생각 한 걸음</p>
+        <h2 class="m-title m-title--hero">정답을 찾는 아이보다<br>질문을 만드는 아이로</h2>
+        <p class="m-sub">궁금해하고, 생각하고, 표현하는 힘.<br>Q-Story의 동화에서 시작해요.</p>
+        <div class="m-btns">
+          <a class="m-btn m-btn--white" href="#start" data-player-link="" data-cta-location="hero-3-mobile">동화 체험하기 →</a>
+        </div>
+        ${img("/assets/mobile/hero-3.webp", "태블릿 속 Q-Story 화면. 아름 기자가 두두를 인터뷰하고 있다", 600, 503, "m-hero-img", false)}
+        </div>
+        </div>
+        <div class="m-hero-dots">
+          <button type="button" class="m-hero-dot" data-dot="0" aria-label="1번 슬라이드 보기" aria-current="true"></button>
+          <button type="button" class="m-hero-dot" data-dot="1" aria-label="2번 슬라이드 보기"></button>
+          <button type="button" class="m-hero-dot" data-dot="2" aria-label="3번 슬라이드 보기"></button>
+          <button type="button" class="auto-toggle auto-toggle--m-hero" data-auto-toggle="" aria-pressed="false" aria-label="자동 넘김 멈추기"><span class="auto-toggle-icon" aria-hidden="true"></span></button>
+        </div>
       </div>`;
 
   const quotes = [
