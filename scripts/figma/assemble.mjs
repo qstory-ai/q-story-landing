@@ -240,8 +240,8 @@ const lazy = (markup) =>
   markup.replace(/<img\b[^>]*>/g, (tag) => (/\sloading=/.test(tag) ? tag : tag.replace('<img', '<img loading="lazy" decoding="async"')));
 
 const DESCRIPTION =
-  '큐스토리(Q-Story)는 아이가 동화 속 캐릭터와 대화하며 질문과 생각을 표현하는 AI 상호작용 동화 서비스입니다. 이야기를 읽고, 궁금한 것을 묻고, 나눈 대화를 돌아보세요.';
-const TITLE = '큐스토리(Q-Story) | 아이와 대화하는 AI 동화';
+  '아이에게 좋은 시간을, 부모에게도 나만의 시간을. 큐스토리(Q-Story)는 아이가 스스로 이야기를 즐기고, 질문과 대화를 통해 생각을 넓혀가는 AI 인터랙티브 동화입니다. 읽기 전의 호기심부터 이야기 속 대화, 읽은 뒤의 탐구와 창작까지 함께합니다.';
+const TITLE = '큐스토리 | 아이가 직접 참여하는 AI 인터랙티브 동화';
 
 const html = `<!doctype html>
 <html lang="ko">
