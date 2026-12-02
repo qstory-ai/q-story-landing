@@ -172,7 +172,7 @@ export function mobileSections() {
         </div>
         <div class="m-foot-group">
           <h2>바로가기</h2>
-          <p><a href="#about">Q-story 소개</a><a href="#how">이용방법</a><a href="#together">함께하기</a><a href="#faq">FAQ</a></p>
+          <p><a href="#about">Q-story 소개</a><a href="#how">이용방법</a><a href="#faq">FAQ</a><a href="#together">함께하기</a></p>
         </div>
         <div class="m-foot-group">
           <h2>문의하기</h2>

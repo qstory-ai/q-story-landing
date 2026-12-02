@@ -44,6 +44,8 @@ menu.classList.add('header-nav');
 [['1332:1849', '#about'], ['1332:1850', '#how'], ['1332:1851', '#together'], ['1332:1852', '#faq']].forEach(([id, href]) =>
   retag(node(menu, id), 'a', { href }),
 );
+// 메뉴 순서는 사이트 전체에서 소개 - 이용방법 - 자주 묻는 질문 - 함께하기로 통일한다(시안은 함께하기가 FAQ 앞).
+menu.append(node(menu, '1332:1851'));
 retag(node(nav, '1332:1854'), 'a', playerLink('header'));
 retag(node(nav, '1332:1855'), 'button', {
   type: 'button',
@@ -60,8 +62,8 @@ const header = `<header class="site-header" data-header>
         <nav aria-label="전체 메뉴">
           <a href="#about">Q-Story 소개</a>
           <a href="#how">이용방법</a>
-          <a href="#together">함께하기</a>
           <a href="#faq">자주 묻는 질문</a>
+          <a href="#together">함께하기</a>
           <a href="/partner" data-partner-link data-cta-location="menu-partner">협업 문의하기</a>
         </nav>
         <div class="site-menu-actions">
@@ -195,7 +197,7 @@ const togetherSec = `<section class="sec" id="together" aria-label="함께하기
 // ---- 바닥글
 const foot = load('1332-2373');
 node(foot, '1332:2375').innerHTML =
-  '<a href="#about">Q-story 소개</a>   <a href="#how">이용방법</a>   <a href="#together">함께하기</a>   <a href="#faq">FAQ</a>';
+  '<a href="#about">Q-story 소개</a>   <a href="#how">이용방법</a>   <a href="#faq">FAQ</a>   <a href="#together">함께하기</a>';
 node(foot, '1332:2377').innerHTML = '<a href="mailto:qstoryai@gmail.com" data-email>qstoryai@gmail.com</a>';
 node(foot, '1332:2380').innerHTML = '전화번호: <a href="tel:010-7543-6779">010-7543-6779</a>';
 retag(node(foot, '1332:2383'), 'button', { type: 'button', 'data-legal': 'privacy' });
