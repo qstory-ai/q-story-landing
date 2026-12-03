@@ -1,0 +1,20 @@
+{
+  "fileKey": "wIHYjX71gs80XNB1FMOaYW",
+  "section": "1511:1401",
+  "frameWidth": 390,
+  "exports": {
+    "hero.webp": { "nodeId": "1522:209", "note": "Illustration only; render overflow aligned at x=8, y=296 in the hero." },
+    "hero-3.webp": { "nodeId": "1522:876", "note": "Illustration only, including decorative shapes and mockup caption." },
+    "how.webp": { "nodeId": "1522:398" },
+    "how-2.webp": { "nodeId": "1522:930" },
+    "how-3.webp": { "nodeId": "1522:994" },
+    "report.webp": { "nodeId": "1522:480", "crop": { "left": 16, "top": 11, "width": 350, "height": 205 }, "note": "Tablet illustration; overlaid report card is semantic HTML." },
+    "../figma/mobile/dudu.webp": { "nodeId": "1522:869" }
+  },
+  "sourceAssets": {
+    "footer-logo.svg": "23da7.svg",
+    "answer-tail.svg": "571d0.svg",
+    "followup-tail.svg": "4a358.svg"
+  },
+  "note": "Use original Figma sources for future updates. mobile-shots.mjs captures the older desktop composition. Regenerate HTML with node scripts/figma/update-mobile.mjs."
+}

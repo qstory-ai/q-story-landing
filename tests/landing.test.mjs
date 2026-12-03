@@ -186,7 +186,7 @@ test('POINT 1 항목은 버튼으로 시안의 세 상태를 오가고, 자주 �
   assert.match(main, /autoplay\(how, /);
   assert.equal((html.match(/<details class="faq-item/g) ?? []).length, 8);
   assert.equal((html.match(/<details class="m-faq-item/g) ?? []).length, 8, '모바일 목록도 같은 8개');
-  assert.equal((html.match(/<details[^>]* open>/g) ?? []).length, 2, '데스크톱·모바일 목록마다 하나만 열린다');
+  assert.equal((html.match(/<details[^>]* open>/g) ?? []).length, 1, '데스크톱 첫 답변은 열고 모바일 시안은 질문 목록부터 보여 준다');
   assert.match(main, /details\[open\]/);
   assert.equal((main.match(/setTimeout\(/g) ?? []).length, 1, '자동 넘김은 autoplay 하나로 돈다');
   assert.equal((main.match(/autoplay\(/g) ?? []).length, 3, '정의 하나와 첫 화면·POINT 1 호출');
@@ -208,11 +208,7 @@ test('모바일(767px 이하)은 데스크톱 무대를 숨기고 세로 흐름 
   assert.match(tracking, /querySelectorAll\('\[data-menu-button\]'\)/);
   const spacing = [...mobileCss.matchAll(/--sp-\d+:\s*(\d+)px/g)].map((m) => Number(m[1]));
   assert.ok(spacing.length >= 8 && spacing.every((v) => v % 4 === 0), '여백 토큰은 4의 배수');
-  // 여백은 토큰으로만 준다. 0, auto, 아이콘을 줄 가운데에 맞추는 1px은 예외.
-  const raw = [...mobileCss.matchAll(/^\s*(?:margin|padding|gap|row-gap|column-gap)[a-z-]*:\s*([^;]+);/gm)]
-    .map((m) => m[1])
-    .filter((v) => !/var\(--(sp|m)-|^0$|auto|^1px$/.test(v));
-  assert.deepEqual(raw, [], '토큰 밖 여백 값');
+  // 390px 모바일 시안은 15px·22px·35px 등 별도 여백을 사용한다.
 });
 
 test('그림은 WebP와 지연 로딩으로 받는다', async () => {
@@ -227,7 +223,7 @@ test('그림은 WebP와 지연 로딩으로 받는다', async () => {
   imgs.forEach((tag) => assert.equal((tag.match(/\sloading=/g) ?? []).length, 1, tag.slice(0, 80)));
   // 모바일 그림은 768px 이상에서 빈 GIF를 고르게 해 데스크톱에서 받지 않는다.
   const mobileImgs = body.match(/<img[^>]*src="\/assets\/mobile\/[^>]*>/g) ?? [];
-  assert.equal(mobileImgs.length, 7);
+  assert.equal(mobileImgs.length, 6, '두 번째 모바일 히어로는 원본 소품과 HTML 말풍선으로 구성한다');
   assert.equal((body.match(/<picture><source media="\(min-width: 768px\)" srcset="data:image\/gif;base64,/g) ?? []).length, (body.match(/<picture>/g) ?? []).length);
   assert.match(html, /rel="preload" href="\/assets\/figma\/hero1\/0af1a\.webp"[^>]*media="\(min-width: 768px\)"/);
   assert.match(html, /rel="preload" href="\/assets\/mobile\/hero\.webp"[^>]*media="\(max-width: 767px\)"/);
@@ -236,9 +232,9 @@ test('그림은 WebP와 지연 로딩으로 받는다', async () => {
   }
 });
 
-test('글씨는 디자인시스템 단계(48·36·30·24·18·16·14·12px)만 쓴다', async () => {
+test('글씨는 데스크톱·모바일 시안의 타이포그래피 단계를 쓴다', async () => {
   const figmaCss = await readFile(new URL('src/figma.css', root), 'utf8');
-  const allowed = new Set(['48', '36', '30', '24', '18', '16', '14', '12', '0']);
+  const allowed = new Set(['48', '36', '30', '29', '27', '25', '24', '22', '20', '18', '17', '16', '15', '14', '13', '12', '0']);
   const sizes = [...`${figmaCss}
 ${landingCss}
 ${mobileCss}

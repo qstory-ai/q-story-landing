@@ -497,7 +497,7 @@
 /* ---- 모바일(랜딩과 같은 767px 기준) ---- */
 @media (max-width: 767px) {
   .partner-main {
-    padding: calc(var(--m-bar) + 32px) var(--m-gutter) 96px;
+    padding: calc(var(--m-bar) + 40px) var(--m-gutter) 56px;
   }
 
   .partner-title,
@@ -521,14 +521,14 @@
   }
 
   .partner-card {
-    gap: 28px;
-    padding: 28px 20px;
+    gap: 24px;
+    padding: 24px 18px;
     border-radius: 24px;
   }
 
   .field-row {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .field-label {
@@ -579,17 +579,17 @@
   }
 
   .partner-submit {
-    width: 100%;
+    width: fit-content;
   }
 
   .partner-result {
-    padding-top: 24px;
+    padding-top: 80px;
   }
 
   .result-icon {
-    width: 96px;
-    height: 96px;
-    margin-bottom: 24px;
+    width: 86px;
+    height: 86px;
+    margin-bottom: 38px;
   }
 
   .result-icon img {
@@ -603,12 +603,44 @@
 
   .result-actions {
     flex-direction: column;
-    align-self: stretch;
+    align-items: center;
     gap: 12px;
-    margin-top: 32px;
+    margin-top: 60px;
   }
 
   .p-btn {
-    font-size: 16px;
+    height: 48px;
+    padding-inline: 28px;
+    font-size: 18px;
+    box-shadow: none;
   }
+
+  .partner { max-width: 560px; }
+  .partner-title, .result-title { font-size: 22px; line-height: 28px; }
+  .partner-lead { margin-top: 16px; font-size: 13px; line-height: 18px; }
+  .partner-form { margin-top: 24px; }
+  .field { gap: 8px; }
+  .field-label { line-height: 22px; font-weight: 700; }
+  .type-options { gap: 8px; }
+  .type-option, .type-option:has(input:checked) { min-height: 64px; padding: 10px 14px; gap: 10px; border-radius: 17px; }
+  .type-option img { width: 43px; height: 43px; }
+  .type-text strong { font-size: 14px; line-height: 20px; font-weight: 400; }
+  .type-text small { font-size: 11px; line-height: 16px; font-weight: 400; }
+  /* 16px inputs keep iOS from zooming while preserving the design's 50px fields. */
+  .partner-form input[type='text'], .partner-form input[type='tel'], .partner-form input[type='email'] { height: 50px; padding-inline: 16px; border-radius: 14px; font-weight: 400; }
+  .partner-form textarea { height: 150px; padding: 16px 16px 40px; font-weight: 400; line-height: 22px; }
+  .counter { font-size: 12px; right: 16px; bottom: 16px; }
+  .consent { margin-top: 24px; }
+  .consent-row { gap: 4px 8px; }
+  .consent-check { gap: 8px; font-size: 13px; line-height: 20px; font-weight: 400; }
+  .consent-check input { width: 18px; height: 18px; border-radius: 5px; }
+  .consent-more { font-size: 12px; line-height: 20px; font-weight: 400; }
+  .partner-submit { margin-top: 24px; font-size: 16px; }
+  .result-text { max-width: 350px; margin-top: 15px; font-size: 13px; line-height: 18px; font-weight: 700; }
+  .result-icon img { width: 40px; height: 40px; }
+  .result-icon--error { position: relative; font-size: 0; }
+  .result-icon--error::before, .result-icon--error::after { content: ''; position: absolute; width: 40px; height: 4px; border-radius: 4px; background: #ff6685; transform: rotate(45deg); }
+  .result-icon--error::after { transform: rotate(-45deg); }
+  .result-actions .p-btn--fill { order: -1; }
+  [data-partner-view='error'] .result-actions { margin-top: 42px; }
 }

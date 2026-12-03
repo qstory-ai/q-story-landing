@@ -1,7 +1,6 @@
-// 모바일(767px 이하) 화면. 시안이 없어 데스크톱 시안(Figma 1401:1381)의 문구·색·그림을 세로 흐름으로 다시 짠 것이다.
+// 모바일(767px 이하) 화면. Figma 1511:1401 / 1522:183–1043의 390px 시안을 일반 문서 흐름으로 구현한다.
 // assemble.mjs가 각 구역 안에 <div class="m">로 넣는다. 데스크톱 무대(.art)와 같은 구역을 쓰므로 구역 수와 id는 그대로다.
-// 글자 크기는 디자인 시스템 단계(30/24/18/16/14/12)만, 여백은 4의 배수 토큰(--sp-*)만 쓴다.
-// /assets/mobile/*.webp 는 데스크톱 시안의 태블릿 목업을 잘라 둔 그림이다(scripts/figma/mobile-shots.mjs).
+// 그림은 모바일 시안의 원본 에셋과 태블릿·캐릭터 합성 그림을 사용한다. 본문과 조작부는 실제 HTML이다.
 
 // 모바일 그림. .m이 display: none이어도 Chromium은 지연 로딩 그림을 부모 구역이 가까워지면 받는다.
 // 그래서 768px 이상에서는 <source>가 1x1 빈 GIF(data URI)를 고르게 해 요청 자체를 막는다.
@@ -54,25 +53,32 @@ export function mobileSections() {
           <a class="m-btn m-btn--white" href="#start" data-player-link="" data-cta-location="hero-mobile">동화 체험하기 →</a>
           <a class="m-btn m-btn--line" href="#how" data-cta-location="hero-how-mobile">어떻게 이용하나요? →</a>
         </div>
-        ${img("/assets/mobile/hero.webp", "Q-Story 동화 화면. 단이가 두두에게 질문하고 두두가 듣고 있다", 710, 595, "m-hero-img", true)}
+        ${img("/assets/mobile/hero.webp", "동화 속 단이와 두두의 화면 앞에서 큐돌이가 손을 흔들어요", 390, 296, "m-hero-img", true)}
         </div>
         <div class="m-hero-slide" data-m-slide="1" role="group" aria-roledescription="슬라이드" aria-label="2 / 3" aria-hidden="true" inert="">
         <p class="m-chip m-chip--hero-pink">호기심 쑥쑥</p>
         <h2 class="m-title m-title--hero">동화 속 친구에게<br>직접 질문해보세요</h2>
         <p class="m-sub">궁금한 건 마음껏 묻고,<br>나만의 생각으로 이야기를 만들어가요</p>
         <div class="m-btns">
-          <a class="m-btn m-btn--white" href="#start" data-player-link="" data-cta-location="hero-2-mobile">동화 체험하기 →</a>
+          <a class="m-btn m-btn--purple" href="#start" data-player-link="" data-cta-location="hero-2-mobile">동화 체험하기 →</a>
         </div>
-        ${img("/assets/mobile/hero-2.webp", "두두와 나눈 대화. 왜 양말로 깃발을 만들었는지 묻고 두두가 대답한다", 700, 587, "m-hero-img", false)}
+        <div class="m-hero-conversation">
+          ${img('/assets/figma/hero2/4bfde.webp', '', 133, 133, 'm-hero-magnifier')}
+          ${img('/assets/figma/mobile/dudu.webp', '동화 속 친구 두두', 124, 124, 'm-hero-dudu')}
+          <p class="m-bubble m-bubble--question">왜 종이 말고 양말로 깃발을 만들었어?</p>
+          <p class="m-bubble m-bubble--answer">종이 깃발은 바람에 자꾸 떨어졌거든.<br>양말은 기둥에 쏙 끼울 수 있어서<br>안 떨어져!</p>
+          <p class="m-bubble m-bubble--followup">그 양말은 누구 거야?</p>
+          ${img('/assets/figma/hero2/7fc50.webp', '', 42, 42, 'm-hero-star')}
+        </div>
         </div>
         <div class="m-hero-slide" data-m-slide="2" role="group" aria-roledescription="슬라이드" aria-label="3 / 3" aria-hidden="true" inert="">
         <p class="m-chip m-chip--hero-green">생각 한 걸음</p>
         <h2 class="m-title m-title--hero">정답을 찾는 아이보다<br>질문을 만드는 아이로</h2>
         <p class="m-sub">궁금해하고, 생각하고, 표현하는 힘.<br>Q-Story의 동화에서 시작해요.</p>
         <div class="m-btns">
-          <a class="m-btn m-btn--white" href="#start" data-player-link="" data-cta-location="hero-3-mobile">동화 체험하기 →</a>
+          <a class="m-btn m-btn--purple" href="#start" data-player-link="" data-cta-location="hero-3-mobile">동화 체험하기 →</a>
         </div>
-        ${img("/assets/mobile/hero-3.webp", "태블릿 속 Q-Story 화면. 아름 기자가 두두를 인터뷰하고 있다", 600, 503, "m-hero-img", false)}
+        ${img("/assets/mobile/hero-3.webp", "두두를 인터뷰하며 오늘은 어떤 이야기를 읽을지 생각해요", 390, 296, "m-hero-img", false)}
         </div>
         </div>
         <div class="m-hero-dots">
@@ -84,14 +90,13 @@ export function mobileSections() {
       </div>`;
 
   const quotes = [
-    ['현실적인 마음', '“매번 옆에서 챙겨주지 않아도 아이가 즐겁게 할 수 있는 게 있으면 좋겠어요”', '잠깐의 여유가 필요한 순간'],
-    ['교육적인 마음', '“이왕이면 아이의 성장에 도움이 되는 콘텐츠였으면 좋겠어요.”', '아이에게 좋은 것을 주고 싶은 순간'],
+    ['현실적인 마음', '“매번 옆에서 챙겨주지 않아도<br>아이가 즐겁게 할 수 있는 게 있으면 좋겠어요”', '잠깐의 여유가 필요한 순간'],
+    ['교육적인 마음', '“이왕이면 아이의 성장에<br>도움이 되는 콘텐츠였으면 좋겠어요.”', '아이에게 좋은 것을 주고 싶은 순간'],
   ];
   s.about = `<div class="m m-wrap">
-        ${head({ chip: '부모의 마음', title: '아이에게 좋은 것만 주고 싶은 마음,<br>하지만 현실은 쉽지 않죠.' })}
-        <div class="m-mascot">${img('/assets/figma/problem/16c30.webp', '', 386, 410)}</div>
+        ${head({ chip: '부모의 마음', title: '아이에게 <em class="m-em--purple">좋은 것만 주고 싶은 마음</em>,<br>하지만 현실은 쉽지 않죠.' })}
         <ul class="m-cards">${quotes
-          .map(([tag, q, when]) => `<li class="m-card m-card--lavender m-quote">${chip(tag)}<p class="m-card-body m-card-body--strong">${q}</p><p class="m-tag">${when}</p></li>`)
+          .map(([tag, q, when], i) => `<li class="m-card m-quote m-quote--${i}">${chip(tag)}<p class="m-card-body m-card-body--strong">${q}</p><p class="m-tag">${when}</p></li>${i === 0 ? `<li class="m-quote-portrait">${img('/assets/figma/problem/16c30.webp', '', 386, 410)}</li>` : ''}`)
           .join('')}</ul>
         <p class="m-closing">부모의 여유와 아이에게 좋은 경험,<br>함께 만들 수 없을까요?</p>
       </div>`;
@@ -103,7 +108,7 @@ export function mobileSections() {
     ['Q-Story', true, [['스스로 즐겨요', false], ['마음 편히 쉬어요', false], ['스스로 묻고 생각해요', false]]],
   ];
   const axes = ['아이의 재미', '부모의 여유', '교육적 가치'];
-  s.compare = `<div class="m m-wrap">
+  s.compare = `<div class="m m-wrap m-compare-section">
         ${head({ chip: 'Q-Story의 독서', title: '부모의 여유와 아이에게 좋은 경험,<br>꼭 둘 중 하나를 선택해야 할까요?', sub: '아이의 재미, 부모의 여유, 교육적 가치. Q-Story는 셋을 함께 생각해요.' })}
         <ul class="m-cards">${compare
           .map(
@@ -116,16 +121,17 @@ export function mobileSections() {
 
   const studies = [
     ['선행연구 01', '더 깊은 이야기 이해', '질문과 피드백이 함께하는 대화형 독서에서 아이들의 이야기 이해도가 더 높게 나타났어요.', 'Xu et al. (2022). Child Development, 93(2), e149–e167.', 'blue'],
-    ['선행연구 02', '스스로 질문하는 힘', 'AI 기반의 반복적인 개별 대화 연습에서 아이들의 질문 빈도와 인지적 복잡성이 높게 나타났어요.', 'Zhang et al. (2026). Journal of Applied Developmental Psychology.', 'green'],
+    ['선행연구 02', '스스로 질문하는 힘', 'AI 기반의 반복적인 개별 대화 연습에서 아이들의 질문 빈도와 인지적 복잡성이 높게 나타났어요.', 'Zhang et al. (2026). Journal of Applied Developmental Psychology, 107, 102014.', 'green'],
   ];
-  s.research = `<div class="m m-wrap">
+  s.research = `<div class="m m-wrap m-research">
+        ${img('/assets/figma/hero2/4bfde.webp', '', 94, 94, 'm-research-icon')}
         ${head({ chip: '연구 기반 설계', title: '아이의 질문으로 만드는<br>더 깊은 독서 경험' })}
         <ul class="m-cards">${studies
           .map(([b, t, d, c, tone]) => `<li class="m-card m-card--line-${tone}">${chip(b, tone)}<h3 class="m-card-title">${t}</h3><p class="m-card-body">${d}</p><p class="m-source">${c}</p></li>`)
           .join('')}</ul>
         <div class="m-partners">
           <p class="m-partners-title">전문가와 함께 연구 · 개발 중이에요</p>
-          <ul><li><a href="https://www.instagram.com/mesocnf/" target="_blank" rel="noopener noreferrer">연세대학교 아동가족학회 MESO</a></li><li><a href="https://childlab.yonsei.ac.kr/" target="_blank" rel="noopener noreferrer">연세대학교 발달심리 연구실</a></li></ul>
+          <ul><li><a href="https://childlab.yonsei.ac.kr/" target="_blank" rel="noopener noreferrer">연세대학교 발달심리 연구실</a></li><li><a href="https://www.instagram.com/mesocnf/" target="_blank" rel="noopener noreferrer">연세대학교 아동가족학회 MESO</a></li></ul>
         </div>
       </div>`;
 
@@ -140,7 +146,7 @@ export function mobileSections() {
       '/assets/mobile/how-3.webp', '책 읽은 후 활동 고르기 화면. 꼬마 기자단, 오늘은 내가 동화작가, 나만의 로봇 만들기 중 동화작가가 골라져 있다'],
   ];
   s.how = `<div class="m m-wrap">
-        ${head({ chip: '이용 방법', tone: 'orange', title: '듣기만 하는 동화에서,<br><em class="m-em--orange">대화하는 동화</em>로', sub: '동화 속 등장인물이 아이의 친구가 되어 함께 이야기하고, 묻고, 대답해요.' })}
+        ${head({ chip: '이용 방법', tone: 'orange', title: '<span data-m-how-title>듣기만 하는 동화에서, <em class="m-em--orange">대화하는 동화</em>로</span>', sub: '<span data-m-how-sub>큐돌이가 아이의 친구가 되어<br>함께 이야기하고, 묻고, 대답해요.</span>' })}
         <div class="m-panel m-panel--orange m-how">
           <div class="m-how-shots">${points
             .map(([, , src, alt], i) => `<div class="m-how-shot${i === 0 ? ' is-on' : ''}" data-m-acc-shot="${i}"${i === 0 ? '' : ' aria-hidden="true"'}>${img(src, alt, 622, 370, 'm-shot')}</div>`)
@@ -151,29 +157,39 @@ export function mobileSections() {
                 `<li class="m-point${i === 0 ? ' is-open' : ''}"><h3 class="m-card-title"><button type="button" class="m-point-btn" data-m-acc-item="${i}" aria-expanded="${i === 0}" aria-controls="m-how-${i}">${t}<span class="m-point-chev" aria-hidden="true"></span></button></h3><p class="m-card-body" id="m-how-${i}"${i === 0 ? '' : ' hidden'}>${d}</p></li>`,
             )
             .join('')}</ul>
-          <div class="m-how-foot"><button type="button" class="auto-toggle auto-toggle--m-how" data-auto-toggle aria-pressed="false" aria-label="자동 넘김 멈추기"><span class="auto-toggle-icon" aria-hidden="true"></span></button></div>
+          <div class="m-how-foot">${points.map((_, i) => `<button type="button" class="m-hero-dot" data-m-acc-dot="${i}" aria-label="이용 방법 ${i + 1} 보기"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}<button type="button" class="auto-toggle auto-toggle--m-how" data-auto-toggle aria-pressed="false" aria-label="자동 넘김 멈추기"><span class="auto-toggle-icon" aria-hidden="true"></span></button></div>
         </div>
       </div>`;
 
   const steps = [
-    ['01', '호기심', '이야기 속에서 궁금한 것을 발견해요.', '“왜 그럴까?”', 'yellow'],
-    ['02', '대화', '궁금한 것을 묻고 자신의 생각을 나눠요.', '“다른 방법은 없을까?”', 'blue'],
-    ['03', '확장', '이야기 너머를 탐구하고 나만의 상상을 펼쳐요.', '“나는 이렇게 생각해!”', 'pink'],
+    ['01', '호기심', '이야기 속에서 궁금한 것을<br>발견해요.', '“왜 그럴까?”', 'yellow', 'hero2/7fc50'],
+    ['02', '대화', '궁금한 것을 묻고<br>자신의 생각을 나눠요.', '“다른 방법은 없을까?”', 'blue', 'think/eaf8f'],
+    ['03', '확장', '이야기 너머를 탐구하고<br>나만의 상상을 펼쳐요.', '“나는 이렇게 생각해!”', 'pink', 'think/ebdea'],
   ];
-  s.think = `<div class="m m-wrap">
-        ${head({ chip: '교육적 지향점', title: 'AI가 답을 알려주는 시대,<br>스스로 생각하는 아이로.', sub: '호기심에서 시작해 대화로 생각을 넓히고, 탐구와 창작으로 이어지는 독서 경험을 만들어갑니다.' })}
+  s.think = `<div class="m m-wrap m-think-section">
+        ${head({ chip: '교육적 지향점', title: 'AI가 답을 알려주는 시대,<br><em class="m-em--purple">스스로 생각하는 아이</em>로.', sub: '호기심에서 시작해 대화로 생각을 넓히고,<br>탐구와 창작으로 이어지는 독서 경험을 만들어갑니다.' })}
         <ol class="m-cards">${steps
-          .map(([n, t, d, q, tone]) => `<li class="m-card m-step m-tone--${tone}"><p class="m-step-no">${n}</p><h3 class="m-card-title">${t}</h3><p class="m-card-body">${d}</p><p class="m-step-quote">${q}</p></li>`)
+          .map(([n, t, d, q, tone, icon]) => `<li class="m-card m-step m-tone--${tone}">${img(`/assets/figma/${icon}.webp`, '', 105, 105, 'm-step-icon')}<p class="m-step-no">${n}</p><h3 class="m-card-title">${t}</h3><p class="m-card-body">${d}</p><p class="m-step-quote">${q}</p></li>`)
           .join('')}</ol>
       </div>`;
 
-  s.report = `<div class="m m-wrap">
-        ${head({ title: '우리 아이의 독서활동을<br><em class="m-em--blue">리포트</em>로 확인해요', sub: '아이가 무엇을 궁금해하고 어떤 생각을 했는지 짧게 살펴보세요.' })}
+  s.report = `<div class="m m-wrap m-report-section">
+        ${head({ chip: '아이와 함께하는 리포트', tone: 'blue', title: '우리 아이의 독서활동을<br><em class="m-em--blue">리포트</em>로 확인해요', sub: '아이가 무엇을 궁금해하고 어떤 생각을 했는지<br>짧게 살펴보세요.' })}
         <div class="m-panel m-panel--blue">
-          <p class="m-panel-lead">함께 읽어주지 못해도,<br>아이의 생각을 만날 수 있도록</p>
-          <p class="m-panel-card">아이가 남긴 질문과 관심사부터 함께 이야기할 후속 질문까지, 하나의 리포트로 만나보세요.</p>
-          <ul class="m-pills">${['활동 요약', '관심과 생각', '대화 기록', '후속 질문'].map((t) => `<li>${t}</li>`).join('')}</ul>
-          ${img('/assets/mobile/report.webp', '꼬마 기자단 리포트 화면. 아이가 장갑으로 깃발을 만드는 방법을 제안했다는 요약이 보인다', 690, 477, 'm-shot')}
+          <p class="m-panel-lead"><span>함께 읽어주지 못해도,</span>아이의 생각을<br>만날 수 있도록</p>
+          <p class="m-panel-card">아이가 남긴 질문과 관심사부터<br>함께 이야기할 후속 질문까지,<strong>하나의 리포트로 만나보세요.</strong></p>
+          <ul class="m-pills">${['활동 요약', '대화 기록', '관심과 질문', '후속 질문'].map((t) => `<li>${t}</li>`).join('')}</ul>
+          <div class="m-report-preview">
+            ${img('/assets/mobile/report.webp', '꼬마 기자단이 만든 큐스토리 어린이신문', 350, 205, 'm-report-visual')}
+            <div class="m-report-example">
+              <h3>오늘 발견한 아이의 생각</h3>
+              <dl>
+                <div><dt>아이가 한 말</dt><dd>“기둥 위에 장갑을 끼우면 되잖아!”</dd></div>
+                <div><dt>오늘의 활동</dt><dd>장갑으로 깃발을 만드는 방법을 제안하고,<br>동굴섬으로 떠나는 모험을 상상했어요.</dd></div>
+                <div><dt>함께 나눌 질문</dt><dd>“우리 집에서는 또 무엇으로 깃발을 만들 수 있을까?”</dd></div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>`;
 
@@ -181,10 +197,10 @@ export function mobileSections() {
     ['아이에게', 'yellow', '즐겁게 읽고,<br>자유롭게 생각하는 시간', ['생생한 그림과 음성으로 이야기에 빠져들어요', '궁금한 것을 묻고 자신의 생각을 나눠요', '동화가 끝나도 탐구하고 상상해요']],
     ['부모에게', 'purple', '나만의 여유와<br>아이를 이해하는 시간', ['아이의 독서 시간에 잠깐의 여유를 가져요', '리포트에서 아이의 생각을 발견해요', '아이의 질문과 창작물을 바탕으로 함께 이야기해요']],
   ];
-  s.benefit = `<div class="m m-wrap">
-        ${head({ chip: 'Q-Story가 주는 시간', title: '아이에게는 즐거운 독서를,<br>부모에게는 마음 편한 여유를' })}
+  s.benefit = `<div class="m m-wrap m-benefit-section">
+        ${head({ chip: 'Q-Story가 주는 시간', title: '아이에게는 <em class="m-em--purple">즐거운 독서</em>를,<br>부모에게는 <em class="m-em--purple">마음 편한 여유</em>를' })}
         <ul class="m-cards">${benefits
-          .map(([who, tone, t, items]) => `<li class="m-card m-card--line-${tone}">${chip(who, tone)}<h3 class="m-card-title">${t}</h3><ul class="m-checks m-tone--${tone}">${items.map((x) => `<li>${check}<span>${x}</span></li>`).join('')}</ul></li>`)
+          .map(([who, tone, t, items], i) => `<li class="m-card m-benefit m-card--line-${tone}">${img(`/assets/figma/benefit/${i === 0 ? 'd0c3d' : '92ea3'}.webp`, '', i === 0 ? 108 : 132, i === 0 ? 129 : 133, 'm-benefit-portrait')}${chip(who, tone)}<h3 class="m-card-title">${t}</h3><ul class="m-checks m-tone--${tone}">${items.map((x) => `<li>${check}<span>${x}</span></li>`).join('')}</ul></li>`)
           .join('')}</ul>
       </div>`;
 
@@ -199,7 +215,7 @@ export function mobileSections() {
   s.faq = `<div class="m m-wrap">
         ${head({ title: '자주 묻는 질문', sub: 'Q-story를 시작하기 전, 궁금한 점을 확인해보세요.' })}
         <div class="m-faq faq-list">${faqData
-          .map(([q, a], i) => `<details class="m-faq-item"${i === 0 ? ' open' : ''}><summary><span class="m-faq-q" aria-hidden="true">Q</span><span>${q}</span></summary><p>${a}</p></details>`)
+          .map(([q, a]) => `<details class="m-faq-item"><summary><span class="m-faq-q" aria-hidden="true">Q</span><span>${q}</span></summary><p>${a}</p></details>`)
           .join('')}</div>
       </div>`;
 
@@ -213,6 +229,7 @@ export function mobileSections() {
       </div>`;
 
   s.footer = `<div class="m m-wrap m-footer">
+        <a class="m-footer-logo" href="#top" aria-label="Q-Story 홈">${img('/assets/figma/mobile/footer-logo.svg', 'Q-Story', 230, 120)}</a>
         <div class="m-foot-group">
           <h2>회사 정보</h2>
           <p><span>대표: 강지명</span><span>전화번호: <a href="tel:010-7543-6779">010-7543-6779</a></span></p>
