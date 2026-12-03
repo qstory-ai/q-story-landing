@@ -124,7 +124,6 @@ export function mobileSections() {
     ['선행연구 02', '스스로 질문하는 힘', 'AI 기반의 반복적인 개별 대화 연습에서 아이들의 질문 빈도와 인지적 복잡성이 높게 나타났어요.', 'Zhang et al. (2026). Journal of Applied Developmental Psychology, 107, 102014.', 'green'],
   ];
   s.research = `<div class="m m-wrap m-research">
-        ${img('/assets/figma/hero2/4bfde.webp', '', 94, 94, 'm-research-icon')}
         ${head({ chip: '연구 기반 설계', title: '아이의 질문으로 만드는<br>더 깊은 독서 경험' })}
         <ul class="m-cards">${studies
           .map(([b, t, d, c, tone]) => `<li class="m-card m-card--line-${tone}">${chip(b, tone)}<h3 class="m-card-title">${t}</h3><p class="m-card-body">${d}</p><p class="m-source">${c}</p></li>`)
