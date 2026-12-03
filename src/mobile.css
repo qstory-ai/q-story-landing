@@ -18,7 +18,7 @@
   --sp-12: 48px;
   --sp-16: 64px;
   --m-gutter: var(--sp-5);
-  --m-bar: 64px;
+  --m-bar: 60px;
   --orange: #fd7b26;
   --blue: #5eb6f6;
   --muted: #5e5577;
@@ -339,11 +339,9 @@
   .m-bar {
     display: flex;
     align-items: center;
-    gap: var(--sp-3);
     height: var(--m-bar);
-    padding: 0 var(--sp-4) 0 var(--m-gutter);
+    padding: 0 8px 0 var(--m-gutter);
     background: #fff;
-    box-shadow: 0 1px 0 #efedf2;
     pointer-events: auto;
   }
 }
@@ -353,28 +351,8 @@
 }
 
 .m-logo img {
-  width: 96px;
+  width: 101px;
   height: auto;
-}
-
-.m-bar-cta {
-  padding: var(--sp-2) var(--sp-4);
-  border-radius: 999px;
-  background: var(--purple);
-  color: #fff !important;
-  font-size: 14px; /* Small */
-  line-height: 22px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.m-bar-login {
-  color: var(--purple) !important;
-  font-size: 14px; /* Small */
-  line-height: 22px;
-  font-weight: 800;
-  text-decoration: none;
-  white-space: nowrap;
 }
 
 .m-menu-button {
@@ -392,7 +370,7 @@
 .m-menu-button span::before,
 .m-menu-button span::after {
   display: block;
-  width: 22px;
+  width: 16px;
   height: 2px;
   border-radius: 2px;
   background: var(--purple);
@@ -410,11 +388,11 @@
 }
 
 .m-menu-button span::before {
-  top: -7px;
+  top: -6px;
 }
 
 .m-menu-button span::after {
-  top: 7px;
+  top: 6px;
 }
 
 /* ---- 첫 화면 ---- */
