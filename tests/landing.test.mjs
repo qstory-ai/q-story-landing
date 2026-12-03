@@ -49,9 +49,8 @@ test('무료 체험 CTA는 웹앱의 《나 대신 좀 자 줘!》 읽기 전 �
 
 test('로그인/회원가입은 웹앱 /login, 협업하기는 /partner 문의 화면으로 간다', () => {
   assert.match(html, /data-app-login[^>]*href="https:\/\/demo\.qstory\.ai\.kr\/login"/);
-  // 머리글에도 무료 체험하기와 나란히 로그인/회원가입을 둔다(데스크톱 .header-login, 모바일 .m-bar-login).
   assert.match(html, /class="header-login" data-app-login(?:="")? data-cta-location="header-login"/);
-  assert.match(html, /class="m-bar-login" data-app-login data-cta-location="header-mobile-login"/);
+  assert.match(html, /class="menu-login" data-app-login data-cta-location="menu-login"/);
   assert.match(tracking, /\$\{appUrl\}\/login/);
   assert.match(html, /href="\/partner" data-partner-link/);
   assert.match(viteConfig, /partner: 'partner\.html'/);
