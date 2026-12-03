@@ -1258,7 +1258,6 @@
 
 .m-research { position: relative; }
 .m-research > picture, .m-benefit > picture, .m-step > picture { position: absolute; inset: 0; pointer-events: none; }
-.m-research-icon { position: absolute; width: 94px; top: 24px; right: -3px; }
 .m-research .m-card { justify-items: center; text-align: center; padding: 24px 8px; box-shadow: 0 6px 12px rgb(46 31 69 / 7%); }
 .m-research .m-card--line-blue { background: #bfe4ff; }
 .m-research .m-card--line-green { background: #bcefd0; }
@@ -1286,13 +1285,13 @@
 .m-how-foot { height: 20px; min-height: 20px; margin-top: 4px; margin-bottom: -8px; }
 
 .m-think-section .m-head, .m-report-section .m-head { margin-bottom: 22px; }
-.m-think-section .m-cards { gap: 24px; overflow: hidden; }
+.m-think-section .m-cards { gap: 24px; }
 .m-step { position: relative; min-height: 280px; padding: 35px; gap: 10px; border-radius: 32px; box-shadow: 0 7px 11px rgb(46 31 69 / 7%); }
 .m-tone--yellow { background: #ffeea8; }
 .m-tone--blue { background: #bfe4ff; }
 .m-tone--pink { background: #ffc2d0; }
-.m-step-icon { position: absolute; top: -46px; right: 16px; width: 105px; }
-.m-step:first-child .m-step-icon { top: -50px; right: 28px; transform: rotate(-22deg); }
+.m-step-icon { position: absolute; top: 8px; right: 5px; width: 105px; }
+.m-step:first-child .m-step-icon { top: 3px; right: 5px; transform: rotate(-22deg); }
 .m-step-no { font-size: 13px; line-height: 20px; color: #e6bb2f; font-weight: 700; }
 .m-tone--blue .m-step-no { color: #4299d8; }
 .m-tone--pink .m-step-no { color: #e34e6e; }
@@ -1309,7 +1308,7 @@
 .m-report-preview { width: calc(100% + 40px); margin: 40px -20px 0; padding-bottom: 26px; }
 .m-report-preview > picture { display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 16px rgb(0 0 0 / 10%); }
 .m-report-visual { width: 100%; }
-.m-report-example { position: relative; width: calc(100% - 20px); margin: -55px 0 0 20px; padding: 22px 20px; border: 2px solid var(--blue); border-radius: 24px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 10%); color: #2a1f45; }
+.m-report-example { position: relative; width: calc(100% - 20px); margin: -60.5px 0 0 28.65px; padding: 22px 20px; border: 2px solid var(--blue); border-radius: 24px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 10%); color: #2a1f45; }
 .m-report-example h3 { font-size: 17px; line-height: 24px; font-weight: 800; }
 .m-report-example dl { display: grid; gap: 10px; margin: 10px 0 0; }
 .m-report-example dl > div { display: grid; gap: 4px; padding: 12px 16px; border-radius: 14px; background: #fff6d2; }
@@ -1317,7 +1316,7 @@
 .m-report-example dl > div:nth-child(3) { background: #eae2fa; }
 .m-report-example dt { color: #5e5577; font-size: 12px; line-height: 17px; }
 .m-report-example dd { margin: 0; font-size: 11px; line-height: 16px; font-weight: 700; }
-.m-benefit-section .m-cards { gap: 24px; overflow: hidden; }
+.m-benefit-section .m-cards { gap: 24px; }
 .m-benefit { position: relative; padding: 24px 20px; gap: 16px; }
 .m-benefit.m-card--line-yellow { background: #ffeea8; }
 .m-benefit.m-card--line-purple { background: #d5c5f5; }
@@ -1366,7 +1365,6 @@
   .m-quote br { display: none; }
   .m-step { padding-inline: 24px; }
   .m-step-quote { padding-inline: 14px; font-size: 18px; }
-  .m-research-icon { width: 70px; }
   .m-compare { padding: 20px; }
   .m-compare dd { font-size: 14px; }
   .m-together-card .m-card-title { font-size: 18px; }
