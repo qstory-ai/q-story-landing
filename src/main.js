@@ -140,6 +140,9 @@ if (how) {
   const states = [...acc.querySelectorAll('[data-acc-state]')];
   const mItems = [...how.querySelectorAll('[data-m-acc-item]')];
   const mShots = [...how.querySelectorAll('[data-m-acc-shot]')];
+  const mDots = [...how.querySelectorAll('[data-m-acc-dot]')];
+  const mTitle = how.querySelector('[data-m-how-title]');
+  const mSub = how.querySelector('[data-m-how-sub]');
   let current = 0;
   const show = (index) => {
     current = (index + states.length) % states.length;
@@ -155,12 +158,22 @@ if (how) {
       if (i === current) shot.removeAttribute('aria-hidden');
       else shot.setAttribute('aria-hidden', 'true');
     });
+    mDots.forEach((dot, i) => {
+      if (i === current) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    if (mTitle) mTitle.innerHTML = current === 2
+      ? '아이와 캐릭터의 활발한 <em class="m-em--orange">상호작용</em>'
+      : '듣기만 하는 동화에서, <em class="m-em--orange">대화하는 동화</em>로';
+    if (mSub) mSub.innerHTML = current === 0
+      ? '큐돌이가 아이의 친구가 되어<br>함께 이야기하고, 묻고, 대답해요.'
+      : '동화 속 등장인물이 아이의 친구가 되어<br>함께 이야기하고, 묻고, 대답해요.';
   };
   const auto = autoplay(how, () => show(current + 1), 5000);
   how.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-acc-item], [data-m-acc-item]');
+    const button = event.target.closest('[data-acc-item], [data-m-acc-item], [data-m-acc-dot]');
     if (!button) return;
-    show(Number(button.dataset.accItem ?? button.dataset.mAccItem));
+    show(Number(button.dataset.accItem ?? button.dataset.mAccItem ?? button.dataset.mAccDot));
     auto.restart();
     if (button.dataset.accItem !== undefined) states[current].querySelector(`[data-acc-item="${current}"]`)?.focus();
   });

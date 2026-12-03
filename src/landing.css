@@ -520,6 +520,10 @@ body {
   background: rgba(255, 255, 255, 0.55);
 }
 
+.auto-toggle[hidden] {
+  display: none;
+}
+
 .auto-toggle-icon {
   display: block;
   width: 8px;
