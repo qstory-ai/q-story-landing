@@ -190,8 +190,8 @@ export function mobileSections() {
 
   s.start = `<div class="m m-wrap m-cta">
         <h2 class="m-title">우리 아이는 동화 속에서<br>어떤 생각을 펼칠까요?</h2>
-        <p class="m-sub">앱 설치나 회원가입 없이, 아이가 직접 질문하고 대화하는 동화를 만나보세요.</p>
-        <a class="m-btn m-btn--white" href="#start" data-player-link data-cta-location="start-mobile">무료로 체험하기 →</a>
+        <p class="m-sub">앱 설치나 회원가입 없이,<br>아이가 직접 질문하고 대화하는 동화를 만나보세요.</p>
+        <a class="m-btn m-btn--line" href="#start" data-player-link data-cta-location="start-mobile">무료로 체험하기 →</a>
         <p class="cta-status m-status" data-cta-status aria-live="polite"></p>
         ${img('/assets/figma/cta/79383.webp', '', 328, 300, 'm-cta-img')}
       </div>`;
@@ -203,11 +203,11 @@ export function mobileSections() {
           .join('')}</div>
       </div>`;
 
-  s.together = `<div class="m m-wrap">
-        ${head({ title: 'Q-Story와 함께할<br>교육·콘텐츠 파트너를 찾습니다.', sub: 'AI 독서 프로그램 도입 및 콘텐츠 공동 제작을 제안합니다.' })}
+  s.together = `<div class="m m-wrap m-together">
+        ${head({ title: 'Q-Story와 함께할<br>교육·콘텐츠 파트너를 찾습니다.', sub: 'AI 독서 프로그램 도입 및<br>콘텐츠 공동 제작을 제안합니다.' })}
         <ul class="m-cards">
-          <li><a class="m-card m-card--line-blue m-card--link" href="/partner" data-partner-link data-cta-location="together-school-mobile"><h3 class="m-card-title">교육기관 서비스 도입</h3><p class="m-card-body">어린이집·유치원·학원·도서관에서 <strong>AI 인터랙티브 동화로 차별화된 독서 교육</strong>을 시작해 보세요.</p></a></li>
-          <li><a class="m-card m-card--line-orange m-card--link" href="/partner" data-partner-link data-cta-location="together-publisher-mobile"><h3 class="m-card-title">출판사·작가 콘텐츠 제휴</h3><p class="m-card-body">원작의 가치를 살려 <strong>아이가 직접 참여하는</strong> 새로운 동화를 함께 만듭니다.</p></a></li>
+          <li><a class="m-card m-together-card m-together-card--school" href="/partner" data-partner-link data-cta-location="together-school-mobile">${img('/assets/figma/together/486a0.webp', '', 94, 94, 'm-together-icon')}<h3 class="m-card-title">교육기관 서비스 도입</h3><p class="m-card-body">어린이집·유치원·학원·도서관에서 <strong>AI 인터랙티브 동화로 차별화된 독서 교육</strong>을 시작해 보세요.</p></a></li>
+          <li><a class="m-card m-together-card m-together-card--publisher" href="/partner" data-partner-link data-cta-location="together-publisher-mobile">${img('/assets/figma/together/7b0df.webp', '', 94, 94, 'm-together-icon')}<h3 class="m-card-title">출판사·작가 콘텐츠 제휴</h3><p class="m-card-body">원작의 가치를 살려 <strong>아이가 직접 참여하는</strong> 새로운 동화를 함께 만듭니다.</p></a></li>
         </ul>
         <a class="m-btn m-btn--purple" href="/partner" data-partner-link data-cta-location="together-mobile">함께하기 →</a>
       </div>`;

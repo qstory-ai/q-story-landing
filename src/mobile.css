@@ -14,8 +14,11 @@
   --sp-4: 16px;
   --sp-5: 20px;
   --sp-6: 24px;
+  --sp-7: 28px;
   --sp-8: 32px;
+  --sp-10: 40px;
   --sp-12: 48px;
+  --sp-14: 56px;
   --sp-16: 64px;
   --m-gutter: var(--sp-5);
   --m-bar: 60px;
@@ -825,18 +828,25 @@
   justify-items: start;
   gap: var(--sp-4);
   overflow: hidden;
+  padding-block: var(--sp-10) 0;
 }
 
 .m-cta .m-title {
   color: #fff;
+  font-size: 24px;
+  line-height: 28px;
 }
 
 .m-cta .m-sub {
-  color: rgba(255, 255, 255, 0.9);
+  color: #fff;
+  font-size: 16px;
+  line-height: 22px;
 }
 
 .m-cta .m-btn {
-  margin-top: var(--sp-4);
+  margin-top: var(--sp-2);
+  border-width: 1px;
+  font-size: 18px;
 }
 
 .m-status:empty {
@@ -853,11 +863,11 @@
 /* 그림은 <picture>에 싸여 있어 그리드 정렬은 감싼 요소에 준다. */
 .m-cta picture:has(> .m-cta-img) {
   justify-self: end;
-  margin-top: calc(var(--sp-8) * -1);
 }
 
 .m-cta-img {
-  width: 200px;
+  width: 265px;
+  transform: scaleX(-1);
 }
 
 /* ---- 자주 묻는 질문 ---- */
@@ -1113,12 +1123,61 @@
 }
 
 /* 함께하기 카드는 협업 문의로 가는 링크다. */
-.m-card--link {
+.m-together {
+  padding-block: var(--sp-10) var(--sp-14);
+}
+
+.m-together .m-title {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.m-together .m-sub,
+.m-together-card .m-card-body {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.m-together .m-head {
+  margin-bottom: var(--sp-6);
+}
+
+.m-together .m-cards {
+  gap: var(--sp-6);
+}
+
+.m-together-card {
+  position: relative;
+  padding: var(--sp-7) var(--sp-6);
+  border-radius: 28px;
+  box-shadow: 0 8px 12px rgb(46 31 69 / 7%);
   text-decoration: none;
 }
 
-.m-card--link .m-card-title::after {
-  content: ' →';
+.m-together-card--school {
+  background: #bfe4ff;
+}
+
+.m-together-card--publisher {
+  background: #ffc79f;
+}
+
+.m-together-card .m-card-title {
+  position: relative;
+  padding-right: var(--sp-16);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.m-together-card .m-together-icon {
+  position: absolute;
+  top: -44px;
+  right: 8px;
+  width: 94px;
+}
+
+.m-together .m-btn {
+  margin-top: var(--sp-6);
 }
 
 /* 협력 기관 이름은 각 기관 사이트로 가는 링크다. 눌리는 곳인 줄 알게 밑줄을 둔다. */
