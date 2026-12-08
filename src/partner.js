@@ -1,4 +1,4 @@
-// 협업 문의 화면(Figma 1410:119 입력·접수·오류). 백엔드 POST /v1/partnership-inquiries(데모 앱 프록시 경유).
+// 협업 문의 화면(Figma 1656:2068 입력, 1656:2141 접수 완료, 1656:2157 전송 오류). 백엔드 POST /v1/partnership-inquiries(데모 앱 프록시 경유).
 import {
   landingMetadata,
   partnershipUrl,
@@ -6,11 +6,9 @@ import {
   trackLandingEvent,
   wireCtas,
   wireMenu,
-  wireZoom,
 } from './tracking.js';
 
-// 머리글은 랜딩과 같은 1440px 무대라 랜딩(main.js)과 같은 배율 규칙을 쓴다.
-wireZoom({ mobileWidth: 768, maxZoom: Infinity, scale: 0.8 });
+// 머리글·본문은 pages.css의 일반 흐름이라 무대 배율(wireZoom)을 쓰지 않는다.
 wireCtas();
 wireMenu();
 trackLandingEvent('landing_view', { page: 'partner', entry: landingMetadata.utm_source || 'direct' });

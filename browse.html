@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7550d3" />
+    <meta name="description" content="큐스토리(Q-Story)의 대화형 AI 동화를 둘러보세요. 무료 체험 동화와 멤버십 동화를 한눈에 볼 수 있어요." />
+    <link rel="canonical" href="https://qstory.ai.kr/browse" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="큐스토리" />
+    <meta property="og:url" content="https://qstory.ai.kr/browse" />
+    <meta property="og:title" content="동화 둘러보기 | 큐스토리(Q-Story)" />
+    <meta property="og:description" content="큐스토리(Q-Story)의 대화형 AI 동화를 둘러보세요. 무료 체험 동화와 멤버십 동화를 한눈에 볼 수 있어요." />
+    <meta property="og:image" content="https://qstory.ai.kr/assets/hero-tablet-v2.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="2480" />
+    <meta property="og:image:height" content="1300" />
+    <meta property="og:image:alt" content="큐스토리의 태블릿 동화 화면 속 헨젤과 그레텔" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>동화 둘러보기 | 큐스토리(Q-Story)</title>
+    <link rel="icon" href="/assets/qstory-icon.png" type="image/png" />
+    <!-- 머리글·본문은 pages.css 하나로 그린다(index.html의 landing.css와 따로 간다). -->
+    <link rel="preload" href="/src/generated/round-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/generated/round-extrabold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/pages.css" />
+    <script type="module" src="/src/pages.js"></script>
+  </head>
+  <body class="pg" data-page="browse">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <!-- figma-header -->
+    <header class="pg-header">
+      <!-- Figma Nav 1865:716 -->
+      <div class="pg-nav">
+        <a class="pg-logo" href="/" aria-label="Q-Story 홈"><img src="/assets/figma/pages/wordmark.svg" alt="Q-Story" width="174" height="54" /></a>
+        <nav class="pg-menu" aria-label="주요 메뉴">
+          <a href="/#about">Q-story 소개</a>
+          <a href="/#how">이용방법</a>
+          <a href="/#faq">자주묻는 질문</a>
+          <a href="/#together">함께하기</a>
+        </nav>
+        <div class="pg-actions">
+          <a class="pg-nav-cta" href="/#start" data-player-link data-cta-location="browse-header">무료 체험하기</a>
+          <button class="pg-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="pg-drawer" id="site-menu" hidden data-menu>
+        <nav aria-label="전체 메뉴">
+          <a href="/#about">Q-story 소개</a>
+          <a href="/#how">이용방법</a>
+          <a href="/#faq">자주묻는 질문</a>
+          <a href="/#together">함께하기</a>
+          <a href="/browse" aria-current="page">동화 둘러보기</a>
+          <a href="/reviews">이용 후기</a>
+          <a href="/membership">멤버십</a>
+          <a href="/app">앱으로 만나기</a>
+          <a href="/partner" data-partner-link data-cta-location="browse-menu-partner">협업 문의하기</a>
+        </nav>
+        <div class="pg-drawer-actions">
+          <a data-app-login data-cta-location="browse-menu-login" href="https://demo.qstory.ai.kr/login">로그인/회원가입</a>
+          <a data-player-link data-cta-location="browse-menu" href="/#start">무료로 체험하기</a>
+        </div>
+      </div>
+    </header>
+    <!-- /figma-header -->
+
+    <!-- Figma 1656:1858 둘러보기 -->
+    <main id="main" class="pg-main pg-browse">
+      <section class="pg-section" aria-labelledby="browse-title">
+        <div class="pg-head">
+          <span class="pg-chip">동화 둘러보기</span>
+          <h1 id="browse-title" class="pg-title">이야기마다 <em>새로운 궁금증</em>,<br />만날 때마다 <em>새로운 경험</em>.</h1>
+          <p class="pg-sub">우리 아이가 좋아할 이야기를 만나보세요.</p>
+        </div>
+
+        <div class="filter-tabs" role="group" aria-label="동화 분류">
+          <button class="filter-tab" type="button" aria-pressed="true" data-filter="all">전체</button>
+          <button class="filter-tab" type="button" aria-pressed="false" data-filter="free">무료 체험</button>
+          <button class="filter-tab" type="button" aria-pressed="false" data-filter="member">멤버십</button>
+          <button class="filter-tab" type="button" aria-pressed="false" data-filter="soon">공개 예정</button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+        <ul class="story-grid">
+          <li class="story-card" data-kind="free">
+            <div class="story-cover">
+              <img src="/assets/stories/sleep-cover.webp" alt="" width="720" height="512" loading="eager" decoding="async" />
+              <span class="story-badge story-badge--free">무료 체험</span>
+            </div>
+            <div class="story-body">
+              <h2 class="story-title"><a href="/#start" data-player-link data-cta-location="browse-sleep">나 대신 좀 자 줘!</a></h2>
+              <p class="story-meta">5~8세 · 약 15분</p>
+              <ul class="story-tags" aria-label="독후 활동">
+                <li>꼬마 기자단</li>
+                <li>동화작가</li>
+                <li>로봇 만들기</li>
+              </ul>
+            </div>
+          </li>
+          <li class="story-card" data-kind="member">
+            <div class="story-cover">
+              <img src="/assets/stories/hg-cover.webp" alt="" width="720" height="512" loading="lazy" decoding="async" />
+              <span class="story-badge story-badge--member">멤버십</span>
+            </div>
+            <div class="story-body">
+              <h2 class="story-title"><a href="https://demo.qstory.ai.kr/stories/HG" data-app-path="/stories/HG" data-cta-location="browse-hg">헨젤과 그레텔</a></h2>
+              <p class="story-meta">5~8세 · 약 18분</p>
+              <ul class="story-tags" aria-label="독후 활동">
+                <li>꼬마 기자단</li>
+                <li>동화작가</li>
+              </ul>
+            </div>
+          </li>
+          <li class="story-card" data-kind="soon">
+            <div class="story-cover">
+              <span class="story-cover-empty" aria-hidden="true">표지 이미지</span>
+              <span class="story-badge story-badge--soon">공개 예정</span>
+            </div>
+            <div class="story-body">
+              <h2 class="story-title">새로운 동화</h2>
+              <p class="story-meta">공개 예정</p>
+              <ul class="story-tags">
+                <li>곧 만나요</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+
+        <div class="pg-more">
+          <a class="pg-btn pg-btn--fill" href="https://demo.qstory.ai.kr/library" data-app-path="/library" data-cta-location="browse-all">전체 동화 둘러보기 →</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

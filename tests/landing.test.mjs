@@ -288,3 +288,58 @@ test('움직임은 화면에 들어올 때 한 번만 돌고, 움직임 줄이�
   assert.match(landingCss, /\.float\.is-paused {\s*animation-play-state: paused;/);
   assert.match(landingCss, /@media \(prefers-reduced-motion: reduce\) {\s*\.float {\s*animation: none;/);
 });
+
+test('안내 화면(둘러보기·고객 후기·멤버십·웹앱)은 각자 HTML로 빌드되고 같은 머리글을 쓴다', async () => {
+  const pages = ['browse', 'reviews', 'membership', 'app'];
+  for (const name of pages) {
+    const page = await readFile(new URL(`${name}.html`, root), 'utf8');
+    assert.match(viteConfig, new RegExp(`${name}: '${name}\.html'`), `${name}는 빌드 입력`);
+    assert.match(page, /lang="ko"/);
+    assert.match(page, /class="skip-link"/);
+    assert.match(page, /<!-- figma-header -->\s*<header class="pg-header">/);
+    assert.match(page, /<button[^>]*aria-controls="site-menu"[^>]*data-menu-button/);
+    assert.match(page, new RegExp(`data-page="${name}"`));
+    assert.match(page, /src="\/src\/pages\.js"/);
+    assert.equal((page.match(/<h1[ >]/g) ?? []).length, 1);
+    assert.doesNotMatch(page, /figma\.com\/api\/mcp\/asset/);
+    assert.doesNotMatch(page, /<img(?![^>]*\balt=)[^>]*>/);
+    for (const [, src] of page.matchAll(/src="(\/assets\/[^"]+)"/g)) {
+      assert.ok((await stat(new URL(`public${src}`, root))).size > 0, src);
+    }
+  }
+  assert.match(partnerHtml, /<header class="pg-header">/, '협업 문의도 같은 머리글');
+  const fontBuild = await readFile(new URL('scripts/build-fonts.mjs', root), 'utf8');
+  pages.forEach((name) => assert.match(fontBuild, new RegExp(`'${name}\.html'`), '글꼴 부분 집합에 새 화면 글자를 넣는다'));
+});
+
+test('멤버십은 지금 무료라 가격과 결제 링크 없이 무료 시작 버튼만 둔다', async () => {
+  const page = await readFile(new URL('membership.html', root), 'utf8');
+  assert.doesNotMatch(page, /checkout|9,900|결제/);
+  assert.match(page, /지금은 무료로 모든 동화를 이용할 수 있어요/);
+  assert.match(page, /data-app-login data-cta-location="membership-start"/);
+  assert.match(page, /data-player-link data-cta-location="membership-free"/);
+  const pagesJs = await readFile(new URL('src/pages.js', root), 'utf8');
+  assert.match(pagesJs, /\$\{appUrl\}\$\{link\.dataset\.appPath\}/);
+  assert.match(pagesJs, /landing_cta_click/);
+});
+
+test('둘러보기 분류 탭은 aria-pressed로 고른 탭을 알린다', async () => {
+  const page = await readFile(new URL('browse.html', root), 'utf8');
+  assert.equal((page.match(/data-filter="/g) ?? []).length, 4);
+  assert.equal((page.match(/aria-pressed="true"/g) ?? []).length, 1);
+  assert.match(page, /aria-live="polite" data-filter-status/);
+});
+
+test('메인 메뉴에서 새 안내 화면으로 갈 수 있다', async () => {
+  const page = await readFile(new URL('index.html', root), 'utf8');
+  const targets = [
+    ['/browse', 'menu-browse'],
+    ['/reviews', 'menu-reviews'],
+    ['/membership', 'menu-membership'],
+    ['/app', 'menu-app'],
+  ];
+  for (const [path, location] of targets) {
+    const links = page.match(new RegExp(`href="${path}" data-cta-location="${location}"`, 'g')) ?? [];
+    assert.equal(links.length, 2, `${path} 링크는 데스크톱 드로어와 모바일 메뉴에 하나씩 있어야 한다`);
+  }
+});
