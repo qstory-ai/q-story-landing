@@ -195,10 +195,10 @@ export function wireCtas() {
  * scale은 화면 폭 중 무대가 차지할 비율이다. 0.8이면 무대가 폭의 80%가 되고 남은 양옆은 구역 배경색이 채운다.
  * 폭은 세로 스크롤바를 뺀 clientWidth로 잰다. innerWidth로 재면 스크롤바 폭만큼 무대가 넘쳐 오른쪽이 잘린다.
  */
-export function wireZoom({ mobileWidth = 900, maxZoom = 1, scale = 1 } = {}) {
+export function wireZoom({ mobileWidth = 900, maxZoom = 1, scale = 1, stage = 1440 } = {}) {
   const apply = () => {
     const width = document.documentElement.clientWidth || window.innerWidth;
-    const zoom = width < mobileWidth ? 1 : Math.min(maxZoom, (width * scale) / 1440);
+    const zoom = width < mobileWidth ? 1 : Math.min(maxZoom, (width * scale) / stage);
     document.documentElement.style.setProperty('--z', String(zoom));
   };
   apply();
@@ -226,10 +226,17 @@ export function wireMenu() {
       menu.hidden = !open;
       opener = button;
       sync(open);
+      // 옆에서 여는 패널이면 닫기 버튼으로 초점을 옮긴다. 패널이 숨은 화면(모바일)에서는 아무 일도 없다.
+      if (open) menu.querySelector('button[data-menu-close]')?.focus();
     }),
   );
+  // 링크를 누르거나, 닫기 버튼·뒤 어두운 판(data-menu-close)을 누르면 닫는다.
   menu.addEventListener('click', (event) => {
     if (event.target.closest('a')) close();
+    else if (event.target.closest('[data-menu-close]')) {
+      close();
+      opener.focus();
+    }
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !menu.hidden) {

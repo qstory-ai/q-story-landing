@@ -1,0 +1,687 @@
+/*
+  첫 화면(index.html) 스타일. 시안은 Figma "01 · 랜딩 페이지"(1656:631)와 NAV(1656:1726)다.
+  - figma-home.css: 시안 노드마다 하나씩 만든 규칙(.n-<노드 id>). scripts/figma/convert.mjs --1920 으로 생성했고 손으로 고치지 않는다.
+  - mobile.css: 767px 이하에서 무대 대신 보여 주는 세로 흐름 화면(.m)과 여백 토큰(--sp-*).
+  - 이 파일: 시안을 1920px 무대(.art)에 놓고 화면 폭에 맞춰 zoom(--z)으로 줄이는 틀, 그리고 상호작용 부품.
+  협업 문의 화면(partner.html)은 예전 1440 시안 틀(landing.css·figma.css)을 그대로 쓴다.
+*/
+@import './figma-home.css';
+@import './generated/fonts.css';
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:root {
+  --z: 1;
+  --purple: #7550d3;
+  --ink: #27222d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'QStory Round', 'NanumSquareRound', sans-serif;
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---- 시안 조각용 기본값(Tailwind preflight와 같은 효과, 명시도 0) ---- */
+:where(.fig, .fig *) {
+  margin: 0;
+  padding: 0;
+  border: 0 solid currentColor;
+}
+
+:where(.fig) {
+  line-height: 1.5;
+  font-family: 'QStory Round', 'NanumSquareRound', sans-serif;
+}
+
+/* 한글은 어절 단위로 줄을 바꾼다. 시안 변환값 word-break: break-word는 글자 중간에서도 끊는다. */
+.fig * {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+:where(.fig) :is(h1, h2, h3, h4) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(.fig) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.fig) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.fig) button {
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:where(.fig) summary {
+  list-style: none;
+}
+
+/* ---- 1920px 무대 ----
+   시안 한 장(1920 x 1080)을 그대로 놓고 zoom으로 화면 폭에 맞춘다. --z = 화면 폭 / 1920.
+   1440px 화면이면 0.75배, 1024px 화면이면 약 0.53배로 그려서 가로 스크롤이 생기지 않는다. */
+.art {
+  position: relative;
+  width: 1920px;
+  height: var(--h);
+  margin: 0 auto;
+  zoom: var(--z);
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
+.sec {
+  position: relative;
+  background: #fff;
+  scroll-margin-top: calc(84px * var(--z));
+}
+
+.sec--purple {
+  background: var(--purple);
+}
+
+:focus-visible {
+  outline: 3px solid #ffd447;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--purple);
+  color: #fff;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ---- 머리글: GNB·PC(1656:1737)를 고정 ---- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.header-bar {
+  background: #fff;
+  pointer-events: auto;
+}
+
+.header-nav a {
+  transition: color 0.15s;
+}
+
+.header-nav a:hover,
+.header-nav a[aria-current] {
+  color: var(--purple);
+}
+
+.header-nav a[aria-current] {
+  font-weight: 800;
+}
+
+.header-login:hover {
+  color: var(--purple);
+}
+
+/* ---- 전체 메뉴: Drawer(1656:1810). 화면 오른쪽에 붙고 뒤는 어둡게 덮는다. ---- */
+.site-menu {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+}
+
+.site-menu[hidden] {
+  display: none;
+}
+
+.menu-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(39, 34, 45, 0.4);
+}
+
+/* 패널은 시안 폭 504px. 무대와 같은 배율이면 좁은 화면에서 글씨가 너무 작아져서 0.75배 아래로는 줄이지 않는다. */
+.drawer {
+  --dz: max(var(--z), 0.75);
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 504px;
+  height: calc(100vh / var(--dz));
+  max-height: calc(100vh / var(--dz));
+  overflow-y: auto;
+  zoom: var(--dz);
+}
+
+.drawer .n-1656-1810 {
+  min-height: 100%;
+  height: auto;
+}
+
+.drawer .n-1656-1825 a {
+  border-radius: 12px;
+  transition: background-color 0.15s;
+}
+
+.drawer .n-1656-1825 a:hover {
+  background: #f5f1fd;
+}
+
+.drawer .n-1656-1857 button:hover {
+  text-decoration: underline;
+}
+
+.drawer-legal-note {
+  font-size: 15px;
+  line-height: 22px;
+  color: #5a5062;
+}
+
+.drawer-legal-note a {
+  color: var(--purple);
+  text-decoration: underline;
+}
+
+/* 모바일 메뉴(767px 이하)는 예전처럼 머리글 아래 펼치는 상자다. */
+.m-menu nav {
+  display: grid;
+}
+
+.m-menu nav a {
+  padding: 12px 8px;
+  border-bottom: 1px solid #efedf2;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-menu-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.site-menu-actions a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid var(--purple);
+  border-radius: 22px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-menu-actions .menu-login {
+  color: var(--purple);
+}
+
+.site-menu-actions .menu-start {
+  background: var(--purple);
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .drawer,
+  .menu-dim {
+    display: none;
+  }
+
+  .site-menu {
+    position: static;
+    inset: auto;
+    width: auto;
+    margin: var(--sp-2) var(--sp-4) 0;
+    padding: 20px;
+    border: 1px solid #e3d8fa;
+    border-radius: 24px;
+    background: #faf8fc;
+    box-shadow: 0 12px 30px rgba(117, 80, 211, 0.18);
+  }
+}
+
+/* ---- 첫 화면 넘김(LP-01~03) ---- */
+#top {
+  background: var(--hero-bg, #7550d3);
+  transition: background-color 0.6s ease;
+}
+
+.hero-art .slide {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s;
+}
+
+.hero-art .slide:not(.is-on) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* 시안의 진행 점(가로 53.8px, y 969.7)에 누를 영역 세 칸을 겹친다. 점 그림은 각 장 시안에 들어 있다. */
+.hero-dots {
+  position: absolute;
+  left: 50%;
+  top: 962.45px;
+  display: flex;
+  translate: -50% 0;
+}
+
+.hero-dot {
+  width: 18px;
+  height: 24px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #top,
+  .hero-art .slide {
+    transition: none;
+  }
+}
+
+/* ---- 이용 방법(LP-07~09) 항목 누르기 ----
+   세 상태를 겹쳐 두고, 새 상태가 위에서 0.35초 동안 나타난다.
+   나가는 상태는 불투명한 채로 아래에 0.35초 더 남았다가 한 번에 사라진다(가운데 흰 바탕이 비치지 않게).
+   hidden이어도 visibility로만 숨겨서 화면 낭독기와 Tab 이동에서 빠진다. */
+.acc-state {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity 0.35s ease;
+}
+
+.acc-state[hidden] {
+  display: block;
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0s 0.35s,
+    visibility 0s 0.35s;
+}
+
+/* 펼쳐지는 흰 카드: 접힌 알약(97px) 높이에서 시작해 살짝 넘쳤다가 제자리에 붙는다. 97 / 221 = 0.44. */
+.acc-state:not([hidden]) :is(.n-1656-988, .n-1656-1017, .n-1656-1070) {
+  transform-origin: 50% 0;
+  animation: acc-snap 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.acc-state:not([hidden]) :is(.n-1656-988 > *, .n-1656-1018, .n-1656-1019, .n-1656-1020, .n-1656-1071, .n-1656-1072, .n-1656-1073) {
+  animation: acc-text-in 0.3s ease-out 0.15s both;
+}
+
+@keyframes acc-snap {
+  from {
+    transform: scale(0.99, 0.44);
+  }
+}
+
+@keyframes acc-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-state {
+    transition: none;
+  }
+
+  .acc-state:not([hidden]) * {
+    animation: none !important;
+  }
+}
+
+.acc-hit {
+  position: absolute;
+  z-index: 2;
+  border-radius: 29px;
+  color: transparent;
+  font-size: 0;
+  overflow: hidden;
+}
+
+.acc-hit[aria-expanded='false'] {
+  border-radius: 999px;
+}
+
+/* ---- 시작하기(LP-13): 버튼 아래에 상태 문구 ---- */
+.cta-status {
+  position: absolute;
+  left: 196px;
+  top: 720px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  color: #fff;
+}
+
+/* ---- 자주 묻는 질문(LP-14): 머리말은 시안 좌표, 목록은 흐름 배치 ----
+   시안: 항목은 흰 알약(1080 x 67.2, 둥글기 24, 옅은 그림자)이고 12px 간격.
+   열린 항목은 연보라 바탕에 보라 Q, 답은 그 아래 12px에 흰 바탕으로 붙는다. */
+.faq-art {
+  height: auto;
+  padding: 261.6px 420px 53px;
+}
+
+.faq-head {
+  position: absolute;
+  inset: 0;
+}
+
+.faq-list {
+  position: relative;
+}
+
+.faq-item + .faq-item {
+  margin-top: 12px;
+}
+
+.faq-item summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 19.2px;
+  min-height: 67.2px;
+  padding: 12px 80px 12px 48px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 4.8px 14.4px rgba(46, 31, 69, 0.07);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  background: #f6f2fd;
+}
+
+.faq-item[open] summary {
+  background: #d5c5f5; /* purple/200 */
+}
+
+.faq-q {
+  flex-shrink: 0;
+  font-size: 26.4px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #766b80; /* neutral/600 */
+}
+
+.faq-item[open] .faq-q {
+  font-size: 28.8px;
+  letter-spacing: -0.288px;
+  color: var(--purple);
+}
+
+.faq-text {
+  flex: 1 0 0;
+  min-width: 1px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+  color: #27222d; /* neutral/900 */
+}
+
+.faq-item[open] .faq-text {
+  font-weight: 800;
+}
+
+/* 오른쪽 꺾쇠: 시안 7.2 x 14.4px, 항목 오른쪽 끝에서 43.8px. 열리면 아래를 향한다. */
+.faq-chev {
+  position: absolute;
+  right: 43.8px;
+  top: 50%;
+  width: 7.2px;
+  height: 14.4px;
+  translate: 0 -50%;
+  transition: rotate 0.2s ease;
+}
+
+.faq-chev img {
+  position: absolute;
+  left: -13.9%;
+  top: -6.95%;
+  width: 127.8%;
+  height: 113.9%;
+  max-width: none;
+}
+
+.faq-item[open] .faq-chev {
+  rotate: 90deg;
+}
+
+.faq-a {
+  margin-top: 12px;
+  padding: 12px 48px;
+  background: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+  color: #5a5062; /* neutral/700 */
+}
+
+/* ---- 바닥글(LP-16) ---- */
+.site-footer a:hover,
+.site-footer button:hover {
+  text-decoration: underline;
+}
+
+.footer-legal-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 625px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.footer-legal-note a {
+  text-decoration: underline;
+}
+
+/* ---- 자동 넘김 정지/재생 버튼(첫 화면, 이용 방법) ----
+   누를 영역은 24px 원이다. 멈춤 상태(aria-pressed="true")면 재생 삼각형, 아니면 일시정지 두 줄을 그린다. */
+.auto-toggle {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+}
+
+.auto-toggle:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.auto-toggle[hidden] {
+  display: none;
+}
+
+.auto-toggle-icon {
+  display: block;
+  width: 8px;
+  height: 10px;
+  border-inline: 3px solid #fff;
+}
+
+.auto-toggle[aria-pressed='true'] .auto-toggle-icon {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.auto-toggle--hero {
+  left: 100%;
+  top: 0;
+  margin-left: 8px;
+}
+
+/* 이용 방법: 진행 점(x 933~987, y 948~958) 오른쪽 12px에 둔다. 주황 판 위라 흰 반투명이 보인다. */
+.auto-toggle--acc {
+  left: 999px;
+  top: 941px;
+}
+
+.auto-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #7550d3;
+}
+
+/* ---- 은은한 움직임 (src/motion.js) ---- */
+.rv {
+  opacity: 0;
+}
+
+@media print {
+  .rv {
+    opacity: 1 !important;
+  }
+}
+
+/* 무료 체험 구역 마스코트: 7초에 한 번 10px 오르내린다. 화면 밖이면 멈춘다. */
+.float {
+  animation: qs-bob 7s ease-in-out infinite;
+}
+
+.float.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes qs-bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 알약 버튼: 올리면 2px 떠오르고, 누르면 살짝 눌린다. */
+  :is(.n-1656-1757, .n-1656-638, .n-1656-640, .n-1656-721, .n-1656-782, .n-1656-1291, .n-1656-1358, .n-1656-1385, .n-1656-1818, .n-1656-1820, .n-1656-1822, .menu-start, .m-btn) {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    :is(.n-1656-1757, .n-1656-638, .n-1656-640, .n-1656-721, .n-1656-782, .n-1656-1291, .n-1656-1358, .n-1656-1385, .n-1656-1818, .n-1656-1820, .n-1656-1822, .menu-start, .m-btn):hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  :is(.n-1656-1757, .n-1656-638, .n-1656-640, .n-1656-721, .n-1656-782, .n-1656-1291, .n-1656-1358, .n-1656-1385, .n-1656-1818, .n-1656-1820, .n-1656-1822, .menu-start, .m-btn):active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* 함께하기 카드: 올리면 살짝 떠오른다. */
+  :is(.n-1656-1392, .n-1656-1397) {
+    transition: transform 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    :is(.n-1656-1392, .n-1656-1397):hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  .faq-item[open] .faq-a,
+  .m-faq-item[open] p {
+    animation: qs-drop 0.28s ease-out;
+  }
+}
+
+@keyframes qs-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+}
+
+/* 연구 구역 협력 기관 "자세히 보기" 링크. 시안의 흐린 글자는 그대로 두고 올렸을 때만 보라색 밑줄로 바꾼다. */
+a.research-link {
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+a.research-link:is(:hover, :focus-visible) {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
