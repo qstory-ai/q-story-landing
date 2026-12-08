@@ -5,7 +5,7 @@ wireCtas();
 wireMenu();
 trackLandingEvent('landing_view', { page: document.body.dataset.page ?? 'unknown', entry: landingMetadata.utm_source || 'direct' });
 
-// 웹앱 안쪽 화면(결제·서재·동화)으로 가는 링크. 주소는 VITE_APP_URL(기본 demo.qstory.ai.kr) 기준으로 붙인다.
+// 웹앱 안쪽 화면(서재·동화)으로 가는 링크. 주소는 VITE_APP_URL(기본 demo.qstory.ai.kr) 기준으로 붙인다.
 document.querySelectorAll('[data-app-path]').forEach((link) => {
   link.href = `${appUrl}${link.dataset.appPath}`;
   link.addEventListener('click', () => {
