@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7550d3" />
+    <meta name="description" content="언제 어디서나 큐돌이와 함께 새로운 이야기를 시작해 보세요. 설치 없이 웹에서도 바로 이용할 수 있어요." />
+    <link rel="canonical" href="https://qstory.ai.kr/app" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="큐스토리" />
+    <meta property="og:url" content="https://qstory.ai.kr/app" />
+    <meta property="og:title" content="앱으로 만나는 큐스토리 | 큐스토리(Q-Story)" />
+    <meta property="og:description" content="언제 어디서나 큐돌이와 함께 새로운 이야기를 시작해 보세요. 설치 없이 웹에서도 바로 이용할 수 있어요." />
+    <meta property="og:image" content="https://qstory.ai.kr/assets/hero-tablet-v2.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="2480" />
+    <meta property="og:image:height" content="1300" />
+    <meta property="og:image:alt" content="큐스토리의 태블릿 동화 화면 속 헨젤과 그레텔" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>앱으로 만나는 큐스토리 | 큐스토리(Q-Story)</title>
+    <link rel="icon" href="/assets/qstory-icon.png" type="image/png" />
+    <!-- 머리글·본문은 pages.css 하나로 그린다(index.html의 landing.css와 따로 간다). -->
+    <link rel="preload" href="/src/generated/round-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/generated/round-extrabold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/pages.css" />
+    <script type="module" src="/src/pages.js"></script>
+  </head>
+  <body class="pg" data-page="app">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <!-- figma-header -->
+    <header class="pg-header">
+      <!-- Figma Nav 1865:716 -->
+      <div class="pg-nav">
+        <a class="pg-logo" href="/" aria-label="Q-Story 홈"><img src="/assets/figma/pages/wordmark.svg" alt="Q-Story" width="174" height="54" /></a>
+        <nav class="pg-menu" aria-label="주요 메뉴">
+          <a href="/#about">Q-story 소개</a>
+          <a href="/#how">이용방법</a>
+          <a href="/#faq">자주묻는 질문</a>
+          <a href="/#together">함께하기</a>
+        </nav>
+        <div class="pg-actions">
+          <a class="pg-nav-cta" href="/#start" data-player-link data-cta-location="app-header">무료 체험하기</a>
+          <button class="pg-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="pg-drawer" id="site-menu" hidden data-menu>
+        <nav aria-label="전체 메뉴">
+          <a href="/#about">Q-story 소개</a>
+          <a href="/#how">이용방법</a>
+          <a href="/#faq">자주묻는 질문</a>
+          <a href="/#together">함께하기</a>
+          <a href="/browse">동화 둘러보기</a>
+          <a href="/reviews">이용 후기</a>
+          <a href="/membership">멤버십</a>
+          <a href="/app" aria-current="page">앱으로 만나기</a>
+          <a href="/partner" data-partner-link data-cta-location="app-menu-partner">협업 문의하기</a>
+        </nav>
+        <div class="pg-drawer-actions">
+          <a data-app-login data-cta-location="app-menu-login" href="https://demo.qstory.ai.kr/login">로그인/회원가입</a>
+          <a data-player-link data-cta-location="app-menu" href="/#start">무료로 체험하기</a>
+        </div>
+      </div>
+    </header>
+    <!-- /figma-header -->
+
+    <!-- Figma 1656:2049 웹앱 -->
+    <main id="main" class="pg-main">
+      <section class="app-hero" aria-labelledby="app-title">
+        <div class="app-copy">
+          <h1 id="app-title" class="pg-title">이제 <em>앱</em>으로 만나는<br />우리 아이의 새로운 독서</h1>
+          <p class="pg-sub">언제 어디서나 큐돌이와 함께<br />새로운 이야기를 시작해 보세요.</p>
+          <!-- 시안 레이어 이름 '출시 후 공식 배지로 교체'. 스토어 출시 전이라 링크 없이 둔다. -->
+          <ul class="app-badges" aria-label="앱 스토어(출시 준비 중)">
+            <li class="store-badge"><span class="store-mark" aria-hidden="true">A</span><span class="store-text"><small>다운로드 하세요</small><strong>App Store</strong></span></li>
+            <li class="store-badge"><span class="store-mark" aria-hidden="true">▶</span><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span></li>
+          </ul>
+          <p class="app-note">스토어 앱은 출시를 준비하고 있어요.</p>
+          <a class="app-web" href="https://demo.qstory.ai.kr/" data-app-path="/" data-cta-location="app-web">설치 없이 웹에서 이용하기 →</a>
+        </div>
+        <div class="app-art" aria-hidden="true">
+          <div class="app-phone"></div>
+          <img class="app-qdol" src="/assets/figma/cta/79383.webp" alt="" width="312" height="285" loading="eager" decoding="async" />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

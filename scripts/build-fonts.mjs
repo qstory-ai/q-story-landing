@@ -3,7 +3,7 @@ import subsetFont from 'subset-font';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('src/generated/', root);
-const files = ['index.html', 'partner.html'];
+const files = ['index.html', 'partner.html', 'browse.html', 'reviews.html', 'membership.html', 'app.html'];
 for (const file of await readdir(new URL('src/', root), { recursive: true })) {
   if (!file.replaceAll('\\', '/').startsWith('generated/') && /\.(js|css)$/.test(file)) files.push(`src/${file}`);
 }
