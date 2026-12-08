@@ -1,10 +1,15 @@
 // Figma get_design_context(React+Tailwind) 출력 -> 노드별 CSS 클래스 + HTML 조각.
-// node convert.mjs <figDir> <landingDir> <outDir>
+// node convert.mjs <figDir> <landingDir> <outDir> [--1920]
+// --1920: 1920 시안(1656:631). 에셋 폴더는 folders1920.mjs 를 쓰고, 글씨 크기는 시안 값 그대로 둔다
+// (1920 시안은 이미 디자인시스템 Web 글씨 규격으로 그려져 있다).
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { FOLDER_1920 } from './folders1920.mjs';
 
-const [figDir, landingDir, outDir] = process.argv.slice(2).map((p) => path.resolve(p));
+const args = process.argv.slice(2);
+const STAGE_1920 = args.includes('--1920');
+const [figDir, landingDir, outDir] = args.filter((a) => !a.startsWith('--')).map((p) => path.resolve(p));
 const require = createRequire(path.join(landingDir, 'package.json'));
 const { JSDOM } = require('jsdom');
 
@@ -26,8 +31,13 @@ const PREFIX_FOLDER = {
   '6dd2785b-de02-44ba-b56d-0c9c17d4715f': 'together',
   'eb030b02-f562-4e02-9e53-e754cce461f7': 'footer',
 };
+if (STAGE_1920) {
+  for (const k of Object.keys(PREFIX_FOLDER)) delete PREFIX_FOLDER[k];
+  Object.assign(PREFIX_FOLDER, FOLDER_1920);
+}
 const assetRoot = path.join(landingDir, 'public/assets/figma');
-const folders = fs.readdirSync(assetRoot);
+// 1920 시안은 같은 그림을 여러 프레임이 함께 쓰므로 lp* 폴더 안에서만 찾는다(예전 시안 폴더와 섞지 않음).
+const folders = fs.readdirSync(assetRoot).filter((f) => !STAGE_1920 || f.startsWith('lp'));
 const findAsset = (folder, rawFile) => {
   // 비트맵(png·jpg)은 WebP로 바꿔 두었으니 같은 이름의 .webp가 있으면 그걸 쓴다.
   const webp = rawFile.replace(/\.(png|jpe?g)$/i, '.webp');
@@ -167,6 +177,9 @@ function convert(classList) {
         case 'max-w':
           set('max-width', v);
           break;
+        case 'min-h':
+          set('min-height', v);
+          break;
         case 'bg':
           set('background-color', v);
           break;
@@ -298,6 +311,12 @@ function convert(classList) {
         break;
       case 'border-6':
         set('border-width', '6px');
+        break;
+      case 'border-7':
+        set('border-width', '7px');
+        break;
+      case 'gap-px':
+        set('gap', '1px');
         break;
       case 'min-w-full':
         set('min-width', '100%');
@@ -543,7 +562,7 @@ for (const file of fs.readdirSync(figDir).filter((f) => f.endsWith('.jsx'))) {
     const id = el.getAttribute('data-node-id');
     const name = id ? `n-${sanitize(id)}` : `${parentName}-a${anon++}`;
     const decl = convert((el.getAttribute('class') ?? '').split(/\s+/).filter(Boolean));
-    applyTypeScale(decl);
+    if (!STAGE_1920) applyTypeScale(decl);
     if (el.hasAttribute('data-cq')) decl['container-type'] = 'size';
     el.removeAttribute('data-cq');
     el.removeAttribute('data-node-id');
