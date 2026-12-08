@@ -9,6 +9,7 @@ const main = await readFile(new URL('src/main.js', root), 'utf8');
 const tracking = await readFile(new URL('src/tracking.js', root), 'utf8');
 const partnerJs = await readFile(new URL('src/partner.js', root), 'utf8');
 const landingCss = await readFile(new URL('src/landing.css', root), 'utf8');
+const homeCss = await readFile(new URL('src/home.css', root), 'utf8');
 const mobileCss = await readFile(new URL('src/mobile.css', root), 'utf8');
 const partnerCss = await readFile(new URL('src/partner.css', root), 'utf8');
 const exampleEnv = await readFile(new URL('.env.example', root), 'utf8');
@@ -21,7 +22,7 @@ test('Figma 시안 순서대로 첫 화면부터 바닥글까지 구역을 둔�
   positions.forEach((position, index) => assert.ok(position > 0, `${ids[index]} 구역이 있어야 한다`));
   positions.slice(1).forEach((position, index) => assert.ok(position > positions[index], '시안 순서'));
   assert.match(html, /<footer class="site-footer sec--purple">/);
-  assert.equal((html.match(/<section /g) ?? []).length, 11, 'Figma 1401:1381의 구역 11개');
+  assert.equal((html.match(/<section /g) ?? []).length, 11, 'Figma 1656:631 LP-01~16을 묶은 구역 11개');
   [/아이의 질문으로/, /AI가 답을 알려주는 시대,/, /대화하는 동화/, /리포트에서 아이의 생각을 발견해요/,
     /자주 묻는 질문/, /Q-Story와 함께할 교육·콘텐츠 파트너를 찾습니다\./, /이야기 너머로 생각을 넓혀요/].forEach((copy) => assert.match(html, copy));
 });
@@ -49,7 +50,7 @@ test('무료 체험 CTA는 웹앱의 《나 대신 좀 자 줘!》 읽기 전 �
 
 test('로그인/회원가입은 웹앱 /login, 협업하기는 /partner 문의 화면으로 간다', () => {
   assert.match(html, /data-app-login[^>]*href="https:\/\/demo\.qstory\.ai\.kr\/login"/);
-  assert.match(html, /class="header-login" data-app-login(?:="")? data-cta-location="header-login"/);
+  assert.match(html, /class="[^"]*header-login"[^>]*data-app-login(?:="")? data-cta-location="header-login"/);
   assert.match(html, /class="menu-login" data-app-login data-cta-location="menu-login"/);
   assert.match(tracking, /\$\{appUrl\}\/login/);
   assert.match(html, /href="\/partner" data-partner-link/);
@@ -203,7 +204,7 @@ test('모바일(767px 이하)은 데스크톱 무대를 숨기고 세로 흐름 
   assert.match(mobileCss, /@media \(max-width: 767px\) {\s*\.art,\s*\.header-bar {\s*display: none;/);
   assert.match(mobileCss, /@media \(min-width: 768px\) {\s*\.m {\s*display: none !important;/);
   const blocks = html.match(/<div class="m[ "]/g) ?? [];
-  assert.equal(blocks.length, 13, '머리글 + 구역 11개 + 바닥글');
+  assert.equal(blocks.length, 14, '머리글 + 메뉴 + 구역 11개 + 바닥글');
   assert.match(html, /<button type="button" class="m-menu-button"[^>]*aria-controls="site-menu"[^>]*data-menu-button/);
   assert.match(tracking, /querySelectorAll\('\[data-menu-button\]'\)/);
   const spacing = [...mobileCss.matchAll(/--sp-\d+:\s*(\d+)px/g)].map((m) => Number(m[1]));
@@ -225,7 +226,7 @@ test('그림은 WebP와 지연 로딩으로 받는다', async () => {
   const mobileImgs = body.match(/<img[^>]*src="\/assets\/mobile\/[^>]*>/g) ?? [];
   assert.equal(mobileImgs.length, 6, '두 번째 모바일 히어로는 원본 소품과 HTML 말풍선으로 구성한다');
   assert.equal((body.match(/<picture><source media="\(min-width: 768px\)" srcset="data:image\/gif;base64,/g) ?? []).length, (body.match(/<picture>/g) ?? []).length);
-  assert.match(html, /rel="preload" href="\/assets\/figma\/hero1\/0af1a\.webp"[^>]*media="\(min-width: 768px\)"/);
+  assert.match(html, /rel="preload" href="\/assets\/figma\/lp01\/0af1a\.webp"[^>]*media="\(min-width: 768px\)"/);
   assert.match(html, /rel="preload" href="\/assets\/mobile\/hero\.webp"[^>]*media="\(max-width: 767px\)"/);
   for (const name of ['hero', 'hero-2', 'hero-3', 'how', 'how-2', 'how-3', 'report']) {
     assert.ok((await stat(new URL(`public/assets/mobile/${name}.webp`, root))).size > 0);
@@ -244,14 +245,29 @@ ${partnerCss}`.matchAll(/font-size:\s*(\d+)px/g)].map((m) => m[1]);
   sizes.forEach((size) => assert.ok(allowed.has(size) || Number(size) < 12, `${size}px는 디자인시스템 단계가 아니다`));
 });
 
-test('구역은 1440px 무대를 화면 폭에 맞춰 zoom으로 맞추고, 무대 밖 도형은 잘라 낸다', () => {
-  assert.match(landingCss, /width: 1440px;/);
-  assert.match(landingCss, /zoom: var\(--z\);/);
-  assert.match(landingCss, /overflow-y: clip;/);
-  assert.match(landingCss, /html {[^}]*overflow-x: clip;/);
-  assert.match(main, /wireZoom\(\{ mobileWidth: 768, maxZoom: Infinity, scale: 0\.8 \}\)/);
-  assert.match(tracking, /Math\.min\(maxZoom, \(width \* scale\) \/ 1440\)/);
+test('구역은 1920px 무대(LP 시안 폭)를 화면 폭에 맞춰 zoom으로 맞추고, 무대 밖 도형은 잘라 낸다', () => {
+  assert.match(homeCss, /width: 1920px;/);
+  assert.match(homeCss, /zoom: var\(--z\);/);
+  assert.match(homeCss, /overflow-y: clip;/);
+  assert.match(homeCss, /html {[^}]*overflow-x: clip;/);
+  assert.match(html, /href="\/src\/home\.css"/);
+  assert.match(html, /innerWidth \/ 1920/, '첫 그리기 전에 배율을 정한다');
+  assert.match(main, /wireZoom\(\{ mobileWidth: 768, maxZoom: Infinity, scale: 1, stage: 1920 \}\)/);
+  assert.match(tracking, /Math\.min\(maxZoom, \(width \* scale\) \/ stage\)/);
+  assert.match(tracking, /stage = 1440/, '협업 문의 화면은 예전 1440px 무대 그대로');
   assert.match(tracking, /document\.documentElement\.clientWidth/);
+});
+
+test('머리글 메뉴는 시안 Drawer(1656:1810)로 열고, 닫기 버튼·바깥 누르기·Esc로 닫는다', () => {
+  assert.match(html, /<div class="site-menu" id="site-menu" hidden data-menu>/);
+  assert.match(html, /class="menu-dim" data-menu-close/);
+  assert.match(html, /<button[^>]*aria-label="메뉴 닫기"[^>]*data-menu-close/);
+  assert.match(html, /class="[^"]*menu-signup"[^>]*data-cta-location="menu-signup"/);
+  assert.match(html, /data-player-link(?:="")? data-cta-location="menu"/);
+  ['#top', '#about', '#how', '#faq', '#together', '/partner'].forEach((href) =>
+    assert.match(html.slice(html.indexOf('id="site-menu"')), new RegExp(`href="${href}"`)));
+  assert.match(tracking, /\[data-menu-close\]/);
+  assert.match(homeCss, /\.drawer {/);
 });
 
 test('움직임은 화면에 들어올 때 한 번만 돌고, 움직임 줄이기면 아무것도 숨기지 않는다', async () => {

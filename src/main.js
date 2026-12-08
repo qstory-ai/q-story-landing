@@ -1,9 +1,9 @@
 import { wireMotion } from './motion.js';
 import { CONTACT_EMAIL, landingMetadata, trackLandingEvent, wireCtas, wireMenu, wireZoom } from './tracking.js';
 
-// 768px 이상은 시안을 브라우저 폭의 80% 크기로 맞춘다. 좁으면 줄이고 넓으면 키운다.
+// 768px 이상은 1920px 시안을 브라우저 폭에 꽉 차게 맞춘다(배율 = 폭 / 1920). 좁으면 줄이고 넓으면 키운다.
 // 767px 이하는 시안 무대를 숨기고 모바일 화면(mobile.css)을 보여 주므로 배율을 1로 둔다.
-wireZoom({ mobileWidth: 768, maxZoom: Infinity, scale: 0.8 });
+wireZoom({ mobileWidth: 768, maxZoom: Infinity, scale: 1, stage: 1920 });
 wireCtas();
 wireMenu();
 wireMotion();
@@ -90,7 +90,7 @@ const carousel = document.querySelector('[data-carousel]');
 if (carousel) {
   const groups = [[...carousel.querySelectorAll('[data-slide]')], [...carousel.querySelectorAll('[data-m-slide]')]];
   const dots = [...carousel.querySelectorAll('[data-dot]')];
-  const HERO_BG = ['#7550d3', '#ff6685', '#7bd9a6'];
+  const HERO_BG = ['#7550d3', '#ff6685', '#7bd9a6']; // LP-01~03 바탕색
   const count = groups[0].length || groups[1].length;
   let current = 0;
   const show = (index) => {
