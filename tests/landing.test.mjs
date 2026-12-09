@@ -330,16 +330,12 @@ test('둘러보기 분류 탭은 aria-pressed로 고른 탭을 알린다', async
   assert.match(page, /aria-live="polite" data-filter-status/);
 });
 
-test('메인 메뉴에서 새 안내 화면으로 갈 수 있다', async () => {
+test('메인 전체 메뉴는 기존 6개 항목만 둔다', async () => {
   const page = await readFile(new URL('index.html', root), 'utf8');
-  const targets = [
-    ['/browse', 'menu-browse'],
-    ['/reviews', 'menu-reviews'],
-    ['/membership', 'menu-membership'],
-    ['/app', 'menu-app'],
-  ];
-  for (const [path, location] of targets) {
-    const links = page.match(new RegExp(`href="${path}" data-cta-location="${location}"`, 'g')) ?? [];
-    assert.equal(links.length, 2, `${path} 링크는 데스크톱 드로어와 모바일 메뉴에 하나씩 있어야 한다`);
+  const drawer = page.match(/<nav class="n-1656-1825" aria-label="전체 메뉴">([\s\S]*?)<\/nav>/)[1];
+  const labels = [...drawer.matchAll(/<p class="n-1656-18\d+">([^<]+)<\/p>/g)].map((m) => m[1]);
+  assert.deepEqual(labels, ['홈', 'Q-Story 소개', '이용방법', '자주 묻는 질문', '함께하기', '고객 문의']);
+  for (const location of ['menu-browse', 'menu-reviews', 'menu-membership', 'menu-app']) {
+    assert.doesNotMatch(page, new RegExp(`data-cta-location="${location}"`), `${location} 링크는 메인 메뉴에 두지 않는다`);
   }
 });
