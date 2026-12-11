@@ -5,7 +5,7 @@ const img3DYellowHero = `${assetPathPrefix}/12287.png`;
 const imgImage24 = `${assetPathPrefix}/80e4f.png`;
 const imgIcon = `${assetPathPrefix}/6877e.svg`;
 const imgIcon1 = `${assetPathPrefix}/7f3bb.svg`;
-const imgQStoryOriginalVectorWordmark = `${assetPathPrefix}/c513a.svg`;
+const imgQStoryOriginalVectorWordmark = `${assetPathPrefix}/c8863.svg`;
 const imgEllipse = `${assetPathPrefix}/d6b9d.svg`;
 
 export default function Lp01() {
@@ -134,7 +134,7 @@ export default function Lp01() {
         </div>
         <div className="-translate-x-1/2 absolute bg-[var(--base\/white,white)] h-[9.504px] left-[calc(50%-16.63px)] rounded-[29px] top-[969.7px] w-[20.527px]" data-node-id="1656:670" />
       </div>
-      <div className="absolute left-[1127.02px] size-[754.356px] top-[223.67px]" data-node-id="1656:713" data-name="image 24">
+      <div className="absolute left-[1225.21px] size-[754.356px] top-[317.18px]" data-node-id="1656:713" data-name="image 24">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage24} />
       </div>
     </div>

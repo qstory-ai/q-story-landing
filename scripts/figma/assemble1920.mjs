@@ -38,21 +38,21 @@ const LOGIN = 'https://demo.qstory.ai.kr/login';
 
 const M = mobileSections();
 
-// ---- 머리글: GNB·PC(1656:1737)를 고정 머리글로 쓴다.
-const gnb = load('1656-1737');
-const logo = retag(node(gnb, '1656:1738'), 'a', { href: '#top', 'aria-label': 'Q-Story 홈' });
+// ---- 머리글: GNB·PC(1992:879, 2026-12 수정본)를 고정 머리글로 쓴다.
+const gnb = load('1992-879');
+const logo = retag(node(gnb, '1992:880'), 'a', { href: '#top', 'aria-label': 'Q-Story 홈' });
 logo.querySelector('img').setAttribute('alt', 'Q-Story');
-const menu = retag(node(gnb, '1656:1750'), 'nav', { 'aria-label': '주요 메뉴' });
+const menu = retag(node(gnb, '1992:892'), 'nav', { 'aria-label': '주요 메뉴' });
 menu.classList.add('header-nav');
-[['1656:1751', '#about'], ['1656:1752', '#how'], ['1656:1753', '#faq'], ['1656:1754', '#together']].forEach(([id, href]) =>
+[['1992:893', '#about'], ['1992:894', '#how'], ['1992:895', '#faq'], ['1992:896', '#together']].forEach(([id, href]) =>
   retag(node(menu, id), 'a', { href }),
 );
 // 로그인/회원가입은 한 링크다. 앱의 로그인 화면에서 회원가입으로 갈 수 있다.
-const login = node(gnb, '1656:1756');
+const login = node(gnb, '1992:898');
 login.classList.add('header-login');
 for (const [k, v] of Object.entries({ href: LOGIN, 'data-app-login': '', 'data-cta-location': 'header-login' })) login.setAttribute(k, v);
-retag(node(gnb, '1656:1757'), 'a', playerLink('header'));
-retag(node(gnb, '1656:1758'), 'button', {
+retag(node(gnb, '1992:899'), 'a', playerLink('header'));
+retag(node(gnb, '1992:901'), 'button', {
   type: 'button',
   'aria-label': '메뉴 열기',
   'aria-expanded': 'false',

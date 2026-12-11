@@ -1,6 +1,6 @@
 const assetPathPrefix = "https://www.figma.com/api/mcp/asset/e1a84842-cd9b-4383-b259-53d9f8da673b";
 const img = `${assetPathPrefix}/0af1a.png`;
-const imgShape = `${assetPathPrefix}/be141.svg`;
+const imgShape = `${assetPathPrefix}/367b8.svg`;
 const imgEllipse16 = `${assetPathPrefix}/d50c2.svg`;
 const imgGroup132 = `${assetPathPrefix}/1aa46.svg`;
 const imgIcon = `${assetPathPrefix}/6877e.svg`;
@@ -11,8 +11,8 @@ const imgIconSpeaker = `${assetPathPrefix}/fd8e3.svg`;
 export default function Lp11() {
   return (
     <div className="bg-[var(--base\/white,white)] relative size-full" data-node-id="1656:1155" data-name="LP-11 · 보호자 리포트 소개">
-      <div className="absolute flex inset-[19.74%_-0.03%_-40.26%_-9.35%] items-center justify-center" data-node-id="1656:1156" style={{ containerType: "size" }}>
-        <div className="-scale-x-100 flex-none h-[hypot(11.1848cqw,-72.3228cqh)] rotate-[-169.07deg] skew-x-[3.08deg] w-[hypot(88.8152cqw,27.6772cqh)]">
+      <div className="absolute flex inset-[16.5%_-10.8%_-46.19%_-16.4%] items-center justify-center" data-node-id="1656:1156" style={{ containerType: "size" }}>
+        <div className="-scale-x-100 flex-none h-[hypot(9.97209cqw,-69.6821cqh)] rotate-[-169.07deg] skew-x-[3.08deg] w-[hypot(90.0279cqw,30.3179cqh)]">
           <div className="relative size-full" data-name="shape">
             <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgShape} />
           </div>
