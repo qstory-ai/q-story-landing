@@ -7,7 +7,7 @@
 .partner-result {
   width: var(--wrap);
   margin-inline: auto;
-  padding-block: max(36px, calc(44 * var(--u))) max(64px, calc(120 * var(--u)));
+  padding-block: max(36px, calc(44 * var(--u))) max(48px, calc(68 * var(--u)));
 }
 
 .partner-title,

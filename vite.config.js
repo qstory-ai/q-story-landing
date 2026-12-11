@@ -8,8 +8,6 @@ export default defineConfig({
         partner: 'partner.html',
         browse: 'browse.html',
         reviews: 'reviews.html',
-        membership: 'membership.html',
-        app: 'app.html',
       },
     },
   },
