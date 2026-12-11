@@ -289,8 +289,8 @@ test('움직임은 화면에 들어올 때 한 번만 돌고, 움직임 줄이�
   assert.match(landingCss, /@media \(prefers-reduced-motion: reduce\) {\s*\.float {\s*animation: none;/);
 });
 
-test('안내 화면(둘러보기·고객 후기·멤버십·웹앱)은 각자 HTML로 빌드되고 같은 머리글을 쓴다', async () => {
-  const pages = ['browse', 'reviews', 'membership', 'app'];
+test('안내 화면(둘러보기·고객 후기)은 각자 HTML로 빌드되고 같은 머리글을 쓴다', async () => {
+  const pages = ['browse', 'reviews'];
   for (const name of pages) {
     const page = await readFile(new URL(`${name}.html`, root), 'utf8');
     assert.match(viteConfig, new RegExp(`${name}: '${name}\.html'`), `${name}는 빌드 입력`);
@@ -298,6 +298,9 @@ test('안내 화면(둘러보기·고객 후기·멤버십·웹앱)은 각자 HT
     assert.match(page, /class="skip-link"/);
     assert.match(page, /<!-- figma-header -->\s*<header class="pg-header">/);
     assert.match(page, /<button[^>]*aria-controls="site-menu"[^>]*data-menu-button/);
+    assert.match(page, new RegExp(`class="pg-login" data-app-login data-cta-location="${name}-header-login"`), '머리글 로그인/회원가입(Nav 1992:783)');
+    assert.match(page, />무료 체험하기 →<\/a>/);
+    assert.doesNotMatch(page, /href="\/(membership|app)"/,'빼 둔 멤버십·웹앱 화면으로 가는 링크가 없다');
     assert.match(page, new RegExp(`data-page="${name}"`));
     assert.match(page, /src="\/src\/pages\.js"/);
     assert.equal((page.match(/<h1[ >]/g) ?? []).length, 1);
@@ -308,16 +311,20 @@ test('안내 화면(둘러보기·고객 후기·멤버십·웹앱)은 각자 HT
     }
   }
   assert.match(partnerHtml, /<header class="pg-header">/, '협업 문의도 같은 머리글');
+  assert.match(partnerHtml, /class="pg-login" data-app-login data-cta-location="partner-header-login"/);
+  assert.doesNotMatch(partnerHtml, /href="\/(membership|app)"/);
   const fontBuild = await readFile(new URL('scripts/build-fonts.mjs', root), 'utf8');
   pages.forEach((name) => assert.match(fontBuild, new RegExp(`'${name}\.html'`), '글꼴 부분 집합에 새 화면 글자를 넣는다'));
 });
 
-test('멤버십은 지금 무료라 가격과 결제 링크 없이 무료 시작 버튼만 둔다', async () => {
-  const page = await readFile(new URL('membership.html', root), 'utf8');
-  assert.doesNotMatch(page, /checkout|9,900|결제/);
-  assert.match(page, /지금은 무료로 모든 동화를 이용할 수 있어요/);
-  assert.match(page, /data-app-login data-cta-location="membership-start"/);
-  assert.match(page, /data-player-link data-cta-location="membership-free"/);
+test('요금제 안내(멤버십)와 웹앱 화면은 아직 빼 두고 메인으로 돌려보낸다', async () => {
+  for (const name of ['membership', 'app']) {
+    await assert.rejects(stat(new URL(`${name}.html`, root)), `${name}.html은 없다`);
+    assert.doesNotMatch(viteConfig, new RegExp(`'${name}\\.html'`));
+  }
+  const vercel = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'));
+  const back = vercel.redirects.find((r) => r.source === '/:page(membership|app)');
+  assert.deepEqual(back, { source: '/:page(membership|app)', destination: '/', permanent: false });
   const pagesJs = await readFile(new URL('src/pages.js', root), 'utf8');
   assert.match(pagesJs, /\$\{appUrl\}\$\{link\.dataset\.appPath\}/);
   assert.match(pagesJs, /landing_cta_click/);

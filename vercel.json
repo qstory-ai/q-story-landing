@@ -18,6 +18,11 @@
       "permanent": true
     },
     {
+      "source": "/:page(membership|app)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/qr",
       "destination": "/?utm_source=qr&utm_medium=offline&utm_campaign=qr-main",
       "permanent": false
