@@ -17,6 +17,6 @@ export const FOLDER_1920 = {
   'cddf4fe2-6177-4ce7-a9e5-21eae475c4ef': 'lp14', // LP-14 자주 묻는 질문 1656:1361
   'df3fe420-d07f-4385-92ba-fcd6a1dc2e20': 'lp15', // LP-15 함께하기 1656:1384
   '706165f0-a9d6-4f3c-b38a-460fde73cd60': 'lp16', // LP-16 푸터 1656:1404
-  'b653b6ec-ef9d-459f-8ff3-367db15063c3': 'lp-gnb', // NAV GNB·PC 1656:1737
+  '8adfe5a6-3971-4536-99c0-b70d1fb91b34': 'lp-gnb', // NAV GNB·PC 1992:879 (2026-12 수정본, 이전 1656:1737)
   '68dffd81-90d0-4bad-9e19-7344cfef6988': 'lp-drawer', // NAV Drawer 1656:1810
 };
