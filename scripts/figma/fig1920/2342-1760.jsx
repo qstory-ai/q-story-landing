@@ -1,9 +1,11 @@
 const assetPathPrefix = "https://www.figma.com/api/mcp/asset/228d9485-e208-4a5e-a730-fb9ba27f76da";
 const imgImage29 = `${assetPathPrefix}/6fd4b2cc357f9214.png`;
 const imgReportToday = `${assetPathPrefix}/report_today.png`;
+const imgImage30 = `${assetPathPrefix}/0c7a90863da34526.png`;
 
 // LP-11 수정안(2342:1760). 카드 3의 작은 리포트 화면(2342:2760)은 PAR-11 리포트 화면을 축소해 자른 것이라
 // 노드를 그대로 옮기지 않고 3배 내보내기 그림(report_today)으로 쓴다. 파란 띠(2333:6092)는 무대 폭 1920에 맞췄다.
+// 카드 1의 대화 그림(image 30, 2333:6116)은 시안에서 섹션 밖 "01 · 랜딩 페이지"에 붙어 카드 위에 겹쳐 있다. 카드 안 좌표(23.79, 82.1)로 옮겨 넣었다. 시안의 오른쪽 자르기(102.69%)는 그림 파일에 미리 반영했다.
 export default function Lp11() {
   return (
     <div className="bg-[var(--base\/white,white)] relative size-full" data-node-id="2342:1760" data-name="LP-11 · 보호자 리포트 소개 · 수정안">
@@ -28,6 +30,11 @@ export default function Lp11() {
             <p className="-translate-x-1/2 [word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[29px] left-[260.17px] not-italic text-[24px] text-[color:var(--base\/white,white)] text-center top-[34.06px] tracking-[-0.24px] whitespace-nowrap" data-node-id="2342:2096">
               대화 보기
             </p>
+          </div>
+          <div className="absolute h-[296.514px] left-[23.79px] top-[82.1px] w-[476.722px]" data-node-id="2333:6116" data-name="image 30">
+            <div className="absolute inset-0 overflow-clip">
+              <img alt="리포트의 아이의 독서 여정 대화 화면" className="absolute h-full left-0 max-w-none top-0 w-full" src={imgImage30} />
+            </div>
           </div>
           <div className="[word-break:break-word] absolute bottom-[32px] content-stretch flex flex-col gap-[6px] items-start left-[28px] not-italic overflow-clip" data-node-id="2344:767" data-name="카드 설명">
             <p className="font-['NanumSquareRound:Bold'] leading-[34px] relative shrink-0 text-[24px] text-[color:var(--neutral\/900,#27222d)] w-[464px]" data-node-id="2344:768">
