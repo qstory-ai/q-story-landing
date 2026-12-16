@@ -172,23 +172,18 @@ export function mobileSections() {
           .join('')}</ol>
       </div>`;
 
+  // LP-11 수정안(2342:1760). 데스크톱의 카드 세 장을 파란 판 위에 세로로 쌓는다. 카드 1은 시안에도 그림이 없다.
+  const reportCards = [
+    ['대화 보기', '아이의 말을 그대로 만나요', '읽기 전부터 읽은 후까지, 나눈 대화를 볼 수 있어요.', null],
+    ['아이의 생각', '말 속에 담긴 생각을 발견해요', '아이가 한 말을 근거로, 관심사와 생각을 정리해 드려요.', ['6fd4b2cc357f9214', '리포트의 큐돌이가 발견한 아이의 생각 화면', 1000, 524]],
+    ['오늘의 질문', '오늘의 대화로 이어 가요', '아이와 나눌 질문과 함께할 놀이를 알려 드려요.', ['report_today', '리포트의 오늘 아이와 나눠볼 이야기 화면', 944, 374]],
+  ];
   s.report = `<div class="m m-wrap m-report-section">
         ${head({ chip: '아이와 함께하는 리포트', tone: 'blue', title: '우리 아이의 독서활동을<br><em class="m-em--blue">리포트</em>로 확인해요', sub: '아이가 무엇을 궁금해하고 어떤 생각을 했는지<br>짧게 살펴보세요.' })}
         <div class="m-panel m-panel--blue">
-          <p class="m-panel-lead"><span>함께 읽어주지 못해도,</span>아이의 생각을<br>만날 수 있도록</p>
-          <p class="m-panel-card">아이가 남긴 질문과 관심사부터<br>함께 이야기할 후속 질문까지,<strong>하나의 리포트로 만나보세요.</strong></p>
-          <ul class="m-pills">${['활동 요약', '대화 기록', '관심과 질문', '후속 질문'].map((t) => `<li>${t}</li>`).join('')}</ul>
-          <div class="m-report-preview">
-            ${img('/assets/mobile/report.webp', '꼬마 기자단이 만든 큐스토리 어린이신문', 350, 205, 'm-report-visual')}
-            <div class="m-report-example">
-              <h3>오늘 발견한 아이의 생각</h3>
-              <dl>
-                <div><dt>아이가 한 말</dt><dd>“기둥 위에 장갑을 끼우면 되잖아!”</dd></div>
-                <div><dt>오늘의 활동</dt><dd>장갑으로 깃발을 만드는 방법을 제안하고,<br>동굴섬으로 떠나는 모험을 상상했어요.</dd></div>
-                <div><dt>함께 나눌 질문</dt><dd>“우리 집에서는 또 무엇으로 깃발을 만들 수 있을까?”</dd></div>
-              </dl>
-            </div>
-          </div>
+          <ul class="m-report-cards">${reportCards
+            .map(([label, t, d, pic]) => `<li class="m-report-card"><p class="m-report-label">${label}</p>${pic ? img(`/assets/figma/lp11/${pic[0]}.webp`, pic[1], pic[2], pic[3], 'm-report-shot') : ''}<h3 class="m-card-title">${t}</h3><p class="m-card-body">${d}</p></li>`)
+            .join('')}</ul>
         </div>
       </div>`;
 
