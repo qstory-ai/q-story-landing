@@ -224,11 +224,11 @@ test('그림은 WebP와 지연 로딩으로 받는다', async () => {
   imgs.forEach((tag) => assert.equal((tag.match(/\sloading=/g) ?? []).length, 1, tag.slice(0, 80)));
   // 모바일 그림은 768px 이상에서 빈 GIF를 고르게 해 데스크톱에서 받지 않는다.
   const mobileImgs = body.match(/<img[^>]*src="\/assets\/mobile\/[^>]*>/g) ?? [];
-  assert.equal(mobileImgs.length, 6, '두 번째 모바일 히어로는 원본 소품과 HTML 말풍선으로 구성한다');
+  assert.equal(mobileImgs.length, 5, '두 번째 모바일 히어로는 원본 소품과 HTML 말풍선으로 구성한다');
   assert.equal((body.match(/<picture><source media="\(min-width: 768px\)" srcset="data:image\/gif;base64,/g) ?? []).length, (body.match(/<picture>/g) ?? []).length);
   assert.match(html, /rel="preload" href="\/assets\/figma\/lp01\/0af1a\.webp"[^>]*media="\(min-width: 768px\)"/);
   assert.match(html, /rel="preload" href="\/assets\/mobile\/hero\.webp"[^>]*media="\(max-width: 767px\)"/);
-  for (const name of ['hero', 'hero-2', 'hero-3', 'how', 'how-2', 'how-3', 'report']) {
+  for (const name of ['hero', 'hero-2', 'hero-3', 'how', 'how-2', 'how-3']) {
     assert.ok((await stat(new URL(`public/assets/mobile/${name}.webp`, root))).size > 0);
   }
 });

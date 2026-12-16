@@ -153,7 +153,6 @@ const researchLinks = (root) => {
   }
 };
 // 리포트 예시 보기: 예시만 따로 보여 주는 화면이 아직 없다. 무료 체험으로 잇고 PR에 남은 일로 적었다.
-const reportLink = (root) => retag(node(root, '1656:1291'), 'a', playerLink('report-example'));
 
 const plain = (id, h, { secId, heading, label, mobile, tweak, extra = '' } = {}) => {
   const root = load(id);
@@ -263,7 +262,7 @@ const sections = [
   plain('1656-938', 1080, { secId: 'research', heading: '1656:965', label: '연구 기반 설계', mobile: 'research', tweak: researchLinks }),
   how,
   plain('1656-1123', 1080, { heading: '1656:1126', label: '교육적 지향점', mobile: 'think' }),
-  plain('1656-1155', 1080, { heading: '1656:1172', label: '리포트', mobile: 'report', tweak: reportLink }),
+  plain('2342-1760', 1176, { heading: '2342:1764', label: '리포트', mobile: 'report' }),
   plain('1656-1293', 1080, { heading: '1656:1299', label: 'Q-Story가 주는 시간', mobile: 'benefit' }),
   ctaSec,
   faqSec,
