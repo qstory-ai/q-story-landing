@@ -9,26 +9,26 @@ export default function Lp12QStory() {
   return (
     <div className="bg-[var(--base\/white,white)] relative size-full" data-node-id="1656:1293" data-name="LP-12 · Q-Story가 주는 시간">
       <div className="absolute h-[24px] left-[298.77px] top-[474.02px] w-[12px]" data-node-id="1656:1296" data-name="spacer" />
-      <div className="absolute bg-[var(--purple\/500,#7550d3)] content-stretch flex items-center justify-center left-[859.2px] overflow-clip px-[22px] py-[11px] rounded-[1198.8px] top-[122.4px]" data-node-id="1656:1297" data-name="Chip · Q-Story가 주는 시간">
-        <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[29px] not-italic relative shrink-0 text-[18px] text-[color:var(--base\/white,white)] text-center tracking-[-0.18px] whitespace-nowrap" data-node-id="1656:1298">
+      <div className="absolute bg-[var(--purple\/500,#7550d3)] content-stretch flex items-center justify-center left-[859.2px] overflow-clip px-[22px] py-[11px] rounded-[var(--qs-radius-full,999px)] top-[122.4px]" data-node-id="1656:1297" data-name="Chip · Q-Story가 주는 시간">
+        <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[26px] not-italic relative shrink-0 text-[17px] text-[color:var(--base\/white,white)] text-center whitespace-nowrap" data-node-id="1656:1298">
           Q-Story가 주는 시간
         </p>
       </div>
-      <div className="-translate-x-1/2 [word-break:break-word] absolute font-['NanumSquareRound:ExtraBold'] leading-[0] left-[960.7px] not-italic text-[0px] text-[color:var(--ink\/900,#2a1f45)] text-center top-[194.4px] tracking-[-0.54px] whitespace-nowrap" data-node-id="1656:1299">
-        <p className="mb-0 text-[54px]">
-          <span className="leading-[66px] text-[color:var(--neutral\/900,#27222d)]">{`아이에게는 `}</span>
-          <span className="leading-[66px] text-[color:var(--purple\/500,#7550d3)]">즐거운 독서</span>
-          <span className="leading-[66px] text-[color:var(--neutral\/900,#27222d)]">를,</span>
+      <div className="-translate-x-1/2 [word-break:break-word] absolute font-['NanumSquareRound:ExtraBold'] leading-[0] left-[960.7px] not-italic text-[0px] text-[color:var(--ink\/900,#2a1f45)] text-center top-[194.4px] tracking-[-1%] whitespace-nowrap" data-node-id="1656:1299">
+        <p className="mb-0 text-[52px]">
+          <span className="leading-[63.556px] text-[color:var(--neutral\/900,#27222d)]">{`아이에게는 `}</span>
+          <span className="leading-[63.556px] text-[color:var(--purple\/500,#7550d3)]">즐거운 독서</span>
+          <span className="leading-[63.556px] text-[color:var(--neutral\/900,#27222d)]">를,</span>
         </p>
-        <p className="text-[54px]">
-          <span className="leading-[66px] text-[color:var(--neutral\/900,#27222d)]">{`부모에게는 `}</span>
-          <span className="leading-[66px] text-[color:var(--purple\/500,#7550d3)]">마음 편한 여유</span>
-          <span className="leading-[66px] text-[color:var(--neutral\/900,#27222d)]">를</span>
+        <p className="text-[52px]">
+          <span className="leading-[63.556px] text-[color:var(--neutral\/900,#27222d)]">{`부모에게는 `}</span>
+          <span className="leading-[63.556px] text-[color:var(--purple\/500,#7550d3)]">마음 편한 여유</span>
+          <span className="leading-[63.556px] text-[color:var(--neutral\/900,#27222d)]">를</span>
         </p>
       </div>
-      <div className="absolute bg-[var(--yellow\/200,#ffeea8)] content-stretch flex flex-col gap-[29px] h-[498.052px] items-start left-[190.21px] overflow-clip px-[72px] py-[48px] rounded-[34px] shadow-[0px_9.6px_28.8px_0px_rgba(46,31,69,0.07)] top-[390.25px] w-[726px]" data-node-id="1656:1300">
-        <div className="bg-[var(--yellow\/500,#ffd447)] content-stretch flex items-center justify-center overflow-clip px-[22px] py-[11px] relative rounded-[1198.8px] shrink-0" data-node-id="1656:1301" data-name="Chip · 아이에게">
-          <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[29px] not-italic relative shrink-0 text-[18px] text-[color:var(--neutral\/900,#27222d)] tracking-[-0.18px] whitespace-nowrap" data-node-id="1656:1302">
+      <div className="absolute bg-[var(--yellow\/200,#ffeea8)] content-stretch flex flex-col gap-[29px] h-[498.052px] items-start left-[190.21px] overflow-clip px-[72px] py-[48px] rounded-[var(--qs-theme-radius-card,32px)] shadow-[0px_4px_16px_0px_#2e14730f] top-[390.25px] w-[726px]" data-node-id="1656:1300">
+        <div className="bg-[var(--yellow\/500,#ffd447)] content-stretch flex items-center justify-center overflow-clip px-[22px] py-[11px] relative rounded-[var(--qs-radius-full,999px)] shrink-0" data-node-id="1656:1301" data-name="Chip · 아이에게">
+          <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[26px] not-italic relative shrink-0 text-[17px] text-[color:var(--neutral\/900,#27222d)] whitespace-nowrap" data-node-id="1656:1302">
             아이에게
           </p>
         </div>
@@ -89,9 +89,9 @@ export default function Lp12QStory() {
           </p>
         </div>
       </div>
-      <div className="absolute bg-[var(--purple\/200,#d5c5f5)] content-stretch drop-shadow-[0px_9.6px_14.4px_rgba(46,31,69,0.07)] flex flex-col gap-[29px] h-[498.052px] items-start left-[997.8px] px-[72px] py-[48px] rounded-[34px] top-[390px] w-[726px]" data-node-id="1656:1325">
-        <div className="bg-[var(--purple\/500,#7550d3)] content-stretch flex items-center justify-center overflow-clip px-[22px] py-[11px] relative rounded-[1198.8px] shrink-0" data-node-id="1656:1326" data-name="Chip · 부모에게">
-          <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[29px] not-italic relative shrink-0 text-[18px] text-[color:var(--base\/white,white)] tracking-[-0.18px] whitespace-nowrap" data-node-id="1656:1327">
+      <div className="absolute bg-[var(--purple\/200,#d5c5f5)] content-stretch drop-shadow-[0px_4px_8px_#2e14730f] flex flex-col gap-[29px] h-[498.052px] items-start left-[997.8px] px-[72px] py-[48px] rounded-[var(--qs-theme-radius-card,32px)] top-[390px] w-[726px]" data-node-id="1656:1325">
+        <div className="bg-[var(--purple\/500,#7550d3)] content-stretch flex items-center justify-center overflow-clip px-[22px] py-[11px] relative rounded-[var(--qs-radius-full,999px)] shrink-0" data-node-id="1656:1326" data-name="Chip · 부모에게">
+          <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[26px] not-italic relative shrink-0 text-[17px] text-[color:var(--base\/white,white)] whitespace-nowrap" data-node-id="1656:1327">
             부모에게
           </p>
         </div>
@@ -152,10 +152,10 @@ export default function Lp12QStory() {
           </p>
         </div>
       </div>
-      <div className="absolute h-[257.526px] left-[655.67px] shadow-[0px_4.8px_12px_0px_rgba(0,0,0,0.1)] top-[342.84px] w-[216.268px]" data-node-id="1656:1350" data-name="03_child 1">
+      <div className="absolute h-[257.526px] left-[655.67px] shadow-[0px_4.8px_12px_0px_#0000001a] top-[342.84px] w-[216.268px]" data-node-id="1656:1350" data-name="03_child 1">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img03Child1} />
       </div>
-      <div className="absolute h-[266.763px] left-[1432.6px] shadow-[0px_4.8px_12px_0px_rgba(0,0,0,0.1)] top-[333.6px] w-[264.006px]" data-node-id="1656:1351" data-name="04_mother_smiling 1">
+      <div className="absolute h-[266.763px] left-[1432.6px] shadow-[0px_4.8px_12px_0px_#0000001a] top-[333.6px] w-[264.006px]" data-node-id="1656:1351" data-name="04_mother_smiling 1">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img04MotherSmiling1} />
       </div>
     </div>

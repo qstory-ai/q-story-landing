@@ -1,28 +1,28 @@
 const assetPathPrefix = "https://www.figma.com/api/mcp/asset/706165f0-a9d6-4f3c-b38a-460fde73cd60";
 const imgLogoFin1 = `${assetPathPrefix}/212af.svg`;
 
-export default function Lp16() {
+export default function Lp() {
   return (
-    <div className="bg-[var(--purple\/500,#7550d3)] border-[var(--purple\/500,#7550d3)] border-solid border-t relative size-full" data-node-id="1656:1404" data-name="LP-16 · 푸터">
-      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[36px] left-[810px] not-italic text-[24px] text-[color:var(--base\/white,white)] top-[353.01px] whitespace-nowrap" data-node-id="1656:1405">
+    <div className="bg-[var(--purple\/500,#7550d3)] border-[var(--purple\/500,#7550d3)] border-solid border-t-[length:var(--qs-border-default,1px)] relative size-full" data-node-id="1656:1404" data-name="LP-16 · 푸터">
+      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[34px] left-[810px] not-italic text-[24px] text-[color:var(--base\/white,white)] top-[353.01px] whitespace-nowrap" data-node-id="1656:1405">
         바로가기
       </p>
-      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[29px] left-[810px] not-italic text-[18px] text-[color:var(--base\/white,white)] top-[405.81px] whitespace-pre" data-node-id="1656:1406">{`Q-story 소개   이용방법   함께하기   FAQ`}</p>
-      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[36px] left-[1261.2px] not-italic text-[24px] text-[color:var(--base\/white,white)] top-[353.01px] whitespace-nowrap" data-node-id="1656:1407">
+      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[26px] left-[810px] not-italic text-[17px] text-[color:var(--base\/white,white)] top-[405.81px] whitespace-pre" data-node-id="1656:1406">{`Q-story 소개   이용방법   함께하기   FAQ`}</p>
+      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[34px] left-[1261.2px] not-italic text-[24px] text-[color:var(--base\/white,white)] top-[353.01px] whitespace-nowrap" data-node-id="1656:1407">
         문의하기
       </p>
-      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[29px] left-[1261.2px] not-italic text-[18px] text-[color:var(--base\/white,white)] top-[405.81px] whitespace-nowrap" data-node-id="1656:1408">
+      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[26px] left-[1261.2px] not-italic text-[17px] text-[color:var(--base\/white,white)] top-[405.81px] whitespace-nowrap" data-node-id="1656:1408">
         qstoryai@gmail.com
       </p>
-      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[29px] left-[448.8px] not-italic text-[18px] text-[color:var(--base\/white,white)] top-[405.81px] whitespace-nowrap" data-node-id="1656:1409">{`대표: 강지명 `}</p>
-      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[36px] left-[448.8px] not-italic text-[24px] text-[color:var(--base\/white,white)] top-[353.01px] whitespace-nowrap" data-node-id="1656:1410">
+      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[26px] left-[448.8px] not-italic text-[17px] text-[color:var(--base\/white,white)] top-[405.81px] whitespace-nowrap" data-node-id="1656:1409">{`대표: 강지명 `}</p>
+      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[34px] left-[448.8px] not-italic text-[24px] text-[color:var(--base\/white,white)] top-[353.01px] whitespace-nowrap" data-node-id="1656:1410">
         회사 정보
       </p>
-      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[29px] left-[448.8px] not-italic text-[18px] text-[color:var(--base\/white,white)] top-[444.21px] whitespace-nowrap" data-node-id="1656:1411">{`전화번호: 010-7543-6779 `}</p>
-      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[1.6] left-[calc(50%-116.4px)] not-italic text-[14px] text-[color:var(--base\/white,white)] top-[583.41px] tracking-[-0.14px] whitespace-nowrap" data-node-id="1656:1412">
+      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[26px] left-[448.8px] not-italic text-[17px] text-[color:var(--base\/white,white)] top-[444.21px] whitespace-nowrap" data-node-id="1656:1411">{`전화번호: 010-7543-6779 `}</p>
+      <p className="[word-break:break-word] absolute font-['NanumSquareRound:Regular'] leading-[21px] left-[calc(50%-116.4px)] not-italic text-[14px] text-[color:var(--base\/white,white)] top-[583.41px] whitespace-nowrap" data-node-id="1656:1412">
         © 2026 Q-Story. All rights reserved.
       </p>
-      <div className="-translate-x-1/2 [word-break:break-word] absolute contents font-['NanumSquareRound:Regular'] leading-[1.6] left-[calc(50%-0.71px)] not-italic text-[14px] text-[color:var(--base\/white,white)] top-[564.21px] tracking-[-0.14px] whitespace-nowrap" data-node-id="1656:1413">
+      <div className="-translate-x-1/2 [word-break:break-word] absolute contents font-['NanumSquareRound:Regular'] leading-[21px] left-[calc(50%-0.71px)] not-italic text-[14px] text-[color:var(--base\/white,white)] top-[564.21px] whitespace-nowrap" data-node-id="1656:1413">
         <p className="absolute left-[calc(50%-94.8px)] top-[565.21px]" data-node-id="1656:1414">
           개인정보처리방침
         </p>

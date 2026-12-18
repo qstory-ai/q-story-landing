@@ -8,7 +8,7 @@ const imgIconChevronRight4 = `${assetPathPrefix}/ba994.svg`;
 
 export default function Drawer() {
   return (
-    <div className="bg-[var(--base\/white,white)] content-stretch flex flex-col gap-[24px] items-start overflow-clip px-[32px] py-[80px] relative rounded-bl-[32px] rounded-tl-[32px] shadow-[-9.6px_0px_48px_0px_rgba(46,31,69,0.16)] size-full" data-node-id="1656:1810" data-name="Drawer">
+    <div className="bg-[var(--base\/white,white)] content-stretch flex flex-col gap-[24px] items-start overflow-clip px-[32px] py-[80px] relative rounded-bl-[var(--qs-theme-radius-card,32px)] rounded-tl-[var(--qs-theme-radius-card,32px)] shadow-[0px_8px_24px_0px_#7550d329] size-full" data-node-id="1656:1810" data-name="Drawer">
       <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="1656:1811" data-name="Header">
         <p className="[word-break:break-word] font-['NanumSquareRound:ExtraBold'] leading-[36px] not-italic relative shrink-0 text-[26px] text-[color:var(--neutral\/900,#27222d)] whitespace-nowrap" data-node-id="1656:1812">
           전체 메뉴
@@ -17,22 +17,22 @@ export default function Drawer() {
           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconClose} />
         </div>
       </div>
-      <div className="bg-[var(--purple\/50,#f5f1fd)] h-[260.4px] overflow-clip relative rounded-[32px] shrink-0 w-full" data-node-id="1656:1815" data-name="Account · 무료 체험">
+      <div className="bg-[var(--purple\/50,#f5f1fd)] h-[260.4px] overflow-clip relative rounded-[var(--qs-theme-radius-card,32px)] shrink-0 w-full" data-node-id="1656:1815" data-name="Account · 무료 체험">
         <div className="-translate-x-1/2 [word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[0] left-[218.8px] not-italic text-[20px] text-[color:var(--neutral\/900,#27222d)] text-center top-[24px] whitespace-nowrap" data-node-id="1656:1816">
           <p className="leading-[30px] mb-0">Q-Story를 체험하고</p>
           <p className="leading-[30px]">우리 아이의 상상력을 키워보세요</p>
         </div>
-        <a className="absolute bg-[var(--base\/white,white)] border-2 border-[var(--purple\/500,#7550d3)] border-solid content-stretch cursor-pointer flex items-center justify-center left-[24px] min-h-[57.60000228881836px] overflow-clip px-[28px] py-[16px] rounded-[1198.8px] top-[98.4px] w-[183.6px]" data-node-id="1656:1818" data-name="Button · 로그인">
+        <a className="absolute bg-[var(--base\/white,white)] border-[length:var(--qs-border-strong,2px)] border-[var(--purple\/500,#7550d3)] border-solid content-stretch cursor-pointer flex h-[var(--qs-size-button-large,64px)] items-center justify-center left-[24px] min-h-[57.60000228881836px] overflow-clip px-[28px] rounded-[var(--qs-radius-full,999px)] top-[99.4px] w-[183.6px]" data-node-id="1656:1818" data-name="Button · 로그인">
           <div className="[word-break:break-word] flex flex-col font-['NanumSquareRound:Bold'] justify-center leading-[0] not-italic relative shrink-0 text-[20px] text-[color:var(--purple\/600,#6340c0)] text-center whitespace-nowrap" data-node-id="1656:1819">
             <p className="leading-[30px]">로그인</p>
           </div>
         </a>
-        <a className="absolute bg-[var(--base\/white,white)] border-2 border-[var(--purple\/500,#7550d3)] border-solid content-stretch cursor-pointer flex items-center justify-center left-[229.2px] min-h-[57.60000228881836px] overflow-clip px-[28px] py-[16px] rounded-[1198.8px] top-[98.4px] w-[183.6px]" data-node-id="1656:1820" data-name="Button · 회원가입">
+        <a className="absolute bg-[var(--base\/white,white)] border-[length:var(--qs-border-strong,2px)] border-[var(--purple\/500,#7550d3)] border-solid content-stretch cursor-pointer flex h-[var(--qs-size-button-large,64px)] items-center justify-center left-[229.2px] min-h-[57.60000228881836px] overflow-clip px-[28px] rounded-[var(--qs-radius-full,999px)] top-[99.4px] w-[183.6px]" data-node-id="1656:1820" data-name="Button · 회원가입">
           <div className="[word-break:break-word] flex flex-col font-['NanumSquareRound:Bold'] justify-center leading-[0] not-italic relative shrink-0 text-[20px] text-[color:var(--purple\/600,#6340c0)] text-center whitespace-nowrap" data-node-id="1656:1821">
             <p className="leading-[30px]">회원가입</p>
           </div>
         </a>
-        <div className="absolute bg-[var(--purple\/500,#7550d3)] content-stretch flex items-center justify-center left-[115.8px] min-h-[57.60000228881836px] overflow-clip px-[28px] py-[16px] rounded-[1198.8px] top-[176.4px]" data-node-id="1656:1822" data-name="Button · 무료 체험하기 →">
+        <div className="absolute bg-[var(--purple\/500,#7550d3)] content-stretch flex h-[var(--qs-size-button-large,64px)] items-center justify-center left-[115.8px] min-h-[57.60000228881836px] overflow-clip px-[28px] rounded-[var(--qs-radius-full,999px)] top-[176.4px]" data-node-id="1656:1822" data-name="Button · 무료 체험하기 →">
           <div className="[word-break:break-word] flex flex-col font-['NanumSquareRound:Bold'] justify-center leading-[0] not-italic relative shrink-0 text-[22px] text-[color:var(--base\/white,white)] text-center whitespace-nowrap" data-node-id="1656:1823">
             <p className="leading-[32px]">무료 체험하기 →</p>
           </div>

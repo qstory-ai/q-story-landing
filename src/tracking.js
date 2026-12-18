@@ -39,6 +39,8 @@ function getAnalyticsUrl(value) {
 const DEFAULT_APP_URL = 'https://demo.qstory.ai.kr';
 export const appUrl = (getPlayerUrl(configuredAppUrl) ?? DEFAULT_APP_URL).replace(/\/+$/, '');
 export const loginUrl = `${appUrl}/login`;
+// 회원가입은 앱 /signup으로 바로 보낸다. 앱이 역할 고르기(교사·학부모) 화면을 연다.
+export const signupUrl = `${appUrl}/signup`;
 // 협업 문의도 같은 프록시(랜딩 출처 CORS 허용)로 백엔드 POST /v1/partnership-inquiries에 보낸다.
 export const partnershipUrl = `${appUrl}/api/qstory/v1/partnership-inquiries`;
 
@@ -182,6 +184,11 @@ export function wireCtas() {
   document.querySelectorAll('[data-app-login]').forEach((link) => {
     link.href = loginUrl;
     link.addEventListener('click', () => trackCta(link.dataset.ctaLocation ?? 'login'));
+  });
+
+  document.querySelectorAll('[data-app-signup]').forEach((link) => {
+    link.href = signupUrl;
+    link.addEventListener('click', () => trackCta(link.dataset.ctaLocation ?? 'signup'));
   });
 
   document.querySelectorAll('[data-partner-link]').forEach((link) => {
