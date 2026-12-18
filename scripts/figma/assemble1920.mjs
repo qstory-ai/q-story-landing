@@ -35,6 +35,7 @@ const art = (root, height, extra = '') => `<div class="art fig${extra}" style="-
 const playerLink = (location) => ({ href: '#start', 'data-player-link': '', 'data-cta-location': location });
 const partnerLink = (location) => ({ href: '/partner', 'data-partner-link': '', 'data-cta-location': location });
 const LOGIN = 'https://demo.qstory.ai.kr/login';
+const SIGNUP = 'https://demo.qstory.ai.kr/signup';
 
 const M = mobileSections();
 
@@ -66,7 +67,7 @@ retag(node(drawer, '1656:1812'), 'h2', { id: 'site-menu-title' });
 retag(node(drawer, '1656:1813'), 'button', { type: 'button', 'aria-label': '메뉴 닫기', 'data-menu-close': '' });
 const dLogin = retag(node(drawer, '1656:1818'), 'a', { href: LOGIN, 'data-app-login': '', 'data-cta-location': 'menu-login' });
 dLogin.classList.add('menu-login');
-const dSignup = retag(node(drawer, '1656:1820'), 'a', { href: LOGIN, 'data-app-login': '', 'data-cta-location': 'menu-signup' });
+const dSignup = retag(node(drawer, '1656:1820'), 'a', { href: SIGNUP, 'data-app-signup': '', 'data-cta-location': 'menu-signup' });
 dSignup.classList.add('menu-signup');
 const dStart = retag(node(drawer, '1656:1822'), 'a', playerLink('menu'));
 dStart.classList.add('menu-start');
@@ -115,8 +116,8 @@ const autoToggle = (name) =>
 // 각 장의 메뉴 막대(Nav)는 고정 머리글과 겹치니 뺀다.
 const heroDefs = [
   { id: '1656-632', nav: '1656:643', cta: '1656:638', how: '1656:640', title: '1656:636', label: '아이에게 좋은 시간을, 부모에게도 나만의 시간을' },
-  { id: '1656-714', nav: '1656:727', cta: '1656:721', title: '1656:719', label: '동화 속 친구에게 직접 질문해보세요' },
-  { id: '1656-775', nav: '1656:785', cta: '1656:782', title: '1656:780', label: '정답을 찾는 아이보다 질문을 만드는 아이로' },
+  { id: '1656-714', nav: '1992:719', cta: '1656:721', title: '1656:719', label: '동화 속 친구에게 직접 질문해보세요' },
+  { id: '1656-775', nav: '1992:751', cta: '1656:782', title: '1656:780', label: '정답을 찾는 아이보다 질문을 만드는 아이로' },
 ];
 const slides = heroDefs
   .map((h, i) => {

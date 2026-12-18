@@ -201,7 +201,8 @@ function convert(classList) {
           set('line-height', v);
           break;
         case 'tracking':
-          set('letter-spacing', v);
+          // Figma 토큰은 -1%처럼 글자 크기 대비 비율로 온다. letter-spacing의 %는 브라우저마다 달라 em으로 바꾼다.
+          set('letter-spacing', v.endsWith('%') ? `${parseFloat(v) / 100}em` : v);
           break;
         case 'rounded':
           set('border-radius', v);
@@ -219,7 +220,8 @@ function convert(classList) {
           set('border-bottom-right-radius', v);
           break;
         case 'border':
-          if (isLength(v)) set('border-width', v);
+          if (v.startsWith('length:')) set('border-width', v.slice(7));
+          else if (isLength(v)) set('border-width', v);
           else set('border-color', v);
           break;
         case 'shadow':
@@ -276,7 +278,7 @@ function convert(classList) {
           set('filter', `blur(${v})`);
           break;
         case 'border-t':
-          set('border-top-width', v);
+          set('border-top-width', v.replace(/^length:/, ''));
           break;
         default:
           if (process.env.LIST_UNKNOWN) { (globalThis.unk ??= new Set()).add(raw); break; }

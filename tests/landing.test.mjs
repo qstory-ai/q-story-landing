@@ -263,6 +263,8 @@ test('머리글 메뉴는 시안 Drawer(1656:1810)로 열고, 닫기 버튼·바
   assert.match(html, /class="menu-dim" data-menu-close/);
   assert.match(html, /<button[^>]*aria-label="메뉴 닫기"[^>]*data-menu-close/);
   assert.match(html, /class="[^"]*menu-signup"[^>]*data-cta-location="menu-signup"/);
+  assert.match(html, /href="https:\/\/demo\.qstory\.ai\.kr\/signup"[^>]*data-app-signup/);
+  assert.match(tracking, /signupUrl = `\$\{appUrl\}\/signup`/);
   assert.match(html, /data-player-link(?:="")? data-cta-location="menu"/);
   ['#top', '#about', '#how', '#faq', '#together', '/partner'].forEach((href) =>
     assert.match(html.slice(html.indexOf('id="site-menu"')), new RegExp(`href="${href}"`)));

@@ -1,24 +1,24 @@
 const assetPathPrefix = "https://www.figma.com/api/mcp/asset/7b41ca4c-05d9-4191-a29d-753a84528c72";
 const imgLavenderMascotWavingWithGlasses1 = `${assetPathPrefix}/79383.png`;
 
-export default function Lp13() {
+export default function Lp() {
   return (
     <div className="bg-[var(--purple\/500,#7550d3)] relative size-full" data-node-id="1656:1352" data-name="LP-13 · 무료 체험 안내">
       <div className="absolute content-stretch flex h-[342px] items-center justify-between left-[195.77px] right-[284.23px] top-[362.02px]" data-node-id="1656:1353" data-name="Row">
         <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0" data-node-id="1656:1354" data-name="Frame">
-          <p className="[word-break:break-word] font-['NanumSquareRound:ExtraBold'] leading-[66px] not-italic relative shrink-0 text-[54px] text-[color:var(--base\/white,white)] tracking-[-0.54px] whitespace-nowrap" data-node-id="1656:1355">
+          <p className="[word-break:break-word] font-['NanumSquareRound:ExtraBold'] leading-[63.556px] not-italic relative shrink-0 text-[52px] text-[color:var(--base\/white,white)] tracking-[-1%] whitespace-nowrap" data-node-id="1656:1355">
             우리 아이는 동화 속에서
             <br aria-hidden />
             어떤 생각을 펼칠까요?
           </p>
-          <div className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[0] not-italic relative shrink-0 text-[24px] text-[color:var(--base\/white,white)] tracking-[-0.24px] whitespace-nowrap" data-node-id="1656:1356">
-            <p className="leading-[1.75] mb-0 whitespace-pre">{`앱 설치나 회원가입 없이, `}</p>
-            <p className="leading-[1.75] whitespace-pre">아이가 직접 질문하고 대화하는 동화를 만나보세요.</p>
+          <div className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[0] not-italic relative shrink-0 text-[24px] text-[color:var(--base\/white,white)] whitespace-nowrap" data-node-id="1656:1356">
+            <p className="leading-[34px] mb-0 whitespace-pre">{`앱 설치나 회원가입 없이, `}</p>
+            <p className="leading-[34px] whitespace-pre">아이가 직접 질문하고 대화하는 동화를 만나보세요.</p>
           </div>
           <div className="h-[9.6px] relative shrink-0 w-[12px]" data-node-id="1656:1357" data-name="spacer" />
-          <div className="border border-[var(--base\/white,white)] border-solid content-stretch flex items-center justify-center px-[36px] relative rounded-[1198.8px] shrink-0" data-node-id="1656:1358" data-name="Button/Soft Primary">
-            <div className="[word-break:break-word] flex flex-col font-['NanumSquareRound:ExtraBold'] justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-[color:var(--base\/white,white)] text-center whitespace-nowrap" data-node-id="I1656:1358;9:413">
-              <p className="leading-[36px]">무료로 체험하기 →</p>
+          <div className="border-[length:var(--qs-border-default,1px)] border-[var(--base\/white,white)] border-solid content-stretch flex items-center justify-center px-[36px] relative rounded-[var(--qs-radius-full,999px)] shrink-0" data-node-id="1656:1358" data-name="Button/Soft Primary">
+            <div className="[word-break:break-word] flex flex-col font-['NanumSquareRound:ExtraBold'] justify-center leading-[0] not-italic relative shrink-0 text-[20px] text-[color:var(--base\/white,white)] text-center whitespace-nowrap" data-node-id="I1656:1358;9:413">
+              <p className="leading-[30px]">무료로 체험하기 →</p>
             </div>
           </div>
         </div>
