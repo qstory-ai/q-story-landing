@@ -67,9 +67,13 @@
       <div class="header-bar"><div class="art fig" style="--h:84px"><div class="n-1656-1737"><a class="n-1656-1738" href="#top" aria-label="Q-Story 홈"><div class="n-1656-1738-a0"><img alt="Q-Story" class="n-1656-1738-a0-a1" src="/assets/figma/lp-gnb/1a047.svg"></div></a><nav class="n-1656-1750 header-nav" aria-label="주요 메뉴"><a class="n-1656-1751" href="#about">Q-story 소개</a><a class="n-1656-1752" href="#how">이용방법</a><a class="n-1656-1753" href="#faq">자주묻는 질문</a><a class="n-1656-1754" href="#together">함께하기</a></nav><div class="n-1656-1755"><a class="n-1656-1756 header-login" href="https://demo.qstory.ai.kr/login" data-app-login="" data-cta-location="header-login"><p class="n-1656-1756-a2">로그인/회원가입</p></a><a class="n-1656-1757" href="#start" data-player-link="" data-cta-location="header"><div class="n-I1656-1757_9-413"><p class="n-I1656-1757_9-413-a3">무료 체험하기 →</p></div></a><button class="n-1656-1758" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button=""><div class="n-1656-1759"></div><div class="n-1656-1760"></div><div class="n-1656-1761"></div></button></div></div></div></div>
       <div class="m m-bar">
         <a class="m-logo" href="#top" aria-label="Q-Story 홈"><picture><source media="(min-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="/assets/figma/lp-gnb/1a047.svg" alt="Q-Story" width="112" height="40" loading="eager" decoding="async" fetchpriority="high"></picture></a>
-        <button type="button" class="m-menu-button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>
-          <span aria-hidden="true"></span>
-        </button>
+        <div class="m-bar-actions">
+          <a class="m-bar-login" href="https://demo.qstory.ai.kr/login" data-app-login data-cta-location="header-login-mobile">로그인/회원가입</a>
+          <a class="m-bar-cta" href="#start" data-player-link data-cta-location="header-mobile">무료 체험하기</a>
+          <button type="button" class="m-menu-button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
       <div class="site-menu" id="site-menu" hidden data-menu>
         <div class="menu-dim" data-menu-close aria-hidden="true"></div>
@@ -267,8 +271,8 @@
         <div class="m m-wrap m-together">
         <div class="m-head"><h2 class="m-title">Q-Story와 함께할<br>교육·콘텐츠 파트너를 찾습니다.</h2><p class="m-sub">AI 독서 프로그램 도입 및<br>콘텐츠 공동 제작을 제안합니다.</p></div>
         <ul class="m-cards">
-          <li><a class="m-card m-together-card m-together-card--school" href="/partner" data-partner-link data-cta-location="together-school-mobile"><picture><source media="(min-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img class="m-together-icon" src="/assets/figma/together/486a0.webp" alt="" width="94" height="94" loading="lazy" decoding="async"></picture><h3 class="m-card-title">교육기관 서비스 도입</h3><p class="m-card-body">어린이집·유치원·학원·도서관에서 <strong>AI 인터랙티브 동화로 차별화된 독서 교육</strong>을 시작해 보세요.</p></a></li>
-          <li><a class="m-card m-together-card m-together-card--publisher" href="/partner" data-partner-link data-cta-location="together-publisher-mobile"><picture><source media="(min-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img class="m-together-icon" src="/assets/figma/together/7b0df.webp" alt="" width="94" height="94" loading="lazy" decoding="async"></picture><h3 class="m-card-title">출판사·작가 콘텐츠 제휴</h3><p class="m-card-body">원작의 가치를 살려 <strong>아이가 직접 참여하는</strong> 새로운 동화를 함께 만듭니다.</p></a></li>
+          <li><a class="m-card m-together-card m-together-card--school" href="/partner" data-partner-link data-cta-location="together-school-mobile"><picture><source media="(min-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img class="m-together-icon" src="/assets/figma/together/486a0.webp" alt="" width="94" height="94" loading="lazy" decoding="async"></picture><h3 class="m-card-title">교육기관 서비스 도입</h3><p class="m-card-body">어린이집·유치원·학원·도서관에서<br><strong>AI 인터랙티브 동화로 차별화된 독서 교육</strong><br>을 시작해 보세요.</p></a></li>
+          <li><a class="m-card m-together-card m-together-card--publisher" href="/partner" data-partner-link data-cta-location="together-publisher-mobile"><picture><source media="(min-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img class="m-together-icon" src="/assets/figma/together/7b0df.webp" alt="" width="94" height="94" loading="lazy" decoding="async"></picture><h3 class="m-card-title">출판사·작가 콘텐츠 제휴</h3><p class="m-card-body">원작의 가치를 살려<br><strong>아이가 직접 참여하는</strong><br>새로운 동화를 함께 만듭니다.</p></a></li>
         </ul>
         <a class="m-btn m-btn--purple" href="/partner" data-partner-link data-cta-location="together-mobile">함께하기 →</a>
       </div>
@@ -285,7 +289,7 @@
         </div>
         <div class="m-foot-group">
           <h2>바로가기</h2>
-          <p><a href="#about">Q-story 소개</a><a href="#how">이용방법</a><a href="#faq">FAQ</a><a href="#together">함께하기</a></p>
+          <p><a href="#about">Q-story 소개</a><a href="#how">이용방법</a><a href="#together">함께하기</a><a href="#faq">FAQ</a></p>
         </div>
         <div class="m-foot-group">
           <h2>문의하기</h2>

@@ -300,6 +300,10 @@
   text-align: center;
 }
 
+.result-icon-wrap {
+  display: contents;
+}
+
 .partner-result[hidden] {
   display: none;
 }
@@ -341,4 +345,261 @@
   justify-content: center;
   gap: max(12px, calc(20 * var(--u)));
   margin-top: max(32px, calc(52.8 * var(--u)));
+}
+
+/* 데스크톱 머리글에는 로그인 링크를 두지 않는다. 모바일 시안(2432:5766)에서만 보인다. */
+.pg-nav-login,
+.partner-br-m {
+  display: none;
+}
+
+/* ---- 모바일 시안 2432:6302 입력, 2432:6372 접수 완료, 2432:6385 전송 오류 ---- */
+@media (max-width: 767px) {
+  /* 머리글 2432:5766: 높이 60, 로고 101, 로그인·무료 체험·메뉴 */
+  .partner-page {
+    --nav-h: 60px;
+  }
+
+  .partner-page .pg-nav {
+    gap: 0;
+    width: auto;
+    margin: 0;
+    height: 60px;
+    padding: 0 14px 0 20px;
+  }
+
+  .partner-page .pg-logo img {
+    width: 101px;
+  }
+
+  .partner-page .pg-actions {
+    gap: 10px;
+  }
+
+  .pg-nav-login {
+    display: inline;
+    color: var(--neutral-700);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .partner-page .pg-nav-cta {
+    min-height: 30px;
+    padding-inline: 12px;
+    font-size: 15.84px;
+    line-height: 23px;
+  }
+
+  .partner-page .pg-burger {
+    gap: 4px;
+    padding: 9.6px 8px;
+    border-radius: 8px;
+  }
+
+  .partner-page .pg-burger span {
+    width: 16px;
+    height: 2px;
+    border-radius: 1.6px;
+  }
+
+  .partner,
+  .partner-result {
+    width: auto;
+    padding: 40px 20px 56px;
+  }
+
+  .partner-title,
+  .result-title {
+    font-size: 22.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+  }
+
+  .partner-lead,
+  .result-text {
+    margin-top: 12px;
+    color: var(--neutral-600);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .partner-form {
+    gap: 0;
+    margin-top: 20px;
+  }
+
+  .partner-card {
+    gap: 22px;
+    width: 100%;
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+
+  .field,
+  .field-row {
+    gap: 8px;
+  }
+
+  .field-row {
+    row-gap: 22px;
+  }
+
+  .field-label {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .field-label em {
+    margin-left: 3px;
+    color: var(--pink-500);
+  }
+
+  .type-options {
+    gap: 8px;
+  }
+
+  .type-option {
+    gap: 10px;
+    min-height: 64px;
+    padding: 11px 14.4px;
+    border-width: 1px;
+    border-radius: 17.28px;
+  }
+
+  .type-option:has(input:checked) {
+    box-shadow: 0 5.76px 17.28px rgb(46 31 69 / 7%);
+  }
+
+  .type-option img {
+    width: 43.2px;
+  }
+
+  .type-text strong,
+  .type-option:has(input:checked) strong {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+
+  .type-text small {
+    color: var(--neutral-600);
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+
+  .partner-form input[type='text'],
+  .partner-form input[type='tel'],
+  .partner-form input[type='email'] {
+    height: 50px;
+    padding-inline: 16px;
+  }
+
+  .partner-form input[type='text'],
+  .partner-form input[type='tel'],
+  .partner-form input[type='email'],
+  .partner-form textarea {
+    border-radius: 14px;
+    font-size: 15px;
+  }
+
+  .partner-form textarea {
+    height: 150px;
+    padding: 20px 16px 36px;
+    resize: none;
+  }
+
+  .counter {
+    right: 16px;
+    bottom: 12px;
+    font-size: 12px;
+  }
+
+  /* 동의 체크와 내용 보기를 한 줄에 */
+  .consent {
+    margin-top: 12px;
+  }
+
+  .consent-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .consent-check {
+    gap: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+
+  .consent-check input {
+    width: 17.76px;
+    height: 17.76px;
+    border-width: 1px;
+    border-radius: 5.92px;
+  }
+
+  .consent-more {
+    padding: 0;
+    font-size: 12px;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  .partner-submit {
+    margin-top: 24px;
+  }
+
+  .partner .pg-btn,
+  .partner-result .pg-btn {
+    min-height: 48px;
+    padding: 0 28px;
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+
+  /* 결과 화면: 아이콘 86.4, 주 버튼이 위로 오는 세로 배치 */
+  .partner-result {
+    padding-top: 120px;
+  }
+
+  .partner-result .pg-btn--line {
+    border-width: 1px;
+    background: #fff;
+  }
+
+  .result-icon {
+    width: 86.4px;
+    height: 86.4px;
+    margin-bottom: 37px;
+  }
+
+  .result-text {
+    margin-top: 10px;
+  }
+
+  .partner-br-m {
+    display: inline;
+  }
+
+  .result-actions {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 12px;
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 374px) {
+  .pg-nav-login {
+    display: none;
+  }
+
+  .consent-row {
+    flex-wrap: wrap;
+  }
 }

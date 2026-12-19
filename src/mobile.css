@@ -1327,3 +1327,59 @@
   .m-together-card .m-card-title { font-size: 18px; }
   .m-together-card .m-together-icon { width: 80px; top: -36px; }
 }
+
+/* ---- 모바일 시안 2432:5765에서 고친 곳 ---- */
+/* 머리글 2432:5766: 로고 왼쪽, 로그인·무료 체험·메뉴를 오른쪽에 둔다. */
+@media (max-width: 767px) {
+  .m-bar { padding: 0 14px 0 20px; }
+}
+.m-bar-actions { display: flex; align-items: center; gap: 10px; }
+.m-bar-login { color: #5a5062; font-size: 12px; line-height: 18px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.m-bar-cta { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--purple); color: #fff !important; font-size: 15.84px; line-height: 23px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.m-menu-button { width: 32px; height: 44px; }
+
+/* 시작하기 2432:6233: 테두리 버튼은 폭 170, 글자 14 */
+.m-cta .m-title { font-size: 22.5px; line-height: 1.45; }
+.m-cta .m-sub { line-height: 24px; letter-spacing: -0.01em; font-weight: 700; }
+.m-cta .m-sub { margin-top: -6px; }
+.m-cta .m-btn { width: 170px; min-height: 48px; padding: 0; font-size: 14px; line-height: 20px; }
+.m-cta .m-cta-img { width: 265px; max-width: none; height: auto; }
+
+/* 자주 묻는 질문 2432:6241: 줄 높이 48. 첫 줄과 펼친 줄만 연보라 바탕에 보라 Q */
+.m-faq-item { border-radius: 12.4px; box-shadow: 0 2.48px 7.44px rgb(46 31 69 / 7%); }
+.m-faq-item summary { align-items: center; gap: 6px; min-height: 48px; padding: 13.5px 14px 13.5px 18px; font-size: 14px; line-height: 21px; }
+.m-faq-item summary > span:not(.m-faq-q) { flex: 1; }
+.m-faq-q { flex: none; font-size: 16.5px; line-height: 21px; }
+.m-faq-item:first-child summary,
+.m-faq-item[open] summary { background: #d5c5f5; font-weight: 700; }
+.m-faq-item:first-child .m-faq-q,
+.m-faq-item[open] .m-faq-q { color: var(--purple); }
+
+/* 함께하기 2432:6286: 본문 세 줄, 가운데 줄만 굵게 */
+.m-together .m-title { font-size: 22.5px; line-height: 32px; }
+.m-together .m-head { gap: 8px; margin-bottom: 18px; }
+/* 아이콘은 카드 모서리에 걸친다. 감싼 picture가 그리드 칸을 차지하지 않게 한다. */
+.m-together-card > picture { display: contents; }
+.m-together .m-sub { line-height: 24px; font-weight: 700; }
+.m-together .m-cards { gap: 25px; }
+.m-together-card { min-height: 158px; }
+.m-together-card .m-card-title { line-height: 28px; }
+.m-together-card .m-card-body { max-width: none; color: #5a5062; line-height: 24px; }
+.m-together-card .m-card-body strong { font-weight: 700; letter-spacing: -0.01em; }
+.m-together-card .m-together-icon { top: -28px; right: 8px; width: 94px; }
+.m-together-card--publisher .m-together-icon { top: -27px; width: 91px; }
+.m-together .m-btn { padding-inline: 28px; font-size: 16.5px; }
+
+/* 바닥글 2432:6397: 제목 15/24, 줄 14/21 */
+.m-foot-group { gap: 6px; }
+.m-foot-group h2 { line-height: 24px; letter-spacing: -0.01em; }
+.m-foot-group p { gap: 6px 12px; font-size: 14px; line-height: 21px; }
+.m-foot-legal button, .m-copy { line-height: 1.6; }
+
+@media (max-width: 374px) {
+  .m-bar { padding-inline: 16px 8px; }
+  .m-logo img { width: 88px; }
+  .m-bar-actions { gap: 6px; }
+  .m-bar-cta { padding-inline: 10px; font-size: 14px; }
+  .m-together-card .m-card-body br { display: none; }
+}

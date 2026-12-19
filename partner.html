@@ -42,6 +42,7 @@
           <a href="/#together" aria-current="page">함께하기</a>
         </nav>
         <div class="pg-actions">
+          <a class="pg-nav-login" href="https://demo.qstory.ai.kr/login" data-app-login data-cta-location="partner-header-login">로그인/회원가입</a>
           <a class="pg-nav-cta" href="/#start" data-player-link data-cta-location="partner-header">무료 체험하기</a>
           <button class="pg-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>
             <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
@@ -163,9 +164,9 @@
       </section>
 
       <section class="partner-result" data-partner-view="error" hidden aria-labelledby="partner-err-title" tabindex="-1">
-        <img class="result-icon" src="/assets/figma/pages/error-icon.svg" alt="" width="144" height="144" />
+        <picture class="result-icon-wrap"><source media="(max-width: 767px)" srcset="/assets/figma/pages/error-icon-m.svg" /><img class="result-icon" src="/assets/figma/pages/error-icon.svg" alt="" width="144" height="144" /></picture>
         <h1 id="partner-err-title" class="result-title">문의 전송 중 문제가 발생했어요</h1>
-        <p class="result-text">일시적인 연결 문제일 수 있어요. 인터넷 연결 상태를 확인한 후 다시 시도해 주세요.<br />문제가 계속된다면 <a href="mailto:qstoryai@gmail.com" data-email>qstoryai@gmail.com</a> 으로 문의해 주세요.</p>
+        <p class="result-text">일시적인 연결 문제일 수 있어요.<br class="partner-br-m" /> 인터넷 연결 상태를 확인한 후 다시 시도해 주세요.<br />문제가 계속된다면 <a href="mailto:qstoryai@gmail.com" data-email>qstoryai@gmail.com</a> 으로 문의해 주세요.</p>
         <div class="result-actions">
           <a class="pg-btn pg-btn--line pg-btn--strong" href="mailto:qstoryai@gmail.com">이메일로 문의하기</a>
           <button class="pg-btn pg-btn--fill" type="button" data-partner-retry>다시 시도하기</button>
