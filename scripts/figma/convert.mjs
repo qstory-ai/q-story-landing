@@ -280,6 +280,13 @@ function convert(classList) {
         case 'border-t':
           set('border-top-width', v.replace(/^length:/, ''));
           break;
+        // 줄 간격을 좁히려고 시안이 음수 바깥 여백을 쓴다(LP-11 리포트 화면 발화 두 줄).
+        case 'mb':
+          set('margin-bottom', v);
+          break;
+        case 'mt':
+          set('margin-top', v);
+          break;
         default:
           if (process.env.LIST_UNKNOWN) { (globalThis.unk ??= new Set()).add(raw); break; }
           throw new Error(`unknown arbitrary class ${raw}`);
