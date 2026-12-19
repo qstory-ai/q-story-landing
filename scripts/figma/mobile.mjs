@@ -34,9 +34,13 @@ export const faqData = [
 export function mobileHeader(logoSrc) {
   return `<div class="m m-bar">
         <a class="m-logo" href="#top" aria-label="Q-Story 홈">${img(logoSrc, 'Q-Story', 112, 40, '', true)}</a>
-        <button type="button" class="m-menu-button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>
-          <span aria-hidden="true"></span>
-        </button>
+        <div class="m-bar-actions">
+          <a class="m-bar-login" href="https://demo.qstory.ai.kr/login" data-app-login data-cta-location="header-login-mobile">로그인/회원가입</a>
+          <a class="m-bar-cta" href="#start" data-player-link data-cta-location="header-mobile">무료 체험하기</a>
+          <button type="button" class="m-menu-button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
       </div>`;
 }
 
@@ -217,8 +221,8 @@ export function mobileSections() {
   s.together = `<div class="m m-wrap m-together">
         ${head({ title: 'Q-Story와 함께할<br>교육·콘텐츠 파트너를 찾습니다.', sub: 'AI 독서 프로그램 도입 및<br>콘텐츠 공동 제작을 제안합니다.' })}
         <ul class="m-cards">
-          <li><a class="m-card m-together-card m-together-card--school" href="/partner" data-partner-link data-cta-location="together-school-mobile">${img('/assets/figma/together/486a0.webp', '', 94, 94, 'm-together-icon')}<h3 class="m-card-title">교육기관 서비스 도입</h3><p class="m-card-body">어린이집·유치원·학원·도서관에서 <strong>AI 인터랙티브 동화로 차별화된 독서 교육</strong>을 시작해 보세요.</p></a></li>
-          <li><a class="m-card m-together-card m-together-card--publisher" href="/partner" data-partner-link data-cta-location="together-publisher-mobile">${img('/assets/figma/together/7b0df.webp', '', 94, 94, 'm-together-icon')}<h3 class="m-card-title">출판사·작가 콘텐츠 제휴</h3><p class="m-card-body">원작의 가치를 살려 <strong>아이가 직접 참여하는</strong> 새로운 동화를 함께 만듭니다.</p></a></li>
+          <li><a class="m-card m-together-card m-together-card--school" href="/partner" data-partner-link data-cta-location="together-school-mobile">${img('/assets/figma/together/486a0.webp', '', 94, 94, 'm-together-icon')}<h3 class="m-card-title">교육기관 서비스 도입</h3><p class="m-card-body">어린이집·유치원·학원·도서관에서<br><strong>AI 인터랙티브 동화로 차별화된 독서 교육</strong><br>을 시작해 보세요.</p></a></li>
+          <li><a class="m-card m-together-card m-together-card--publisher" href="/partner" data-partner-link data-cta-location="together-publisher-mobile">${img('/assets/figma/together/7b0df.webp', '', 94, 94, 'm-together-icon')}<h3 class="m-card-title">출판사·작가 콘텐츠 제휴</h3><p class="m-card-body">원작의 가치를 살려<br><strong>아이가 직접 참여하는</strong><br>새로운 동화를 함께 만듭니다.</p></a></li>
         </ul>
         <a class="m-btn m-btn--purple" href="/partner" data-partner-link data-cta-location="together-mobile">함께하기 →</a>
       </div>`;
@@ -231,7 +235,7 @@ export function mobileSections() {
         </div>
         <div class="m-foot-group">
           <h2>바로가기</h2>
-          <p><a href="#about">Q-story 소개</a><a href="#how">이용방법</a><a href="#faq">FAQ</a><a href="#together">함께하기</a></p>
+          <p><a href="#about">Q-story 소개</a><a href="#how">이용방법</a><a href="#together">함께하기</a><a href="#faq">FAQ</a></p>
         </div>
         <div class="m-foot-group">
           <h2>문의하기</h2>
