@@ -256,6 +256,18 @@ const footer = `<footer class="site-footer sec--purple">
       ${M.footer}
     </footer>`;
 
+// LP-11 카드 속 리포트 화면은 작은 글자가 많은 예시 화면이다. 화면 낭독기는 한 장의 그림처럼 이름만 읽게 한다.
+const reportScreens = (root) =>
+  [
+    ['2469:867', '리포트의 아이의 독서 여정 대화 화면'],
+    ['2463:912', '리포트의 큐돌이가 발견한 아이의 생각 화면'],
+    ['2463:889', '리포트의 오늘 아이와 나눠볼 이야기 화면'],
+  ].forEach(([id, label]) => {
+    const el = node(root, id);
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', label);
+  });
+
 const sections = [
   hero,
   plain('1656-856', 1080, { secId: 'about', heading: '1656:859', label: '부모의 마음', mobile: 'about' }),
@@ -263,7 +275,7 @@ const sections = [
   plain('1656-938', 1080, { secId: 'research', heading: '1656:965', label: '연구 기반 설계', mobile: 'research', tweak: researchLinks }),
   how,
   plain('1656-1123', 1080, { heading: '1656:1126', label: '교육적 지향점', mobile: 'think' }),
-  plain('2342-1760', 1176, { heading: '2342:1764', label: '리포트', mobile: 'report' }),
+  plain('2461-865', 1080, { heading: '2461:870', label: '리포트', mobile: 'report', tweak: reportScreens }),
   plain('1656-1293', 1080, { heading: '1656:1299', label: 'Q-Story가 주는 시간', mobile: 'benefit' }),
   ctaSec,
   faqSec,
