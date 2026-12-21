@@ -341,3 +341,11 @@ test('메인 전체 메뉴는 기존 6개 항목만 둔다', async () => {
     assert.doesNotMatch(page, new RegExp(`data-cta-location="${location}"`), `${location} 링크는 메인 메뉴에 두지 않는다`);
   }
 });
+
+test('로그인·회원가입·앱 안쪽 링크도 통계 세션과 utm을 넘긴다(가입 유입 경로)', async () => {
+  const pages = await readFile(new URL('src/pages.js', root), 'utf8');
+  assert.match(tracking, /link\.href = appLinkForSession\(loginUrl\)/);
+  assert.match(tracking, /link\.href = appLinkForSession\(signupUrl\)/);
+  assert.match(pages, /appLinkForSession\(`\$\{appUrl\}\$\{link\.dataset\.appPath\}`\)/);
+  assert.match(tracking, /function appLinkForSession[\s\S]*session_id[\s\S]*traffic_type[\s\S]*acquisitionMetadata/);
+});
