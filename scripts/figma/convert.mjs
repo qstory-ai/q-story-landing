@@ -287,6 +287,13 @@ function convert(classList) {
         case 'mt':
           set('margin-top', v);
           break;
+        // AD-02 큐돌이 그림은 마스크로 잘라 쓴다.
+        case 'mask-position':
+          set('mask-position', v);
+          break;
+        case 'mask-size':
+          set('mask-size', v);
+          break;
         default:
           if (process.env.LIST_UNKNOWN) { (globalThis.unk ??= new Set()).add(raw); break; }
           throw new Error(`unknown arbitrary class ${raw}`);
@@ -338,6 +345,30 @@ function convert(classList) {
         break;
       case '-rotate-18':
         set('rotate', '-18deg');
+        break;
+      case 'rotate-6':
+        set('rotate', '6deg');
+        break;
+      case '-rotate-9':
+        set('rotate', '-9deg');
+        break;
+      case '-rotate-12':
+        set('rotate', '-12deg');
+        break;
+      case 'bottom-0':
+        set('bottom', '0');
+        break;
+      case 'mask-alpha':
+        set('mask-mode', 'alpha');
+        break;
+      case 'mask-intersect':
+        set('mask-composite', 'intersect');
+        break;
+      case 'mask-no-clip':
+        set('mask-clip', 'no-clip');
+        break;
+      case 'mask-no-repeat':
+        set('mask-repeat', 'no-repeat');
         break;
       case 'justify-end':
         set('justify-content', 'flex-end');
@@ -553,6 +584,9 @@ for (const file of fs.readdirSync(figDir).filter((f) => f.endsWith('.jsx'))) {
     .replace(/<\/motion\.(\w+)>/g, '</$1>')
     .replace(/\u200b/g, '')
     .replace(/ style=\{\{ "--motion-design-transform"[^}]*\} as React\.CSSProperties\}/g, '')
+    // 인라인 그라데이션·마스크(AD-01 책 표지, AD-02 큐돌이)는 data 속성으로 옮겼다가 walk 에서 CSS 로 바꾼다.
+    .replace(/ style=\{\{ backgroundImage: "([^"]*)" \}\}/g, (_, v) => ` data-bgimg="${v}"`)
+    .replace(/ style=\{\{ maskImage: `url\("\$\{(\w+)\}"\)` \}\}/g, (_, n) => ` data-mask="${findAsset(folder, consts[n])}"`)
     .replace(/className=/g, 'class=')
     .replace(/src=\{(\w+)\}/g, (_, n) => `src="${findAsset(folder, consts[n])}"`)
     .replace(/style=\{\{ containerType: "size" \}\}/g, 'data-cq="1"')
@@ -574,6 +608,10 @@ for (const file of fs.readdirSync(figDir).filter((f) => f.endsWith('.jsx'))) {
     if (!STAGE_1920) applyTypeScale(decl);
     if (el.hasAttribute('data-cq')) decl['container-type'] = 'size';
     el.removeAttribute('data-cq');
+    if (el.hasAttribute('data-bgimg')) decl['background-image'] = resolveVars(el.getAttribute('data-bgimg').replace(/\\+\//g, '/'));
+    if (el.hasAttribute('data-mask')) decl['mask-image'] = `url(${el.getAttribute('data-mask')})`;
+    el.removeAttribute('data-bgimg');
+    el.removeAttribute('data-mask');
     el.removeAttribute('data-node-id');
     el.removeAttribute('data-name');
     el.setAttribute('class', name);
@@ -595,3 +633,4 @@ for (const file of fs.readdirSync(figDir).filter((f) => f.endsWith('.jsx'))) {
 }
 fs.writeFileSync(path.join(outDir, 'figma.css'), `${css.join('\n')}\n`);
 console.log('rules', css.length);
+if (globalThis.unk) console.log('unknown', [...globalThis.unk].join(' '));

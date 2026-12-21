@@ -83,14 +83,14 @@ if ('IntersectionObserver' in window) {
   [document.querySelector('#top'), ...sectionTargets].filter(Boolean).forEach((section) => observer.observe(section));
 }
 
-// 첫 화면: 세 장을 6초마다 넘긴다(autoplay 규칙).
+// 첫 화면: 다섯 장(AD-01·AD-02·LP-01~03)을 6초마다 넘긴다(autoplay 규칙).
 // 데스크톱 시안(data-slide)과 모바일 화면(data-m-slide)이 같은 번호로 함께 넘어간다. 둘 중 하나는 CSS로 숨겨져 있다.
 // 자동 넘김은 섹션 전체에 건다. 예전엔 데스크톱 무대(.hero-art)에 걸어서 무대가 숨는 모바일에서는 한 번도 넘어가지 않았다(QA 12-02).
 const carousel = document.querySelector('[data-carousel]');
 if (carousel) {
   const groups = [[...carousel.querySelectorAll('[data-slide]')], [...carousel.querySelectorAll('[data-m-slide]')]];
   const dots = [...carousel.querySelectorAll('[data-dot]')];
-  const HERO_BG = ['#7550d3', '#ff6685', '#7bd9a6']; // LP-01~03 바탕색
+  const HERO_BG = ['#ffffff', '#bfe4ff', '#7550d3', '#ff6685', '#7bd9a6']; // AD-01·AD-02·LP-01~03 바탕색
   const count = groups[0].length || groups[1].length;
   let current = 0;
   const show = (index) => {
@@ -107,6 +107,8 @@ if (carousel) {
       else dot.removeAttribute('aria-current');
     });
     carousel.style.setProperty('--hero-bg', HERO_BG[current]);
+    // 밝은 광고 장(0·1)과 진한 LP 장은 점 색이 다르다. home.css·mobile.css가 이 값으로 고른다.
+    carousel.dataset.heroSlide = String(current);
   };
   const auto = autoplay(carousel, () => show(current + 1), 6000);
   const go = (index) => {

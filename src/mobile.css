@@ -411,10 +411,10 @@
 }
 
 /* Pink and green backgrounds need dark text to remain readable. */
-.m-hero-slide[data-m-slide='1'] .m-title,
-.m-hero-slide[data-m-slide='1'] .m-sub,
-.m-hero-slide[data-m-slide='2'] .m-title,
-.m-hero-slide[data-m-slide='2'] .m-sub {
+.m-hero-slide[data-m-slide='3'] .m-title,
+.m-hero-slide[data-m-slide='3'] .m-sub,
+.m-hero-slide[data-m-slide='4'] .m-title,
+.m-hero-slide[data-m-slide='4'] .m-sub {
   color: var(--ink);
 }
 
@@ -1180,7 +1180,7 @@
 .m-hero .m-btns { position: relative; z-index: 1; margin-top: 24px; gap: 8px; }
 .m-hero .m-btn { width: auto; margin: 0; font-size: 15px; line-height: 22px; }
 .m-hero-slide > picture { width: calc(100% + 40px); margin: 8px -20px 0; }
-.m-hero-slide[data-m-slide='2'] > picture { margin-top: -15px; }
+.m-hero-slide[data-m-slide='4'] > picture { margin-top: -15px; }
 .m-hero-img { margin-top: 0; }
 .m-chip--hero-pink, .m-chip--hero-green { padding: 2px 15px 3px; }
 .m-chip--hero-pink { color: #ff6685; background: #ffe0e8; }
@@ -1384,3 +1384,40 @@
   .m-bar-cta { padding-inline: 10px; font-size: 14px; }
   .m-together-card .m-card-body br { display: none; }
 }
+
+/* ---- 첫 화면 광고 두 장(AD-01 흰 바탕, AD-02 하늘색 #bfe4ff) ----
+   데스크톱 시안의 글자색을 따른다. 제목 #27222d, AD-01 강조와 버튼 보라, AD-02 안내문 #236089. */
+.m-hero-slide--ad1[data-m-slide] .m-title,
+.m-hero-slide--ad2[data-m-slide] .m-title { margin-top: 0 !important; color: #27222d; }
+.m-hero-slide--ad2[data-m-slide] .m-chip--camp + .m-title { margin-top: 11px !important; }
+.m-hero-slide--ad1[data-m-slide] .m-sub { color: #5e5577; }
+.m-hero-slide--ad2[data-m-slide] .m-sub { color: #236089; }
+.m-hero-slide--ad1 .m-btn--purple,
+.m-hero-slide--ad2 .m-btn--purple { margin: 0; }
+.m-chip--camp { padding: 2px 15px 3px; color: #fff; background: #236089; }
+.m-ad-benefits { display: grid; gap: 8px; width: 100%; margin: 20px 0 0; padding: 0; list-style: none; }
+.m-ad-benefits li { display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid #e8e2ee; border-radius: 16px; background: #faf8fc; color: #27222d; font-size: 15px; line-height: 22px; font-weight: 700; word-break: keep-all; }
+.m-ad-benefits .m-chip { flex: none; }
+.m-ad-note { margin-top: 12px; color: #766b80; font-size: 13px; line-height: 20px; font-weight: 700; }
+.m-ad-week { display: grid; gap: 12px; width: 100%; margin-top: 20px; padding: 20px; border-radius: 24px; background: #fff; color: #27222d; }
+.m-ad-week-title { font-size: 17px; line-height: 24px; font-weight: 800; }
+.m-ad-week ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.m-ad-week li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 22px; font-weight: 700; word-break: keep-all; }
+.m-ad-week li b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #2f7cb0; color: #fff; font-size: 12px; line-height: 1; }
+.m-ad-price { display: grid; gap: 4px; padding: 12px 15px; border-radius: 16px; background: #f1f9ff; }
+.m-ad-price-when { color: #4299d8; font-size: 13px; line-height: 20px; font-weight: 700; }
+.m-ad-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; line-height: 20px; font-weight: 700; color: #766b80; }
+.m-ad-price-old s { text-decoration-thickness: 2px; }
+.m-ad-price-new { color: #27222d; }
+.m-ad-price-new strong { color: #2f7cb0; font-size: 22px; line-height: 30px; font-weight: 800; }
+/* 광고 장은 바탕이 밝아 점과 정지 버튼을 보라로 바꾼다. 색은 데스크톱 AD 시안의 진행 점(#7550d3, #d5c5f5)이다. */
+#top[data-hero-slide='0'] .m-hero-dot::before,
+#top[data-hero-slide='1'] .m-hero-dot::before { background: #d5c5f5; }
+#top[data-hero-slide='0'] .m-hero-dot[aria-current='true']::before,
+#top[data-hero-slide='1'] .m-hero-dot[aria-current='true']::before { background: #7550d3; }
+#top[data-hero-slide='0'] .auto-toggle--m-hero,
+#top[data-hero-slide='1'] .auto-toggle--m-hero { background: rgba(117, 80, 211, 0.18); }
+#top[data-hero-slide='0'] .auto-toggle--m-hero .auto-toggle-icon,
+#top[data-hero-slide='1'] .auto-toggle--m-hero .auto-toggle-icon { border-color: #7550d3; }
+#top[data-hero-slide='0'] .auto-toggle--m-hero[aria-pressed='true'] .auto-toggle-icon,
+#top[data-hero-slide='1'] .auto-toggle--m-hero[aria-pressed='true'] .auto-toggle-icon { border-color: transparent transparent transparent #7550d3; }

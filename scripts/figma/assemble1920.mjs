@@ -1,4 +1,5 @@
 // out/*.html 조각을 묶어 index.html 을 만든다. 시안은 Figma "01 · 랜딩 페이지"(1656:631, LP-01~16)와 NAV(1656:1726)의 GNB·Drawer.
+// 첫 화면 앞 두 장은 1-1 랜딩 페이지(2573:4557)의 AD-01·AD-02다.
 // 1920px 무대다. 예전 1440 시안용 assemble.mjs와 달리 index.html만 쓴다(협업 문의 partner.html과 src/figma.css는 건드리지 않는다).
 // node scripts/figma/convert.mjs scripts/figma/fig1920 . <outDir> --1920
 // node scripts/figma/assemble1920.mjs <outDir> .
@@ -112,29 +113,61 @@ const header = `<header class="site-header" data-header>
 const autoToggle = (name) =>
   `<button type="button" class="auto-toggle auto-toggle--${name}" data-auto-toggle aria-pressed="false" aria-label="자동 넘김 멈추기"><span class="auto-toggle-icon" aria-hidden="true"></span></button>`;
 
-// ---- 첫 화면(LP-01~03): 세 장을 겹쳐 두고 차례로 넘긴다. 시안마다 진행 점이 그려져 있어 캐러셀로 판단했다.
-// 각 장의 메뉴 막대(Nav)는 고정 머리글과 겹치니 뺀다.
+// ---- 첫 화면(AD-01·AD-02·LP-01~03): 다섯 장을 겹쳐 두고 차례로 넘긴다.
+// AD-01·AD-02(2874:1217·2874:1503)는 1-1 랜딩 페이지(2573:4557)에서 LP-01 위에 놓인 1920x1080 프레임이고,
+// 각자 Nav와 "슬라이드 위치 · 1/5"·"2/5" 점을 그리고 있다. 그래서 팝업·띠 배너가 아닌 첫 화면 캐러셀의 1·2번 장으로 넣었다.
+// 각 장의 메뉴 막대(Nav)는 고정 머리글과 겹치니 빼고, 장마다 그려진 진행 점도 빼서 아래 .hero-dots 한 벌로 그린다
+// (LP-01~03 시안은 아직 점 세 개라 다섯 장과 맞지 않는다).
 const heroDefs = [
-  { id: '1656-632', nav: '1656:643', cta: '1656:638', how: '1656:640', title: '1656:636', label: '아이에게 좋은 시간을, 부모에게도 나만의 시간을' },
-  { id: '1656-714', nav: '1992:719', cta: '1656:721', title: '1656:719', label: '동화 속 친구에게 직접 질문해보세요' },
-  { id: '1656-775', nav: '1992:751', cta: '1656:782', title: '1656:780', label: '정답을 찾는 아이보다 질문을 만드는 아이로' },
+  {
+    id: '2874-1217',
+    nav: '2874:1465',
+    dots: '2874:1497',
+    title: '2887:1227',
+    label: '지금 가입하면 동화 두 편이 무료!',
+    tweak: (root) => {
+      // 제목은 글자를 윤곽선으로 바꾼 그림이다. 그림 대체 글로 제목을 읽게 한다.
+      node(root, '2887:1227').querySelector('img').setAttribute('alt', '지금 가입하면 동화 두 편이 무료!');
+      // '가입하기'는 웹앱 회원가입(COM-05 역할 선택)으로 간다.
+      retag(node(root, '2885:1254'), 'a', { href: SIGNUP, 'data-app-signup': '', 'data-cta-location': 'hero-ad-signup' });
+      // 카드 속 신문 그림의 서명 줄. 시안은 앞에 긴 줄표가 있지만 줄표 없이 쓴다.
+      node(root, '2888:4074').textContent = '아름 기자';
+    },
+  },
+  {
+    id: '2874-1503',
+    nav: '2874:1610',
+    dots: '2874:1642',
+    title: '2874:1590',
+    label: '겨울방학 그림책 모험대 1기',
+    tweak: (root) => {
+      // 모험대 사전 신청 화면(CAMP-01)은 신청을 연 뒤에 붙인다. 사전 신청은 가입한 계정에서 하므로 그때까지는 회원가입으로 보낸다.
+      retag(node(root, '2874:1606'), 'a', { href: SIGNUP, 'data-app-signup': '', 'data-cta-location': 'hero-ad-camp' });
+    },
+  },
+  { id: '1656-632', nav: '1656:643', dots: '1656:667', cta: '1656:638', loc: 'hero-1', how: '1656:640', title: '1656:636', h1: true, label: '아이에게 좋은 시간을, 부모에게도 나만의 시간을' },
+  { id: '1656-714', nav: '1992:719', dots: '1656:751', cta: '1656:721', loc: 'hero-2', title: '1656:719', label: '동화 속 친구에게 직접 질문해보세요' },
+  { id: '1656-775', nav: '1992:751', dots: '1656:809', cta: '1656:782', loc: 'hero-3', title: '1656:780', label: '정답을 찾는 아이보다 질문을 만드는 아이로' },
 ];
 const slides = heroDefs
   .map((h, i) => {
     const root = load(h.id);
     node(root, h.nav).remove();
-    retag(node(root, h.cta), 'a', playerLink(`hero-${i + 1}`));
+    node(root, h.dots).remove();
+    h.tweak?.(root);
+    if (h.cta) retag(node(root, h.cta), 'a', playerLink(h.loc));
     if (h.how) retag(node(root, h.how), 'a', { href: '#how', 'data-cta-location': 'hero-how' });
-    retag(node(root, h.title), i === 0 ? 'h1' : 'h2');
+    // 쪽 제목(h1)은 서비스 소개 문장인 LP-01 제목에 둔다. 광고 장은 h2다.
+    retag(node(root, h.title), h.h1 ? 'h1' : 'h2');
     const on = i === 0;
-    return `<div class="slide${on ? ' is-on' : ''}" data-slide="${i}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / 3: ${h.label}"${on ? '' : ' aria-hidden="true" inert'}>${root.outerHTML}</div>`;
+    return `<div class="slide${on ? ' is-on' : ''}" data-slide="${i}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${heroDefs.length}: ${h.label}"${on ? '' : ' aria-hidden="true" inert'}>${root.outerHTML}</div>`;
   })
   .join('');
-// 점 그림은 각 장 시안에 들어 있다(지금 장이 흰 알약). 그 자리 위에 누를 영역만 둔다.
+// 점은 AD 시안의 "슬라이드 위치"(10px 점, 6px 간격, 지금 장은 21px 알약)를 CSS로 그린다. 색과 높이는 home.css에서 장마다 바꾼다.
 const dots = heroDefs
   .map((h, i) => `<button type="button" class="hero-dot" data-dot="${i}" aria-label="${i + 1}번 슬라이드 보기"${i === 0 ? ' aria-current="true"' : ''}></button>`)
   .join('');
-const hero = `<section class="sec" id="top" aria-roledescription="캐러셀" aria-label="Q-Story 소개" data-carousel>
+const hero = `<section class="sec" id="top" aria-roledescription="캐러셀" aria-label="Q-Story 소개" data-carousel data-hero-slide="0">
         <div class="art fig hero-art" style="--h:1080px">${slides}<div class="hero-dots">${dots}${autoToggle('hero')}</div></div>
         ${M.top}
       </section>`;
@@ -340,7 +373,7 @@ const html = `<!doctype html>
         ]
       }
     </script>
-    <link rel="preload" href="/assets/figma/lp01/0af1a.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" href="/assets/figma/lp-ad01/81582b7a73c0944e.svg" as="image" type="image/svg+xml" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="preload" href="/assets/mobile/hero.webp" as="image" type="image/webp" media="(max-width: 767px)" imagesrcset="${mobileSrcset('hero')}" imagesizes="${mobileHeroSizes}" fetchpriority="high" />
     <link rel="preload" href="/src/generated/round-bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/generated/round-extrabold.woff2" as="font" type="font/woff2" crossorigin />
