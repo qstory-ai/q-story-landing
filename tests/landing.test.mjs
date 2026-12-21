@@ -165,9 +165,9 @@ test('첫 화면은 광고 두 장(AD-01·AD-02)과 시안 세 장을 점으로 
   assert.equal((html.match(/data-slide=/g) ?? []).length, 5);
   assert.equal((html.match(/data-m-slide=/g) ?? []).length, 5, '모바일도 다섯 장');
   assert.equal((html.match(/data-dot=/g) ?? []).length, 10, '데스크톱·모바일 점 다섯 개씩');
-  // AD-01 '가입하기'는 웹앱 회원가입, AD-02 사전 신청은 아직 화면이 없어 무료 체험으로 간다.
+  // AD-01 '가입하기'와 AD-02 사전 신청 모두 웹앱 회원가입으로 간다. 사전 신청 화면(CAMP-01)은 신청을 연 뒤 붙인다.
   assert.match(html, /href="https:\/\/demo\.qstory\.ai\.kr\/signup"[^>]*data-cta-location="hero-ad-signup"/);
-  assert.match(html, /href="#start" data-player-link="" data-cta-location="hero-ad-camp"/);
+  assert.match(html, /href="https:\/\/demo\.qstory\.ai\.kr\/signup" data-app-signup="" data-cta-location="hero-ad-camp"/);
   assert.match(main, /HERO_BG = \['#ffffff', '#bfe4ff', '#7550d3', '#ff6685', '#7bd9a6'\]/);
   assert.match(html, /data-carousel/);
   assert.match(main, /setTimeout/);

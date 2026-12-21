@@ -80,7 +80,7 @@ export function mobileSections() {
           </div>
         </div>
         <div class="m-btns">
-          <a class="m-btn m-btn--purple" href="#start" data-player-link="" data-cta-location="hero-ad-camp-mobile">결제 없이 사전 신청하기 →</a>
+          <a class="m-btn m-btn--purple" href="https://demo.qstory.ai.kr/signup" data-app-signup="" data-cta-location="hero-ad-camp-mobile">결제 없이 사전 신청하기 →</a>
         </div>
         </div>
         <div class="m-hero-slide" data-m-slide="2" role="group" aria-roledescription="슬라이드" aria-label="3 / 5" aria-hidden="true" inert="">
