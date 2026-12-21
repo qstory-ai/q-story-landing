@@ -156,6 +156,20 @@ function playerUrlForSession(value) {
 
 const sessionPlayerUrl = playerUrlForSession(playerUrl);
 
+/**
+ * 로그인·회원가입·앱 안쪽 화면 링크에도 통계 세션과 지금 주소의 utm을 붙인다(노션 Q-120).
+ * 앱이 같은 세션을 이어 쓰고 가입 때 첫 유입 경로를 계정에 남긴다. 붙이지 않으면 앱에서 새 세션이 돼 유입이 끊긴다.
+ */
+export function appLinkForSession(value) {
+  const url = new URL(value);
+  url.searchParams.set('session_id', sessionId);
+  url.searchParams.set('traffic_type', trafficType);
+  for (const [key, entry] of Object.entries(acquisitionMetadata(window.location.href))) {
+    if (!url.searchParams.has(key)) url.searchParams.set(key, entry);
+  }
+  return url.toString();
+}
+
 function trackCta(location) {
   void trackLandingEvent('landing_cta_click', { cta_location: location });
   trackGaEvent('cta_click', { cta_location: location });
@@ -182,12 +196,12 @@ export function wireCtas() {
   });
 
   document.querySelectorAll('[data-app-login]').forEach((link) => {
-    link.href = loginUrl;
+    link.href = appLinkForSession(loginUrl);
     link.addEventListener('click', () => trackCta(link.dataset.ctaLocation ?? 'login'));
   });
 
   document.querySelectorAll('[data-app-signup]').forEach((link) => {
-    link.href = signupUrl;
+    link.href = appLinkForSession(signupUrl);
     link.addEventListener('click', () => trackCta(link.dataset.ctaLocation ?? 'signup'));
   });
 
