@@ -47,9 +47,43 @@ export function mobileHeader(logoSrc) {
 export function mobileSections() {
   const s = {};
 
+  // 앞 두 장은 데스크톱 AD-01·AD-02(2874:1217·2874:1503)를 옮긴 것이다. 390px 광고 시안이 없어서 같은 문구를 모바일 부품(칩·제목·카드·버튼)으로 세로로 쌓았다.
   s.top = `<div class="m m-hero" data-m-hero="">
         <div class="m-hero-track">
-        <div class="m-hero-slide is-on" data-m-slide="0" role="group" aria-roledescription="슬라이드" aria-label="1 / 3">
+        <div class="m-hero-slide m-hero-slide--ad1 is-on" data-m-slide="0" role="group" aria-roledescription="슬라이드" aria-label="1 / 5: 지금 가입하면 동화 두 편이 무료!">
+        <h2 class="m-title m-title--hero">지금 가입하면<br><em class="m-em--purple">동화 두 편이 무료!</em></h2>
+        <p class="m-sub">우리 아이가 좋아할 이야기를 만나보세요.</p>
+        <ul class="m-ad-benefits">
+          <li>${chip('무료')}<span>&lt;헨젤과 그레텔&gt; 무료로 읽기</span></li>
+          <li>${chip('대화 기록')}<span>오늘의 독서 리포트와 대화 기록 저장</span></li>
+          <li>${chip('완성한 작품')}<span>아이가 만든 작품 모아보기</span></li>
+        </ul>
+        <div class="m-btns">
+          <a class="m-btn m-btn--purple" href="https://demo.qstory.ai.kr/signup" data-app-signup="" data-cta-location="hero-ad-signup-mobile">가입하기</a>
+        </div>
+        <p class="m-ad-note">결제 정보 없이 무료로 가입할 수 있어요.</p>
+        </div>
+        <div class="m-hero-slide m-hero-slide--ad2" data-m-slide="1" role="group" aria-roledescription="슬라이드" aria-label="2 / 5: 겨울방학 그림책 모험대 1기" aria-hidden="true" inert="">
+        <p class="m-chip m-chip--camp">겨울방학 그림책 모험대 1기 · 5~7세</p>
+        <h2 class="m-title m-title--hero">방학 내내<br>“오늘은 또 뭐 해 주지?”</h2>
+        <p class="m-sub">책 고르기부터 독후놀이까지 준비했어요.</p>
+        <div class="m-ad-week">
+          <p class="m-ad-week-title">그림책 모험대의 한 주</p>
+          <ul>
+            <li><b>월</b><span>새 그림책을 펼쳐요.</span></li>
+            <li><b>수</b><span>아이의 질문에 그림책 주인공이 대답해요.</span></li>
+            <li><b>금</b><span>“나라면 이렇게 할래!” 아이가 직접 방법을 찾아요.</span></li>
+          </ul>
+          <div class="m-ad-price">
+            <p class="m-ad-price-when">12월 28일~1월 3일 · 얼리버드 사전 신청</p>
+            <p class="m-ad-price-row"><span class="m-ad-price-old">일반 구매가 <s>19,900원</s></span><span class="m-ad-price-new">사전 신청자 구매가 <strong>16,900원</strong></span></p>
+          </div>
+        </div>
+        <div class="m-btns">
+          <a class="m-btn m-btn--purple" href="#start" data-player-link="" data-cta-location="hero-ad-camp-mobile">결제 없이 사전 신청하기 →</a>
+        </div>
+        </div>
+        <div class="m-hero-slide" data-m-slide="2" role="group" aria-roledescription="슬라이드" aria-label="3 / 5" aria-hidden="true" inert="">
         <p class="m-hero-lead">책은 읽어주고 싶은데, 오늘은 조금 쉬고 싶을 때</p>
         <h1 class="m-title m-title--hero">아이에게 좋은 시간을,<br>부모에게도 나만의 시간을.</h1>
         <p class="m-sub">읽고, 묻고, 대화하며 자신의 생각을 펼치는<br>AI 인터랙티브 동화, Q-Story.</p>
@@ -59,7 +93,7 @@ export function mobileSections() {
         </div>
         ${img("/assets/mobile/hero.webp", "동화 속 단이와 두두의 화면 앞에서 큐돌이가 손을 흔들어요", 390, 296, "m-hero-img", true)}
         </div>
-        <div class="m-hero-slide" data-m-slide="1" role="group" aria-roledescription="슬라이드" aria-label="2 / 3" aria-hidden="true" inert="">
+        <div class="m-hero-slide" data-m-slide="3" role="group" aria-roledescription="슬라이드" aria-label="4 / 5" aria-hidden="true" inert="">
         <p class="m-chip m-chip--hero-pink">호기심 쑥쑥</p>
         <h2 class="m-title m-title--hero">동화 속 친구에게<br>직접 질문해보세요</h2>
         <p class="m-sub">궁금한 건 마음껏 묻고,<br>나만의 생각으로 이야기를 만들어가요</p>
@@ -75,7 +109,7 @@ export function mobileSections() {
           ${img('/assets/figma/hero2/7fc50.webp', '', 42, 42, 'm-hero-star')}
         </div>
         </div>
-        <div class="m-hero-slide" data-m-slide="2" role="group" aria-roledescription="슬라이드" aria-label="3 / 3" aria-hidden="true" inert="">
+        <div class="m-hero-slide" data-m-slide="4" role="group" aria-roledescription="슬라이드" aria-label="5 / 5" aria-hidden="true" inert="">
         <p class="m-chip m-chip--hero-green">생각 한 걸음</p>
         <h2 class="m-title m-title--hero">정답을 찾는 아이보다<br>질문을 만드는 아이로</h2>
         <p class="m-sub">궁금해하고, 생각하고, 표현하는 힘.<br>Q-Story의 동화에서 시작해요.</p>
@@ -86,9 +120,7 @@ export function mobileSections() {
         </div>
         </div>
         <div class="m-hero-dots">
-          <button type="button" class="m-hero-dot" data-dot="0" aria-label="1번 슬라이드 보기" aria-current="true"></button>
-          <button type="button" class="m-hero-dot" data-dot="1" aria-label="2번 슬라이드 보기"></button>
-          <button type="button" class="m-hero-dot" data-dot="2" aria-label="3번 슬라이드 보기"></button>
+          ${[0, 1, 2, 3, 4].map((i) => `<button type="button" class="m-hero-dot" data-dot="${i}" aria-label="${i + 1}번 슬라이드 보기"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('\n          ')}
           <button type="button" class="auto-toggle auto-toggle--m-hero" data-auto-toggle="" aria-pressed="false" aria-label="자동 넘김 멈추기"><span class="auto-toggle-icon" aria-hidden="true"></span></button>
         </div>
       </div>`;

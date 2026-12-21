@@ -291,9 +291,9 @@ body {
   }
 }
 
-/* ---- 첫 화면 넘김(LP-01~03) ---- */
+/* ---- 첫 화면 넘김(AD-01·AD-02·LP-01~03) ---- */
 #top {
-  background: var(--hero-bg, #7550d3);
+  background: var(--hero-bg, #fff);
   transition: background-color 0.6s ease;
 }
 
@@ -310,25 +310,76 @@ body {
   visibility: hidden;
 }
 
-/* 시안의 진행 점(가로 53.8px, y 969.7)에 누를 영역 세 칸을 겹친다. 점 그림은 각 장 시안에 들어 있다. */
+/* 진행 점은 AD 시안의 "슬라이드 위치"를 따른다. 10px 점 사이 6px, 지금 장은 21px 알약이고 가로 가운데(x 917.5~1002.5)다.
+   누를 영역은 점마다 좌우 3px씩 넓혀 높이 24px로 잡는다. 점 높이는 AD-01이 y 1000, 나머지 장이 y 970이다.
+   색은 밝은 광고 장에서 보라(#7550d3, #d5c5f5), 진한 LP 장에서 LP 시안의 흰 알약과 #e8e2ee 점이다. */
 .hero-dots {
   position: absolute;
   left: 50%;
-  top: 962.45px;
+  top: 963px;
   display: flex;
   translate: -50% 0;
 }
 
+#top[data-hero-slide='0'] .hero-dots {
+  top: 993px;
+}
+
 .hero-dot {
-  width: 18px;
+  display: grid;
+  place-items: center;
   height: 24px;
-  padding: 0;
+  padding: 0 3px;
+  border: 0;
   border-radius: 12px;
+  background: none;
+  cursor: pointer;
+}
+
+.hero-dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #e8e2ee;
+  transition: width 0.3s ease;
+}
+
+.hero-dot[aria-current='true']::before {
+  width: 21px;
+  background: #fff;
+}
+
+#top[data-hero-slide='0'] .hero-dot::before,
+#top[data-hero-slide='1'] .hero-dot::before {
+  background: #d5c5f5;
+}
+
+#top[data-hero-slide='0'] .hero-dot[aria-current='true']::before,
+#top[data-hero-slide='1'] .hero-dot[aria-current='true']::before {
+  background: #7550d3;
+}
+
+/* 밝은 바탕에서는 흰 반투명 정지 버튼이 안 보이니 보라 반투명으로 바꾼다. */
+#top[data-hero-slide='0'] .auto-toggle--hero,
+#top[data-hero-slide='1'] .auto-toggle--hero {
+  background: rgba(117, 80, 211, 0.18);
+}
+
+#top[data-hero-slide='0'] .auto-toggle--hero .auto-toggle-icon,
+#top[data-hero-slide='1'] .auto-toggle--hero .auto-toggle-icon {
+  border-color: #7550d3;
+}
+
+#top[data-hero-slide='0'] .auto-toggle--hero[aria-pressed='true'] .auto-toggle-icon,
+#top[data-hero-slide='1'] .auto-toggle--hero[aria-pressed='true'] .auto-toggle-icon {
+  border-color: transparent transparent transparent #7550d3;
 }
 
 @media (prefers-reduced-motion: reduce) {
   #top,
-  .hero-art .slide {
+  .hero-art .slide,
+  .hero-dot::before {
     transition: none;
   }
 }

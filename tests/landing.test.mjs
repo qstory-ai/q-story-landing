@@ -161,10 +161,14 @@ test('자체 통계는 살아 있는 데모 프록시로 보내고 예전 Edge F
   assert.match(exampleEnv, /VITE_ANALYTICS_URL=https:\/\/demo\.qstory\.ai\.kr\/api\/qstory\/v1\/beta-events/);
 });
 
-test('첫 화면은 시안 세 장을 점으로 넘기고, 움직임 줄이기면 자동 넘김을 끈다', () => {
-  assert.equal((html.match(/data-slide/g) ?? []).length, 3);
-  assert.equal((html.match(/data-m-slide/g) ?? []).length, 3, '모바일도 세 장');
-  assert.equal((html.match(/data-dot/g) ?? []).length, 6, '데스크톱·모바일 점 세 개씩');
+test('첫 화면은 광고 두 장(AD-01·AD-02)과 시안 세 장을 점으로 넘기고, 움직임 줄이기면 자동 넘김을 끈다', () => {
+  assert.equal((html.match(/data-slide=/g) ?? []).length, 5);
+  assert.equal((html.match(/data-m-slide=/g) ?? []).length, 5, '모바일도 다섯 장');
+  assert.equal((html.match(/data-dot=/g) ?? []).length, 10, '데스크톱·모바일 점 다섯 개씩');
+  // AD-01 '가입하기'는 웹앱 회원가입, AD-02 사전 신청은 아직 화면이 없어 무료 체험으로 간다.
+  assert.match(html, /href="https:\/\/demo\.qstory\.ai\.kr\/signup"[^>]*data-cta-location="hero-ad-signup"/);
+  assert.match(html, /href="#start" data-player-link="" data-cta-location="hero-ad-camp"/);
+  assert.match(main, /HERO_BG = \['#ffffff', '#bfe4ff', '#7550d3', '#ff6685', '#7bd9a6'\]/);
   assert.match(html, /data-carousel/);
   assert.match(main, /setTimeout/);
   // 모바일에서는 데스크톱 무대(.hero-art)가 숨겨져 있어서, 거기에 자동 넘김을 걸면 넘어가지 않는다(QA 12-02).
@@ -226,7 +230,7 @@ test('그림은 WebP와 지연 로딩으로 받는다', async () => {
   const mobileImgs = body.match(/<img[^>]*src="\/assets\/mobile\/[^>]*>/g) ?? [];
   assert.equal(mobileImgs.length, 5, '두 번째 모바일 히어로는 원본 소품과 HTML 말풍선으로 구성한다');
   assert.equal((body.match(/<picture><source media="\(min-width: 768px\)" srcset="data:image\/gif;base64,/g) ?? []).length, (body.match(/<picture>/g) ?? []).length);
-  assert.match(html, /rel="preload" href="\/assets\/figma\/lp01\/0af1a\.webp"[^>]*media="\(min-width: 768px\)"/);
+  assert.match(html, /rel="preload" href="\/assets\/figma\/lp-ad01\/81582b7a73c0944e\.svg"[^>]*media="\(min-width: 768px\)"/);
   assert.match(html, /rel="preload" href="\/assets\/mobile\/hero\.webp"[^>]*media="\(max-width: 767px\)"/);
   for (const name of ['hero', 'hero-2', 'hero-3', 'how', 'how-2', 'how-3']) {
     assert.ok((await stat(new URL(`public/assets/mobile/${name}.webp`, root))).size > 0);

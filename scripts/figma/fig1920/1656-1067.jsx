@@ -7,7 +7,7 @@ const imgGroup82 = `${assetPathPrefix}/a79f7.svg`;
 const imgFrame84 = `${assetPathPrefix}/cdbe8.svg`;
 const imgIcon = `${assetPathPrefix}/93fee.svg`;
 const imgIcon1 = `${assetPathPrefix}/c3c0a.svg`;
-const img = `${assetPathPrefix}/af9c1.svg`;
+const img = `${assetPathPrefix}/6a6bd.svg`;
 const imgArrow = `${assetPathPrefix}/fea41.svg`;
 
 export default function Lp() {
@@ -106,7 +106,7 @@ export default function Lp() {
               </div>
             </div>
           </div>
-          <div className="absolute bg-[var(--orange\/50,#fff5ef)] border-[length:var(--qs-border-strong,2px)] border-[var(--orange\/600,#e06414)] border-solid content-stretch drop-shadow-[0px_3.692px_0px_#00000040] flex flex-col gap-[11px] h-[192.374px] items-center left-[calc(33.33%+17.76px)] p-[11px] rounded-[var(--qs-theme-radius-small,16px)] top-[97.11px] w-[204.189px]" data-node-id="1656:1104" data-name="card/오늘은 내가 동화작가">
+          <div className="-translate-x-1/2 absolute bg-[var(--orange\/50,#fff5ef)] border-[length:var(--qs-border-strong,2px)] border-[var(--orange\/600,#e06414)] border-solid content-stretch drop-shadow-[0px_3.692px_0px_#00000040] flex flex-col gap-[11px] h-[192.374px] items-center left-[calc(50%+4.3px)] p-[11px] rounded-[var(--qs-theme-radius-small,16px)] top-[97.11px] w-[204.189px]" data-node-id="1656:1104" data-name="card/오늘은 내가 동화작가">
             <div className="bg-[var(--base\/white,white)] h-[96.002px] overflow-clip relative rounded-[var(--qs-radius-12,12px)] shrink-0 w-[182.035px]" data-node-id="1656:1105" data-name="삽화/오늘은 내가 동화작가">
               <div className="absolute h-[96.002px] left-0 top-0 w-[182.035px]" data-node-id="1656:1106" data-name="image">
                 <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage1} />
@@ -121,8 +121,10 @@ export default function Lp() {
                 <p className="leading-[normal]">새로운 장면을 만들어요</p>
               </div>
             </div>
-            <div className="absolute left-[180.04px] size-[31.016px] top-[-10.86px]" data-node-id="1656:1110" data-name="선택 배지">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={img} />
+            <div className="absolute left-[184px] size-[31.016px] top-[-13.86px]" data-node-id="1656:1110" data-name="선택 배지">
+              <div className="absolute inset-[0_0_0_-28.36%]">
+                <img alt="" className="block max-w-none size-full" src={img} />
+              </div>
             </div>
           </div>
           <div className="absolute bg-[var(--base\/white,white)] border-[length:var(--qs-border-default,1px)] border-[var(--neutral\/200,#e8e2ee)] border-solid content-stretch flex flex-col gap-[11px] h-[192.374px] items-center left-[calc(66.67%-3.25px)] p-[11px] rounded-[var(--qs-theme-radius-small,16px)] top-[97.11px] w-[204.189px]" data-node-id="1656:1114" data-name="card/나만의 로봇 만들기">

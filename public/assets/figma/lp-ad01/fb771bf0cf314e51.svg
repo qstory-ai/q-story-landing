@@ -1,0 +1,45 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="496" height="440" viewBox="0 0 496 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#235;&#176;&#148;&#237;&#131;&#149; &#235;&#172;&#180;&#235;&#138;&#172;" filter="url(#filter0_d_0_49)">
+<g clip-path="url(#clip0_0_49)">
+<rect width="496" height="430" rx="36" fill="#FFDB5C"/>
+<circle id="&#235;&#185;&#155;" cx="248" cy="160" r="170" fill="#FFF6D2"/>
+<g id="&#235;&#176;&#152;&#236;&#167;&#157;&#236;&#158;&#132;" clip-path="url(#clip1_0_49)">
+<path id="Vector" d="M39 34L43.25 45.9L56 51L43.25 56.1L39 68L34.75 56.1L22 51L34.75 45.9L39 34Z" fill="white"/>
+</g>
+<g id="&#235;&#176;&#152;&#236;&#167;&#157;&#236;&#158;&#132;_2" clip-path="url(#clip2_0_49)">
+<path id="Vector_2" d="M460 214L463.5 223.8L474 228L463.5 232.2L460 242L456.5 232.2L446 228L456.5 223.8L460 214Z" fill="white"/>
+</g>
+<g id="&#235;&#176;&#152;&#236;&#167;&#157;&#236;&#158;&#132;_3" clip-path="url(#clip3_0_49)">
+<path id="Vector_3" d="M35 232L37.75 239.7L46 243L37.75 246.3L35 254L32.25 246.3L24 243L32.25 239.7L35 232Z" fill="white"/>
+</g>
+<g id="&#235;&#176;&#152;&#236;&#167;&#157;&#236;&#158;&#132;_4" clip-path="url(#clip4_0_49)">
+<path id="Vector_4" d="M455 28L457.75 35.7L466 39L457.75 42.3L455 50L452.25 42.3L444 39L452.25 35.7L455 28Z" fill="white"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_49" x="0" y="0" width="496" height="440" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="10"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.729412 0 0 0 0 0.627451 0 0 0 0 0.92549 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_49"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_49" result="shape"/>
+</filter>
+<clipPath id="clip0_0_49">
+<rect width="496" height="430" rx="36" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_49">
+<rect width="34" height="34" fill="white" transform="translate(22 34)"/>
+</clipPath>
+<clipPath id="clip2_0_49">
+<rect width="28" height="28" fill="white" transform="translate(446 214)"/>
+</clipPath>
+<clipPath id="clip3_0_49">
+<rect width="22" height="22" fill="white" transform="translate(24 232)"/>
+</clipPath>
+<clipPath id="clip4_0_49">
+<rect width="22" height="22" fill="white" transform="translate(444 28)"/>
+</clipPath>
+</defs>
+</svg>
