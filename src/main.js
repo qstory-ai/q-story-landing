@@ -92,9 +92,14 @@ if (carousel) {
   const dots = [...carousel.querySelectorAll('[data-dot]')];
   const HERO_BG = ['#ffffff', '#bfe4ff', '#7550d3', '#ff6685', '#7bd9a6']; // AD-01·AD-02·LP-01~03 바탕색
   const count = groups[0].length || groups[1].length;
+  // 겨울 사전신청 장(AD-02, 1번)은 사전신청이 열리기 전까지 건너뛴다(기획 12-22 요청). 사전신청 페이지가 열리면 true로 바꾼다.
+  const SHOW_WINTER_PREREG = false;
+  const skipped = SHOW_WINTER_PREREG ? [] : [1];
+  dots.filter((dot) => skipped.includes(Number(dot.dataset.dot))).forEach((dot) => dot.remove());
   let current = 0;
-  const show = (index) => {
+  const show = (index, step = 1) => {
     current = (index + count) % count;
+    while (skipped.includes(current)) current = (current + step + count) % count;
     groups.flat().forEach((slide) => {
       const on = Number(slide.dataset.slide ?? slide.dataset.mSlide) === current;
       slide.classList.toggle('is-on', on);
@@ -111,8 +116,8 @@ if (carousel) {
     carousel.dataset.heroSlide = String(current);
   };
   const auto = autoplay(carousel, () => show(current + 1), 6000);
-  const go = (index) => {
-    show(index);
+  const go = (index, step = 1) => {
+    show(index, step);
     auto.restart();
   };
   dots.forEach((dot) => dot.addEventListener('click', () => go(Number(dot.dataset.dot))));
@@ -127,7 +132,7 @@ if (carousel) {
     (event) => {
       const dx = event.changedTouches[0].clientX - startX;
       const dy = event.changedTouches[0].clientY - startY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     },
     { passive: true },
   );
