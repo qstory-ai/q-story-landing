@@ -73,11 +73,24 @@ function acquisitionMetadata(value) {
   }, {});
 }
 
+/**
+ * 겨울방학 사전신청 경로(앱 winter-entry.ts와 같은 값). 앱 홈 배너는 from=home_banner, 안내 메일은 from=email,
+ * 완독 리포트는 from=report로 들어온다. 모르는 값은 버린다.
+ */
+const ENTRY_FROMS = new Set(['email', 'home_banner', 'report', 'landing']);
+
+export function entryFromUrl(value) {
+  const from = new URL(value).searchParams.get('from');
+  return from && ENTRY_FROMS.has(from) ? from : null;
+}
+
 const trafficType = trafficTypeForUrl(window.location.href);
+const entryFrom = entryFromUrl(window.location.href);
 export const landingMetadata = {
   traffic_type: trafficType,
   landing_release: LANDING_RELEASE,
   ...acquisitionMetadata(window.location.href),
+  ...(entryFrom ? { entry_from: entryFrom } : {}),
 };
 
 function createSessionId() {
@@ -160,13 +173,16 @@ const sessionPlayerUrl = playerUrlForSession(playerUrl);
  * 로그인·회원가입·앱 안쪽 화면 링크에도 통계 세션과 지금 주소의 utm을 붙인다(노션 Q-120).
  * 앱이 같은 세션을 이어 쓰고 가입 때 첫 유입 경로를 계정에 남긴다. 붙이지 않으면 앱에서 새 세션이 돼 유입이 끊긴다.
  */
-export function appLinkForSession(value) {
+export function appLinkForSession(value, linkEntryFrom = null) {
   const url = new URL(value);
   url.searchParams.set('session_id', sessionId);
   url.searchParams.set('traffic_type', trafficType);
   for (const [key, entry] of Object.entries(acquisitionMetadata(window.location.href))) {
     if (!url.searchParams.has(key)) url.searchParams.set(key, entry);
   }
+  // 사전신청 경로 - 랜딩에 들어온 경로(메일·앱 배너 등)가 먼저고, 없으면 버튼에 적힌 값(사전 신청 버튼은 landing).
+  const from = entryFrom ?? linkEntryFrom;
+  if (from && !url.searchParams.has('from')) url.searchParams.set('from', from);
   return url.toString();
 }
 
@@ -196,12 +212,12 @@ export function wireCtas() {
   });
 
   document.querySelectorAll('[data-app-login]').forEach((link) => {
-    link.href = appLinkForSession(loginUrl);
+    link.href = appLinkForSession(loginUrl, link.dataset.entryFrom ?? null);
     link.addEventListener('click', () => trackCta(link.dataset.ctaLocation ?? 'login'));
   });
 
   document.querySelectorAll('[data-app-signup]').forEach((link) => {
-    link.href = appLinkForSession(signupUrl);
+    link.href = appLinkForSession(signupUrl, link.dataset.entryFrom ?? null);
     link.addEventListener('click', () => trackCta(link.dataset.ctaLocation ?? 'signup'));
   });
 

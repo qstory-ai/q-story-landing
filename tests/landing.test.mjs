@@ -348,8 +348,17 @@ test('메인 전체 메뉴는 기존 6개 항목만 둔다', async () => {
 
 test('로그인·회원가입·앱 안쪽 링크도 통계 세션과 utm을 넘긴다(가입 유입 경로)', async () => {
   const pages = await readFile(new URL('src/pages.js', root), 'utf8');
-  assert.match(tracking, /link\.href = appLinkForSession\(loginUrl\)/);
-  assert.match(tracking, /link\.href = appLinkForSession\(signupUrl\)/);
+  assert.match(tracking, /link\.href = appLinkForSession\(loginUrl, link\.dataset\.entryFrom \?\? null\)/);
+  assert.match(tracking, /link\.href = appLinkForSession\(signupUrl, link\.dataset\.entryFrom \?\? null\)/);
   assert.match(pages, /appLinkForSession\(`\$\{appUrl\}\$\{link\.dataset\.appPath\}`\)/);
   assert.match(tracking, /function appLinkForSession[\s\S]*session_id[\s\S]*traffic_type[\s\S]*acquisitionMetadata/);
+});
+
+test('겨울 사전 신청 버튼은 사전신청 경로(from)를 앱으로 넘긴다', () => {
+  // 데스크톱·모바일 AD-02 사전 신청 버튼 둘 다 landing으로 표시한다.
+  assert.equal(html.match(/data-cta-location="hero-ad-camp(-mobile)?" data-entry-from="landing"/g)?.length, 2);
+  // 랜딩에 들어온 경로(메일·앱 배너·완독 리포트)를 통계에 싣고, 앱 링크에는 그 경로를 버튼 값보다 먼저 붙인다.
+  assert.match(tracking, /new Set\(\['email', 'home_banner', 'report', 'landing'\]\)/);
+  assert.match(tracking, /entry_from: entryFrom/);
+  assert.match(tracking, /const from = entryFrom \?\? linkEntryFrom;[\s\S]*!url\.searchParams\.has\('from'\)/);
 });
