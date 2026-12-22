@@ -362,3 +362,14 @@ test('겨울 사전 신청 버튼은 사전신청 경로(from)를 앱으로 넘�
   assert.match(tracking, /entry_from: entryFrom/);
   assert.match(tracking, /const from = entryFrom \?\? linkEntryFrom;[\s\S]*!url\.searchParams\.has\('from'\)/);
 });
+
+test('겨울 사전신청 장은 한국 시간 12월 28일 0시부터 저절로 보인다', async () => {
+  const { WINTER_PREREG_OPENS_AT, showWinterPrereg } = await import('../src/winter-prereg.js');
+  assert.equal(new Date(WINTER_PREREG_OPENS_AT).toISOString(), '2026-12-27T15:00:00.000Z');
+  assert.equal(showWinterPrereg(Date.parse('2026-12-27T23:59:59+09:00'), ''), false, '열리기 1초 전');
+  assert.equal(showWinterPrereg(Date.parse('2026-12-28T00:00:00+09:00'), ''), true, '여는 순간');
+  assert.equal(showWinterPrereg(Date.parse('2027-01-02T12:00:00+09:00'), '?utm_source=x'), true);
+  assert.equal(showWinterPrereg(Date.parse('2026-12-23T12:00:00+09:00'), '?prereg=1'), true, '미리 보기');
+  assert.equal(showWinterPrereg(Date.parse('2026-12-23T12:00:00+09:00'), '?prereg=0'), false);
+  assert.match(main, /const SHOW_WINTER_PREREG = showWinterPrereg\(\);/);
+});
