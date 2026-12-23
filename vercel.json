@@ -21,6 +21,11 @@
       "source": "/qr",
       "destination": "/?utm_source=qr&utm_medium=offline&utm_campaign=qr-main",
       "permanent": false
+    },
+    {
+      "source": "/flyer",
+      "destination": "/?utm_source=flyer&utm_medium=offline&utm_campaign=free_trial",
+      "permanent": false
     }
   ],
   "headers": [
