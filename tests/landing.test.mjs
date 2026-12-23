@@ -363,13 +363,30 @@ test('겨울 사전 신청 버튼은 사전신청 경로(from)를 앱으로 넘�
   assert.match(tracking, /const from = entryFrom \?\? linkEntryFrom;[\s\S]*!url\.searchParams\.has\('from'\)/);
 });
 
-test('겨울 사전신청 장은 한국 시간 12월 28일 0시부터 저절로 보인다', async () => {
-  const { WINTER_PREREG_OPENS_AT, showWinterPrereg } = await import('../src/winter-prereg.js');
+test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절로 열린다', async () => {
+  const { WINTER_PREREG_OPENS_AT, isWinterPreregOpen, applyWinterPreregState } = await import('../src/winter-prereg.js');
   assert.equal(new Date(WINTER_PREREG_OPENS_AT).toISOString(), '2026-12-27T15:00:00.000Z');
-  assert.equal(showWinterPrereg(Date.parse('2026-12-27T23:59:59+09:00'), ''), false, '열리기 1초 전');
-  assert.equal(showWinterPrereg(Date.parse('2026-12-28T00:00:00+09:00'), ''), true, '여는 순간');
-  assert.equal(showWinterPrereg(Date.parse('2027-01-02T12:00:00+09:00'), '?utm_source=x'), true);
-  assert.equal(showWinterPrereg(Date.parse('2026-12-23T12:00:00+09:00'), '?prereg=1'), true, '미리 보기');
-  assert.equal(showWinterPrereg(Date.parse('2026-12-23T12:00:00+09:00'), '?prereg=0'), false);
-  assert.match(main, /const SHOW_WINTER_PREREG = showWinterPrereg\(\);/);
+  assert.equal(isWinterPreregOpen(Date.parse('2026-12-27T23:59:59+09:00'), ''), false, '열리기 1초 전');
+  assert.equal(isWinterPreregOpen(Date.parse('2026-12-28T00:00:00+09:00'), ''), true, '여는 순간');
+  assert.equal(isWinterPreregOpen(Date.parse('2027-01-02T12:00:00+09:00'), '?utm_source=x'), true);
+  assert.equal(isWinterPreregOpen(Date.parse('2026-12-23T12:00:00+09:00'), '?prereg=1'), true, '미리 보기');
+  assert.equal(isWinterPreregOpen(Date.parse('2026-12-23T12:00:00+09:00'), '?prereg=0'), false);
+  assert.match(main, /applyWinterPreregState\(carousel\);/);
+
+  // 데스크톱·모바일 모두 신청 버튼과 안내 버튼이 짝으로 있고, 열기 전에는 안내 버튼만 보인다(시안 2941:3418).
+  const { JSDOM } = await import('jsdom');
+  const doc = new JSDOM(html).window.document;
+  const ctas = doc.querySelectorAll('[data-prereg-cta]');
+  const soons = doc.querySelectorAll('[data-prereg-soon]');
+  assert.equal(ctas.length, 2);
+  assert.equal(soons.length, 2);
+  soons.forEach((el) => assert.equal(el.textContent.trim(), '12/28일부터 사전 신청 가능'));
+  applyWinterPreregState(doc, false);
+  ctas.forEach((el) => assert.equal(el.hidden, true));
+  soons.forEach((el) => assert.equal(el.hidden, false));
+  applyWinterPreregState(doc, true);
+  ctas.forEach((el) => assert.equal(el.hidden, false));
+  soons.forEach((el) => assert.equal(el.hidden, true));
+  assert.equal((doc.body.innerHTML.match(/14,900원/g) ?? []).length, 2, '사전 신청자 구매가(시안 2941:3462)');
+  assert.doesNotMatch(doc.body.innerHTML, /16,900원/);
 });

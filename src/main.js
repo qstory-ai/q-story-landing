@@ -1,6 +1,6 @@
 import { wireMotion } from './motion.js';
 import { CONTACT_EMAIL, landingMetadata, trackLandingEvent, wireCtas, wireMenu, wireZoom } from './tracking.js';
-import { showWinterPrereg } from './winter-prereg.js';
+import { applyWinterPreregState } from './winter-prereg.js';
 
 // 768px 이상은 1920px 시안을 브라우저 폭에 꽉 차게 맞춘다(배율 = 폭 / 1920). 좁으면 줄이고 넓으면 키운다.
 // 767px 이하는 시안 무대를 숨기고 모바일 화면(mobile.css)을 보여 주므로 배율을 1로 둔다.
@@ -93,15 +93,12 @@ if (carousel) {
   const dots = [...carousel.querySelectorAll('[data-dot]')];
   const HERO_BG = ['#ffffff', '#bfe4ff', '#7550d3', '#ff6685', '#7bd9a6']; // AD-01·AD-02·LP-01~03 바탕색
   const count = groups[0].length || groups[1].length;
-  // 겨울 사전신청 장(AD-02, 1번)은 사전신청이 열리기 전까지 건너뛴다(기획 12-22 요청).
-  // 한국 시간 12월 28일 0시가 지나면 저절로 보인다(winter-prereg.js). 손으로 true로 바꿀 필요가 없다.
-  const SHOW_WINTER_PREREG = showWinterPrereg();
-  const skipped = SHOW_WINTER_PREREG ? [] : [1];
-  dots.filter((dot) => skipped.includes(Number(dot.dataset.dot))).forEach((dot) => dot.remove());
+  // 겨울 사전신청 장(AD-02, 1번)은 늘 보인다. 열리기 전에는 버튼만 "12/28일부터 사전 신청 가능"으로 바뀐다(시안 2941:3418).
+  // 한국 시간 12월 28일 0시가 지나면 저절로 신청 버튼이 열린다(winter-prereg.js).
+  applyWinterPreregState(carousel);
   let current = 0;
   const show = (index, step = 1) => {
     current = (index + count) % count;
-    while (skipped.includes(current)) current = (current + step + count) % count;
     groups.flat().forEach((slide) => {
       const on = Number(slide.dataset.slide ?? slide.dataset.mSlide) === current;
       slide.classList.toggle('is-on', on);
