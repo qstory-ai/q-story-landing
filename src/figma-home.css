@@ -1498,3 +1498,6 @@
 .n-2874-1645{background-color:#d5c5f5;position:relative;border-radius:999px;flex-shrink:0;width:10px;height:10px}
 .n-2874-1646{background-color:#d5c5f5;position:relative;border-radius:999px;flex-shrink:0;width:10px;height:10px}
 .n-2874-1647{background-color:#d5c5f5;position:relative;border-radius:999px;flex-shrink:0;width:10px;height:10px}
+/* AD-02 사전 신청 열기 전 버튼(2941:3431). 누를 수 없는 안내라 회색으로 둔다 */
+.n-2941-3431{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;left:196px;top:662px;height:64px;margin:0;padding:16px 24px;border-radius:999px;background-color:#94889f;font-family:'QStory Round','NanumSquareRound';font-weight:800;font-size:22px;line-height:32px;color:white;white-space:nowrap}
+[data-prereg-cta][hidden],[data-prereg-soon][hidden]{display:none !important}

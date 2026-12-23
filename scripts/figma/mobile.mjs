@@ -76,11 +76,12 @@ export function mobileSections() {
           </ul>
           <div class="m-ad-price">
             <p class="m-ad-price-when">12월 28일~1월 3일 · 얼리버드 사전 신청</p>
-            <p class="m-ad-price-row"><span class="m-ad-price-old">일반 구매가 <s>19,900원</s></span><span class="m-ad-price-new">사전 신청자 구매가 <strong>16,900원</strong></span></p>
+            <p class="m-ad-price-row"><span class="m-ad-price-old">일반 구매가 <s>19,900원</s></span><span class="m-ad-price-new">사전 신청자 구매가 <strong>14,900원</strong></span></p>
           </div>
         </div>
         <div class="m-btns">
-          <a class="m-btn m-btn--purple" href="https://demo.qstory.ai.kr/signup" data-app-signup="" data-cta-location="hero-ad-camp-mobile">결제 없이 사전 신청하기 →</a>
+          <a class="m-btn m-btn--purple" data-prereg-cta="" href="https://demo.qstory.ai.kr/signup" data-app-signup="" data-cta-location="hero-ad-camp-mobile" data-entry-from="landing">결제 없이 사전 신청하기 →</a>
+          <p class="m-btn m-btn--purple m-prereg-soon" data-prereg-soon="" hidden="">12/28일부터 사전 신청 가능</p>
         </div>
         </div>
         <div class="m-hero-slide" data-m-slide="2" role="group" aria-roledescription="슬라이드" aria-label="3 / 5" aria-hidden="true" inert="">

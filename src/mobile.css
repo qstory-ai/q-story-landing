@@ -1421,3 +1421,14 @@
 #top[data-hero-slide='1'] .auto-toggle--m-hero .auto-toggle-icon { border-color: #7550d3; }
 #top[data-hero-slide='0'] .auto-toggle--m-hero[aria-pressed='true'] .auto-toggle-icon,
 #top[data-hero-slide='1'] .auto-toggle--m-hero[aria-pressed='true'] .auto-toggle-icon { border-color: transparent transparent transparent #7550d3; }
+
+/* AD-02 사전 신청 열기 전 안내 버튼. 링크가 아니라 누를 수 없다 */
+.m-btn.m-prereg-soon {
+  background: #94889f;
+  cursor: default;
+}
+
+[data-prereg-cta][hidden],
+[data-prereg-soon][hidden] {
+  display: none !important;
+}
