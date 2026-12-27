@@ -88,6 +88,14 @@ test('대표 QR 주소를 랜딩 홈으로 임시 리다이렉트한다', async 
   ]);
 });
 
+test('qstory.ai.kr/winter는 앱의 겨울 사전신청 화면으로 임시 리다이렉트한다', async () => {
+  // 홍보물에 랜딩 주소(qstory.ai.kr/winter)를 써도 404가 나지 않게 한다. utm 같은 쿼리는 Vercel이 그대로 넘긴다.
+  const vercelConfig = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'));
+  assert.deepEqual(vercelConfig.redirects.filter((rule) => rule.source === '/winter'), [
+    { source: '/winter', destination: 'https://demo.qstory.ai.kr/winter', permanent: false },
+  ]);
+});
+
 test('시안 에셋은 모두 로컬 파일이고 글꼴은 나눔스퀘어라운드·나눔고딕이다', async () => {
   assert.doesNotMatch(html, /figma\.com\/api\/mcp\/asset/);
   const srcs = [...new Set([...html.matchAll(/src="(\/assets\/figma\/[^"]+)"/g)].map((m) => m[1]))];
