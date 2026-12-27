@@ -428,14 +428,27 @@ test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절�
   soons.forEach((el) => assert.equal(el.hidden, true));
   closeds.forEach((el) => assert.equal(el.hidden, false));
   whens.forEach((el) => assert.match(el.textContent, /^1월 4일부터\s+·\s+정식 판매$/));
+  // 마감 뒤 가격 박스는 정가 24,900원만 보인다.
+  const priceOpens = doc.querySelectorAll('[data-prereg-price-open]');
+  const priceCloseds = doc.querySelectorAll('[data-prereg-price-closed]');
+  assert.equal(priceOpens.length, 2);
+  assert.equal(priceCloseds.length, 2);
+  priceOpens.forEach((el) => assert.equal(el.hidden, true));
+  priceCloseds.forEach((el) => {
+    assert.equal(el.hidden, false);
+    assert.match(el.textContent.replace(/\s+/g, ' ').trim(), /^정가 ?24,900원$/);
+    assert.doesNotMatch(el.textContent, /19,900/);
+  });
   applyWinterPreregState(doc, 'open');
+  priceOpens.forEach((el) => assert.equal(el.hidden, false));
+  priceCloseds.forEach((el) => assert.equal(el.hidden, true));
   closeds.forEach((el) => assert.equal(el.hidden, true));
   ctas.forEach((el) => assert.equal(el.hidden, false));
   whens.forEach((el) => assert.match(el.textContent, /얼리버드 사전 신청$/, '다시 열면 원래 문구'));
   // 가격은 겨울방학 1기 총정리 확정가(기본형 정상가 24,900원, 사전 신청가 19,900원)를 따른다.
   assert.match(doc.body.innerHTML, /일반 구매가 <s>24,900원<\/s>/, '모바일 일반 구매가');
   assert.match(doc.body.innerHTML, /사전 신청자 구매가 <strong>19,900원<\/strong>/, '모바일 사전 신청자 구매가');
-  assert.equal((doc.body.innerHTML.match(/24,900원/g) ?? []).length, 2, '일반 구매가(데스크톱·모바일)');
+  assert.equal((doc.body.innerHTML.match(/24,900원/g) ?? []).length, 4, '일반 구매가와 마감 뒤 정가(데스크톱·모바일)');
   assert.doesNotMatch(doc.body.innerHTML, /1[46],900원/);
   assert.doesNotMatch(doc.body.innerHTML, /5~7세/, '나이 칩은 4~9세');
   assert.equal((doc.body.innerHTML.match(/모험대 1기 · 4~9세/g) ?? []).length, 2);

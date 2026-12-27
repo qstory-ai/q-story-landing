@@ -1430,6 +1430,8 @@
 
 [data-prereg-cta][hidden],
 [data-prereg-soon][hidden],
-[data-prereg-closed][hidden] {
+[data-prereg-closed][hidden],
+[data-prereg-price-open][hidden],
+[data-prereg-price-closed][hidden] {
   display: none !important;
 }
