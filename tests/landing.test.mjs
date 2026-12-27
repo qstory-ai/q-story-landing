@@ -167,7 +167,7 @@ test('첫 화면은 광고 두 장(AD-01·AD-02)과 시안 세 장을 점으로 
   assert.equal((html.match(/data-dot=/g) ?? []).length, 10, '데스크톱·모바일 점 다섯 개씩');
   // AD-01 '가입하기'와 AD-02 사전 신청 모두 웹앱 회원가입으로 간다. 사전 신청 화면(CAMP-01)은 신청을 연 뒤 붙인다.
   assert.match(html, /href="https:\/\/demo\.qstory\.ai\.kr\/signup"[^>]*data-cta-location="hero-ad-signup"/);
-  assert.match(html, /href="https:\/\/demo\.qstory\.ai\.kr\/signup" data-app-signup="" data-cta-location="hero-ad-camp"/);
+  assert.match(html, /href="https:\/\/demo\.qstory\.ai\.kr\/winter" data-app-winter="" data-cta-location="hero-ad-camp"/);
   assert.match(main, /HERO_BG = \['#ffffff', '#bfe4ff', '#7550d3', '#ff6685', '#7bd9a6'\]/);
   assert.match(html, /data-carousel/);
   assert.match(main, /setTimeout/);
@@ -350,6 +350,7 @@ test('로그인·회원가입·앱 안쪽 링크도 통계 세션과 utm을 넘�
   const pages = await readFile(new URL('src/pages.js', root), 'utf8');
   assert.match(tracking, /link\.href = appLinkForSession\(loginUrl, link\.dataset\.entryFrom \?\? null\)/);
   assert.match(tracking, /link\.href = appLinkForSession\(signupUrl, link\.dataset\.entryFrom \?\? null\)/);
+  assert.match(tracking, /link\.href = appLinkForSession\(winterUrl, link\.dataset\.entryFrom \?\? null\)/);
   assert.match(pages, /appLinkForSession\(`\$\{appUrl\}\$\{link\.dataset\.appPath\}`\)/);
   assert.match(tracking, /function appLinkForSession[\s\S]*session_id[\s\S]*traffic_type[\s\S]*acquisitionMetadata/);
 });
@@ -377,6 +378,13 @@ test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절�
   const { JSDOM } = await import('jsdom');
   const doc = new JSDOM(html).window.document;
   const ctas = doc.querySelectorAll('[data-prereg-cta]');
+  // 사전 신청 버튼은 가입 화면이 아니라 앱 /winter 신청 화면으로 간다. 경로 통계는 from=landing.
+  ctas.forEach((el) => {
+    assert.equal(el.getAttribute('href'), 'https://demo.qstory.ai.kr/winter');
+    assert.ok(el.hasAttribute('data-app-winter'));
+    assert.ok(!el.hasAttribute('data-app-signup'));
+    assert.equal(el.dataset.entryFrom, 'landing');
+  });
   const soons = doc.querySelectorAll('[data-prereg-soon]');
   assert.equal(ctas.length, 2);
   assert.equal(soons.length, 2);
