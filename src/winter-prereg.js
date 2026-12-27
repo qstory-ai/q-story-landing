@@ -23,7 +23,8 @@ export function isWinterPreregOpen(now = Date.now(), search = typeof location ==
 
 /**
  * 단계에 맞는 버튼 하나만 보인다. 열리기 전에는 "12/28일부터 사전 신청 가능"(시안 2941:3431),
- * 신청 중에는 신청 버튼, 마감 뒤에는 마감 안내.
+ * 신청 중에는 신청 버튼, 마감 뒤에는 정식 구매 버튼.
+ * 마감 뒤에는 가격 박스 위 "얼리버드 사전 신청" 줄도 data-prereg-when-closed에 적힌 "1월 4일부터 · 정식 판매"로 바꾼다.
  * 예전 호출처럼 true/false를 넘기면 open/soon으로 읽는다.
  */
 export function applyWinterPreregState(root = document, phase = winterPreregPhase()) {
@@ -31,4 +32,8 @@ export function applyWinterPreregState(root = document, phase = winterPreregPhas
   root.querySelectorAll('[data-prereg-cta]').forEach((el) => { el.hidden = p !== 'open'; });
   root.querySelectorAll('[data-prereg-soon]').forEach((el) => { el.hidden = p !== 'soon'; });
   root.querySelectorAll('[data-prereg-closed]').forEach((el) => { el.hidden = p !== 'closed'; });
+  root.querySelectorAll('[data-prereg-when-closed]').forEach((el) => {
+    if (el.dataset.preregWhenOpen === undefined) el.dataset.preregWhenOpen = el.textContent;
+    el.textContent = p === 'closed' ? el.dataset.preregWhenClosed : el.dataset.preregWhenOpen;
+  });
 }

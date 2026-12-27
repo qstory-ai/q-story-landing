@@ -411,17 +411,27 @@ test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절�
   applyWinterPreregState(doc, true);
   ctas.forEach((el) => assert.equal(el.hidden, false));
   soons.forEach((el) => assert.equal(el.hidden, true));
-  // 1월 4일 0시부터는 신청 버튼을 숨기고 마감 안내만 보인다.
+  // 1월 4일 0시부터는 신청 버튼을 숨기고 정식 구매 버튼을 보인다. 버튼은 앱 /winter로 가고 경로 통계는 from=landing.
   const closeds = doc.querySelectorAll('[data-prereg-closed]');
   assert.equal(closeds.length, 2);
-  closeds.forEach((el) => assert.equal(el.textContent.trim(), '사전 신청이 마감됐어요'));
+  closeds.forEach((el) => {
+    assert.match(el.textContent.trim(), /^그림책 모험대 구매하기/);
+    assert.equal(el.tagName, 'A');
+    assert.equal(el.getAttribute('href'), 'https://demo.qstory.ai.kr/winter');
+    assert.ok(el.hasAttribute('data-app-winter'));
+    assert.equal(el.dataset.entryFrom, 'landing');
+  });
+  const whens = doc.querySelectorAll('[data-prereg-when-closed]');
+  assert.equal(whens.length, 2);
   applyWinterPreregState(doc, 'closed');
   ctas.forEach((el) => assert.equal(el.hidden, true));
   soons.forEach((el) => assert.equal(el.hidden, true));
   closeds.forEach((el) => assert.equal(el.hidden, false));
+  whens.forEach((el) => assert.match(el.textContent, /^1월 4일부터\s+·\s+정식 판매$/));
   applyWinterPreregState(doc, 'open');
   closeds.forEach((el) => assert.equal(el.hidden, true));
   ctas.forEach((el) => assert.equal(el.hidden, false));
+  whens.forEach((el) => assert.match(el.textContent, /얼리버드 사전 신청$/, '다시 열면 원래 문구'));
   // 가격은 겨울방학 1기 총정리 확정가(기본형 정상가 24,900원, 사전 신청가 19,900원)를 따른다.
   assert.match(doc.body.innerHTML, /일반 구매가 <s>24,900원<\/s>/, '모바일 일반 구매가');
   assert.match(doc.body.innerHTML, /사전 신청자 구매가 <strong>19,900원<\/strong>/, '모바일 사전 신청자 구매가');
