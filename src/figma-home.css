@@ -1451,7 +1451,13 @@
 .n-2877-1229{word-break:break-word;font-family:'QStory Round','NanumSquareRound';font-weight:800;line-height:26.444px;font-style:normal;position:relative;flex-shrink:0;font-size:18.667px;color:#4299d8;white-space:nowrap}
 .n-2877-1230{word-break:break-word;position:absolute;font-family:'QStory Round','NanumSquareRound';font-weight:800;line-height:32px;left:116px;font-style:normal;font-size:22px;color:#27222d;top:256px;white-space:nowrap}
 .n-2874-1592{position:absolute;background-color:#f1f9ff;height:166px;left:32px;overflow:clip;border-radius:24px;top:322px;width:576px}
-.n-2874-1593{word-break:break-word;position:absolute;font-family:'QStory Round','NanumSquareRound';font-weight:800;line-height:30px;left:32px;font-style:normal;font-size:20px;color:#4299d8;top:20px;white-space:pre}
+.n-2874-1593{word-break:break-word;position:absolute;font-family:'QStory Round','NanumSquareRound';font-weight:800;line-height:30px;left:24px;font-style:normal;font-size:20px;color:#2f7cb0;top:14px;white-space:pre;letter-spacing:-0.02em}
+/* 겨울 슬라이드 가격 박스: 기본형·프리미엄 두 줄(시안 3208:20526) */
+.ad-tiers{position:absolute;left:24px;right:24px;top:48px;display:flex;flex-direction:column;gap:4px}
+.ad-tiers[hidden]{display:none}
+.ad-tier{display:flex;align-items:center;justify-content:space-between;margin:0;letter-spacing:-0.02em;font-family:'QStory Round','NanumSquareRound';font-style:normal}
+.ad-tier-name{font-weight:700;font-size:22px;line-height:33px;color:#27222d;white-space:nowrap}
+.ad-tier-price{font-weight:800;font-size:26px;line-height:39px;color:#6340c0;white-space:pre}
 .n-2874-1594{position:absolute;align-content:stretch;display:flex;gap:28px;align-items:flex-end;left:0;padding-left:32px;padding-right:32px;padding-top:28px;padding-bottom:28px;border-radius:24px;top:36px;width:560px}
 .n-2874-1595{align-content:stretch;display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding-bottom:8px;position:relative;flex-shrink:0}
 .n-2874-1596{word-break:break-word;font-family:'QStory Round','NanumSquareRound';font-weight:700;line-height:26px;font-style:normal;position:relative;flex-shrink:0;font-size:17px;color:#766b80;white-space:nowrap}
