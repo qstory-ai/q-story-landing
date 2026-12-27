@@ -23,7 +23,7 @@ export default function Ad() {
       <div className="absolute left-[1800px] size-[42px] top-[130px]" data-node-id="2874:1573" data-name="눈송이 · 결정" />
       <div className="absolute bg-[var(--skyblue\/800,#236089)] content-stretch flex items-start left-[196px] px-[26.667px] py-[10.667px] rounded-[1332px] top-[221px]" data-node-id="2874:1588" data-name="칩 · 모험대 1기">
         <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[34.667px] not-italic relative shrink-0 text-[24px] text-[color:var(--base\/white,white)] whitespace-nowrap" data-node-id="2874:1589">
-          겨울방학 그림책 모험대 1기 · 5~7세
+          겨울방학 그림책 모험대 1기 · 4~9세
         </p>
       </div>
       <div className="[word-break:break-word] absolute font-['NanumSquareRound:Bold'] leading-[0] left-[196px] not-italic text-[60px] text-[color:var(--neutral\/900,#27222d)] top-[298px] whitespace-nowrap" data-node-id="2874:1590">
@@ -83,7 +83,7 @@ export default function Ad() {
               </p>
               <div className="content-stretch flex items-start relative shrink-0" data-node-id="2874:1597" data-name="취소선 가격">
                 <p className="[word-break:break-word] font-['NanumSquareRound:Bold'] leading-[34px] not-italic relative shrink-0 text-[24px] text-[color:var(--neutral\/600,#766b80)] whitespace-nowrap" data-node-id="2874:1598">
-                  19,900원
+                  24,900원
                 </p>
                 <div className="-translate-y-1/2 absolute bg-[var(--neutral\/600,#766b80)] h-[3px] left-[-4px] right-[-4px] rounded-[2px] top-[calc(50%+0.5px)]" data-node-id="2874:1599" data-name="취소선" />
               </div>
@@ -98,7 +98,7 @@ export default function Ad() {
                 사전 신청자 구매가
               </p>
               <p className="font-['NanumSquareRound:Bold'] leading-[56px] relative shrink-0 text-[44px] text-[color:var(--skyblue\/700,#2f7cb0)]" data-node-id="2874:1605">
-                16,900원
+                19,900원
               </p>
             </div>
           </div>
