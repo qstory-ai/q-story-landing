@@ -1410,6 +1410,9 @@
 .m-ad-price-old s { text-decoration-thickness: 2px; }
 .m-ad-price-new { color: #27222d; }
 .m-ad-price-new strong { color: #2f7cb0; font-size: 22px; line-height: 30px; font-weight: 800; }
+.m-ad-price-row[hidden] { display: none; }
+.m-ad-tier { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 8px; color: #27222d; font-size: 15px; line-height: 24px; }
+.m-ad-tier strong { color: #6340c0; font-size: 18px; line-height: 26px; font-weight: 800; white-space: nowrap; }
 /* 광고 장은 바탕이 밝아 점과 정지 버튼을 보라로 바꾼다. 색은 데스크톱 AD 시안의 진행 점(#7550d3, #d5c5f5)이다. */
 #top[data-hero-slide='0'] .m-hero-dot::before,
 #top[data-hero-slide='1'] .m-hero-dot::before { background: #d5c5f5; }
