@@ -457,3 +457,19 @@ test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절�
   assert.doesNotMatch(doc.body.innerHTML, /5~7세/, '나이 칩은 4~9세');
   assert.equal((doc.body.innerHTML.match(/모험대 1기 · 4~9세/g) ?? []).length, 2);
 });
+
+test('QA가 ?app=admin·qa·dev로 열면 앱 링크가 그 주소로 가고 운영 통계는 보내지 않는다', async () => {
+  const { resolveAppTarget, APP_TARGETS } = await import(new URL('src/app-target.js', root).href);
+  assert.deepEqual(APP_TARGETS, { dev: 'https://dev.qstory.ai.kr', admin: 'https://admin.qstory.ai.kr', qa: 'https://qa.qstory.ai.kr' });
+  assert.equal(resolveAppTarget('https://qstory.ai.kr/?app=dev', null), 'dev');
+  assert.equal(resolveAppTarget('https://qstory.ai.kr/?app=admin', null), 'admin');
+  assert.equal(resolveAppTarget('https://qstory.ai.kr/?app=qa', 'admin'), 'qa');
+  assert.equal(resolveAppTarget('https://qstory.ai.kr/partner', 'admin'), 'admin', '같은 탭 다른 페이지에서도 유지');
+  assert.equal(resolveAppTarget('https://qstory.ai.kr/?app=prod', 'admin'), null, '?app=prod로 끈다');
+  assert.equal(resolveAppTarget('https://qstory.ai.kr/', null), null, '일반 방문자는 운영 그대로');
+  assert.equal(resolveAppTarget('https://qstory.ai.kr/?app=evil.example', null), null, '모르는 값은 무시');
+  assert.equal(resolveAppTarget('https://qstory.ai.kr/?app=toString', 'hasOwnProperty'), null, '객체 기본 속성 이름도 무시');
+  assert.match(tracking, /appUrl = appTarget \? APP_TARGETS\[appTarget\]/);
+  assert.match(tracking, /const analyticsUrl = appTarget \? null/);
+  assert.match(tracking, /const trafficType = appTarget \? 'qa'/);
+});
