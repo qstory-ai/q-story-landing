@@ -64,7 +64,7 @@ export function mobileSections() {
         <p class="m-ad-note">결제 정보 없이 무료로 가입할 수 있어요.</p>
         </div>
         <div class="m-hero-slide m-hero-slide--ad2" data-m-slide="1" role="group" aria-roledescription="슬라이드" aria-label="2 / 5: 겨울방학 그림책 모험대 1기" aria-hidden="true" inert="">
-        <p class="m-chip m-chip--camp">겨울방학 그림책 모험대 1기 · 5~7세</p>
+        <p class="m-chip m-chip--camp">겨울방학 그림책 모험대 1기 · 4~9세</p>
         <h2 class="m-title m-title--hero">방학 내내<br>“오늘은 또 뭐 해 주지?”</h2>
         <p class="m-sub">책 고르기부터 독후놀이까지 준비했어요.</p>
         <div class="m-ad-week">
@@ -76,7 +76,7 @@ export function mobileSections() {
           </ul>
           <div class="m-ad-price">
             <p class="m-ad-price-when">12월 28일~1월 3일 · 얼리버드 사전 신청</p>
-            <p class="m-ad-price-row"><span class="m-ad-price-old">일반 구매가 <s>19,900원</s></span><span class="m-ad-price-new">사전 신청자 구매가 <strong>14,900원</strong></span></p>
+            <p class="m-ad-price-row"><span class="m-ad-price-old">일반 구매가 <s>24,900원</s></span><span class="m-ad-price-new">사전 신청자 구매가 <strong>19,900원</strong></span></p>
           </div>
         </div>
         <div class="m-btns">

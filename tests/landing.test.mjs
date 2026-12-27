@@ -387,6 +387,11 @@ test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절�
   applyWinterPreregState(doc, true);
   ctas.forEach((el) => assert.equal(el.hidden, false));
   soons.forEach((el) => assert.equal(el.hidden, true));
-  assert.equal((doc.body.innerHTML.match(/14,900원/g) ?? []).length, 2, '사전 신청자 구매가(시안 2941:3462)');
-  assert.doesNotMatch(doc.body.innerHTML, /16,900원/);
+  // 가격은 겨울방학 1기 총정리 확정가(기본형 정상가 24,900원, 사전 신청가 19,900원)를 따른다.
+  assert.match(doc.body.innerHTML, /일반 구매가 <s>24,900원<\/s>/, '모바일 일반 구매가');
+  assert.match(doc.body.innerHTML, /사전 신청자 구매가 <strong>19,900원<\/strong>/, '모바일 사전 신청자 구매가');
+  assert.equal((doc.body.innerHTML.match(/24,900원/g) ?? []).length, 2, '일반 구매가(데스크톱·모바일)');
+  assert.doesNotMatch(doc.body.innerHTML, /1[46],900원/);
+  assert.doesNotMatch(doc.body.innerHTML, /5~7세/, '나이 칩은 4~9세');
+  assert.equal((doc.body.innerHTML.match(/모험대 1기 · 4~9세/g) ?? []).length, 2);
 });
