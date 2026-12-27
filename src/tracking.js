@@ -41,6 +41,8 @@ export const appUrl = (getPlayerUrl(configuredAppUrl) ?? DEFAULT_APP_URL).replac
 export const loginUrl = `${appUrl}/login`;
 // 회원가입은 앱 /signup으로 바로 보낸다. 앱이 역할 고르기(교사·학부모) 화면을 연다.
 export const signupUrl = `${appUrl}/signup`;
+// 겨울방학 사전신청은 앱 /winter 신청 화면에서 받는다. 회원은 로그인 이메일로, 비회원은 이메일 인증으로 신청한다.
+export const winterUrl = `${appUrl}/winter`;
 // 협업 문의도 같은 프록시(랜딩 출처 CORS 허용)로 백엔드 POST /v1/partnership-inquiries에 보낸다.
 export const partnershipUrl = `${appUrl}/api/qstory/v1/partnership-inquiries`;
 
@@ -191,7 +193,7 @@ function trackCta(location) {
   trackGaEvent('cta_click', { cta_location: location });
 }
 
-/** CTA 3종: 무료 체험(플레이어), 로그인/회원가입(웹앱), 협업하기(/partner). */
+/** CTA: 무료 체험(플레이어), 로그인/회원가입(웹앱), 겨울방학 사전신청(웹앱 /winter), 협업하기(/partner). */
 export function wireCtas() {
   const statuses = document.querySelectorAll('[data-cta-status]');
   document.querySelectorAll('[data-player-link]').forEach((link) => {
@@ -219,6 +221,11 @@ export function wireCtas() {
   document.querySelectorAll('[data-app-signup]').forEach((link) => {
     link.href = appLinkForSession(signupUrl, link.dataset.entryFrom ?? null);
     link.addEventListener('click', () => trackCta(link.dataset.ctaLocation ?? 'signup'));
+  });
+
+  document.querySelectorAll('[data-app-winter]').forEach((link) => {
+    link.href = appLinkForSession(winterUrl, link.dataset.entryFrom ?? null);
+    link.addEventListener('click', () => trackCta(link.dataset.ctaLocation ?? 'winter'));
   });
 
   document.querySelectorAll('[data-partner-link]').forEach((link) => {

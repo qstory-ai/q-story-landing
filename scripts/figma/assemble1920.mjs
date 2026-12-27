@@ -37,6 +37,8 @@ const playerLink = (location) => ({ href: '#start', 'data-player-link': '', 'dat
 const partnerLink = (location) => ({ href: '/partner', 'data-partner-link': '', 'data-cta-location': location });
 const LOGIN = 'https://demo.qstory.ai.kr/login';
 const SIGNUP = 'https://demo.qstory.ai.kr/signup';
+// 겨울방학 사전신청 버튼은 앱 /winter 신청 화면으로 보낸다(tracking.js winterUrl).
+const WINTER = 'https://demo.qstory.ai.kr/winter';
 
 const M = mobileSections();
 
@@ -142,7 +144,7 @@ const heroDefs = [
     label: '겨울방학 그림책 모험대 1기',
     tweak: (root) => {
       // 모험대 사전 신청 화면(CAMP-01)은 신청을 연 뒤에 붙인다. 사전 신청은 가입한 계정에서 하므로 그때까지는 회원가입으로 보낸다.
-      retag(node(root, '2874:1606'), 'a', { href: SIGNUP, 'data-app-signup': '', 'data-cta-location': 'hero-ad-camp' });
+      retag(node(root, '2874:1606'), 'a', { href: WINTER, 'data-prereg-cta': '', 'data-app-winter': '', 'data-cta-location': 'hero-ad-camp', 'data-entry-from': 'landing' });
     },
   },
   { id: '1656-632', nav: '1656:643', dots: '1656:667', cta: '1656:638', loc: 'hero-1', how: '1656:640', title: '1656:636', h1: true, label: '아이에게 좋은 시간을, 부모에게도 나만의 시간을' },
