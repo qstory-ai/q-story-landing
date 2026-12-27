@@ -32,6 +32,9 @@ export function applyWinterPreregState(root = document, phase = winterPreregPhas
   root.querySelectorAll('[data-prereg-cta]').forEach((el) => { el.hidden = p !== 'open'; });
   root.querySelectorAll('[data-prereg-soon]').forEach((el) => { el.hidden = p !== 'soon'; });
   root.querySelectorAll('[data-prereg-closed]').forEach((el) => { el.hidden = p !== 'closed'; });
+  // 마감 뒤에 오는 사람은 사전 신청자가 아니라 정가를 낸다. 그래서 할인 가격 줄을 숨기고 정가 24,900원 줄만 보인다.
+  root.querySelectorAll('[data-prereg-price-open]').forEach((el) => { el.hidden = p === 'closed'; });
+  root.querySelectorAll('[data-prereg-price-closed]').forEach((el) => { el.hidden = p !== 'closed'; });
   root.querySelectorAll('[data-prereg-when-closed]').forEach((el) => {
     if (el.dataset.preregWhenOpen === undefined) el.dataset.preregWhenOpen = el.textContent;
     el.textContent = p === 'closed' ? el.dataset.preregWhenClosed : el.dataset.preregWhenOpen;
