@@ -1,6 +1,6 @@
 // 랜딩 공통: 체험 주소·자체 통계(beta-events)·GA4·머리글·메일 복사. index.html과 partner.html이 함께 쓴다.
 import { initGoogleAnalytics } from './ga.js';
-import { DEV_APP_URL, readAppTarget } from './app-target.js';
+import { APP_TARGETS, readAppTarget } from './app-target.js';
 
 const configuredAnalyticsUrl = import.meta.env.VITE_ANALYTICS_URL?.trim() ?? '';
 const configuredGaMeasurementId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() ?? '';
@@ -38,9 +38,9 @@ function getAnalyticsUrl(value) {
 
 // 웹앱(로그인·가입). /login은 앱 첫 화면의 로그인 단계로 넘어가고 거기서 회원가입도 고를 수 있다(Q-story-fe App.tsx).
 const DEFAULT_APP_URL = 'https://demo.qstory.ai.kr';
-// 관리자 /qa가 ?app=dev로 열면 앱 링크를 개발 서버로 보낸다(app-target.js).
+// 관리자 /qa가 ?app=admin·qa·dev로 열면 앱 링크를 그 주소로 보낸다(app-target.js).
 const appTarget = readAppTarget();
-export const appUrl = appTarget === 'dev' ? DEV_APP_URL : (getPlayerUrl(configuredAppUrl) ?? DEFAULT_APP_URL).replace(/\/+$/, '');
+export const appUrl = appTarget ? APP_TARGETS[appTarget] : (getPlayerUrl(configuredAppUrl) ?? DEFAULT_APP_URL).replace(/\/+$/, '');
 export const loginUrl = `${appUrl}/login`;
 // 회원가입은 앱 /signup으로 바로 보낸다. 앱이 역할 고르기(교사·학부모) 화면을 연다.
 export const signupUrl = `${appUrl}/signup`;
@@ -53,7 +53,7 @@ export const partnershipUrl = `${appUrl}/api/qstory/v1/partnership-inquiries`;
 // 예전 플레이어 주소 환경변수(헨젤과 그레텔 /demo)는 더 쓰지 않는다. 앱 주소를 바꿀 때는 VITE_APP_URL만 고치면 된다.
 export const TRIAL_PATH = '/stories/SLEEP/before';
 const playerUrl = getPlayerUrl(`${appUrl}${TRIAL_PATH}`);
-// QA로 개발 서버에 연결한 동안은 운영 통계(beta-events)에 남기지 않는다.
+// QA 주소로 연결한 동안은 운영 통계(beta-events)에 남기지 않는다.
 const analyticsUrl = appTarget ? null : getAnalyticsUrl(configuredAnalyticsUrl);
 
 function trafficTypeForUrl(value) {
