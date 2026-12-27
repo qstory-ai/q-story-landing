@@ -1429,6 +1429,7 @@
 }
 
 [data-prereg-cta][hidden],
-[data-prereg-soon][hidden] {
+[data-prereg-soon][hidden],
+[data-prereg-closed][hidden] {
   display: none !important;
 }
