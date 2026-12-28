@@ -9,6 +9,13 @@ wireCtas();
 wireMenu();
 wireMotion();
 
+// 머리글 위 황금색 띠 배너. 사전 신청 중일 때만 보이고, 보일 때는 본문을 띠 높이만큼 내린다(styles: home.css .has-winter-strip).
+const header = document.querySelector('[data-header]');
+if (header?.querySelector('.winter-strip')) {
+  applyWinterPreregState(header);
+  document.body.classList.toggle('has-winter-strip', !header.querySelector('.winter-strip').hidden);
+}
+
 trackLandingEvent('landing_view', {
   page: 'landing',
   entry: landingMetadata.utm_source || 'direct',

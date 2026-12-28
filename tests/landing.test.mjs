@@ -402,7 +402,14 @@ test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절�
     assert.equal(el.dataset.entryFrom, 'landing');
   });
   const soons = doc.querySelectorAll('[data-prereg-soon]');
-  assert.equal(ctas.length, 2);
+  // 슬라이드 버튼 둘(데스크톱·모바일)과 머리글 띠 배너 하나. 띠는 짝이 되는 안내 버튼 없이 열리기 전과 마감 뒤에 숨는다.
+  assert.equal(ctas.length, 3);
+  const strip = doc.querySelector('.site-header > .winter-strip[data-prereg-cta]');
+  assert.ok(strip, '머리글 맨 위 띠 배너');
+  assert.equal(strip.dataset.ctaLocation, 'strip-banner');
+  assert.match(strip.textContent, /1월 3일까지/);
+  assert.match(main, /applyWinterPreregState\(header\)/);
+  assert.match(main, /has-winter-strip/);
   assert.equal(soons.length, 2);
   soons.forEach((el) => assert.equal(el.textContent.trim(), '12/28일부터 사전 신청 가능'));
   applyWinterPreregState(doc, false);
