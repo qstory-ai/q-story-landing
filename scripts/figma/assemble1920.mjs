@@ -116,7 +116,7 @@ const autoToggle = (name) =>
   `<button type="button" class="auto-toggle auto-toggle--${name}" data-auto-toggle aria-pressed="false" aria-label="자동 넘김 멈추기"><span class="auto-toggle-icon" aria-hidden="true"></span></button>`;
 
 // ---- 첫 화면(AD-01·AD-02·LP-01~03): 다섯 장을 겹쳐 두고 차례로 넘긴다.
-// AD-01·AD-02(2874:1217·2874:1503)는 1-1 랜딩 페이지(2573:4557)에서 LP-01 위에 놓인 1920x1080 프레임이고,
+// AD-01·AD-02(2874:1217·2874:1503, AD-02는 12-28 수정안 3443:12239로 바뀜)는 1-1 랜딩 페이지(2573:4557)에서 LP-01 위에 놓인 1920x1080 프레임이고,
 // 각자 Nav와 "슬라이드 위치 · 1/5"·"2/5" 점을 그리고 있다. 그래서 팝업·띠 배너가 아닌 첫 화면 캐러셀의 1·2번 장으로 넣었다.
 // 각 장의 메뉴 막대(Nav)는 고정 머리글과 겹치니 빼고, 장마다 그려진 진행 점도 빼서 아래 .hero-dots 한 벌로 그린다
 // (LP-01~03 시안은 아직 점 세 개라 다섯 장과 맞지 않는다).
@@ -137,14 +137,15 @@ const heroDefs = [
     },
   },
   {
-    id: '2874-1503',
-    nav: '2874:1610',
-    dots: '2874:1642',
-    title: '2874:1590',
+    // 12-28 겨울 배너 수정안(3443:12239)이 AD-02(2874:1503)를 대신한다.
+    // 열기 전 안내, 판매 기간 구매 버튼, 판매 기간 정가 카드는 index.html에 손으로 더했다(winter-prereg.js가 바꾼다).
+    id: '3443-12239',
+    nav: '3443:12330',
+    dots: '3443:12362',
+    title: '3443:12309',
     label: '겨울방학 그림책 모험대 1기',
     tweak: (root) => {
-      // 모험대 사전 신청 화면(CAMP-01)은 신청을 연 뒤에 붙인다. 사전 신청은 가입한 계정에서 하므로 그때까지는 회원가입으로 보낸다.
-      retag(node(root, '2874:1606'), 'a', { href: WINTER, 'data-prereg-cta': '', 'data-app-winter': '', 'data-cta-location': 'hero-ad-camp', 'data-entry-from': 'landing' });
+      retag(node(root, '3443:12313'), 'a', { href: WINTER, 'data-prereg-cta': '', 'data-app-winter': '', 'data-cta-location': 'hero-ad-camp', 'data-entry-from': 'landing' });
     },
   },
   { id: '1656-632', nav: '1656:643', dots: '1656:667', cta: '1656:638', loc: 'hero-1', how: '1656:640', title: '1656:636', h1: true, label: '아이에게 좋은 시간을, 부모에게도 나만의 시간을' },

@@ -67,6 +67,50 @@ for (const [name, family, weight] of fonts) {
 `;
   console.log(`${name}: ${points.length} characters, ${(subset.length / 1024).toFixed(1)} KiB`);
 }
+// 겨울 배너(3443:12239)의 큰 제목·손글씨 글꼴. 페이지 글자 전부를 넣으면 무거워서,
+// 이 글꼴을 거는 CSS 규칙의 선택자로 HTML에서 해당 요소의 글자만 모아 남긴다.
+// 문구를 바꾸면 다음 빌드에 저절로 따라온다. 모자란 글자는 font-family 다음 글꼴(QStory Round)로 나온다.
+const { JSDOM } = await import('jsdom');
+const cssSources = await Promise.all(files.filter(f => f.endsWith('.css')).map(f => readFile(new URL(f, root), 'utf8')));
+const htmlDocs = await Promise.all(files.filter(f => f.endsWith('.html')).map(async f => new JSDOM(await readFile(new URL(f, root), 'utf8')).window.document));
+const textUsing = (family) => {
+  const selectors = [];
+  for (const source of cssSources) {
+    for (const [, selector, body] of source.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (new RegExp(`font-family:[^;]*'${family}'`).test(body)) selectors.push(selector.trim());
+    }
+  }
+  let found = '';
+  for (const doc of htmlDocs) {
+    for (const selector of selectors) {
+      doc.querySelectorAll(selector).forEach(el => { found += el.textContent; });
+    }
+  }
+  return found;
+};
+for (const [name, family, weight] of [
+  ['title-bold', 'QStory Title', 700],
+  ['pen-regular', 'QStory Pen', 400],
+]) {
+  const used = [...new Set([...textUsing(family)].map(char => char.codePointAt(0)))].filter(point => point > 32).sort((a, b) => a - b);
+  if (!used.length) throw new Error(`${family}: 이 글꼴을 쓰는 글자를 찾지 못했다`);
+  const source = await readFile(new URL(`resources/fonts/${name}-source.woff2`, root));
+  const subset = await subsetFont(source, String.fromCodePoint(...used), { targetFormat: 'woff2', preserveNameIds: [0, 13, 14] });
+  await writeFile(new URL(`${name}.woff2`, output), subset);
+  css += `
+@font-face {
+  font-family: '${family}';
+  font-style: normal;
+  font-weight: ${weight};
+  font-display: swap;
+  src: url('./${name}.woff2') format('woff2');
+  unicode-range: ${used.map(point => `U+${point.toString(16)}`).join(',')};
+}
+`;
+  console.log(`${name}: ${used.length} characters, ${(subset.length / 1024).toFixed(1)} KiB`);
+}
 await writeFile(new URL('fonts.css', output), css);
 await mkdir(new URL('public/fonts/', root), { recursive: true });
 await copyFile(new URL('resources/fonts/Nanum-OFL.txt', root), new URL('public/fonts/Nanum-OFL.txt', root));
+await copyFile(new URL('resources/fonts/Cafe24Ssurround-OFL.txt', root), new URL('public/fonts/Cafe24Ssurround-OFL.txt', root));
+await copyFile(new URL('resources/fonts/NanumPenScript-OFL.txt', root), new URL('public/fonts/NanumPenScript-OFL.txt', root));

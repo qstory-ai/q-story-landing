@@ -176,7 +176,8 @@ test('첫 화면은 광고 두 장(AD-01·AD-02)과 시안 세 장을 점으로 
   // AD-01 '가입하기'와 AD-02 사전 신청 모두 웹앱 회원가입으로 간다. 사전 신청 화면(CAMP-01)은 신청을 연 뒤 붙인다.
   assert.match(html, /href="https:\/\/demo\.qstory\.ai\.kr\/signup"[^>]*data-cta-location="hero-ad-signup"/);
   assert.match(html, /href="https:\/\/demo\.qstory\.ai\.kr\/winter" data-app-winter="" data-cta-location="hero-ad-camp"/);
-  assert.match(main, /HERO_BG = \['#ffffff', '#bfe4ff', '#7550d3', '#ff6685', '#7bd9a6'\]/);
+  // 겨울 배너 수정안(3443:12239)은 흰 바탕이다.
+  assert.match(main, /HERO_BG = \['#ffffff', '#ffffff', '#7550d3', '#ff6685', '#7bd9a6'\]/);
   assert.match(html, /data-carousel/);
   assert.match(main, /setTimeout/);
   // 모바일에서는 데스크톱 무대(.hero-art)가 숨겨져 있어서, 거기에 자동 넘김을 걸면 넘어가지 않는다(QA 12-02).
@@ -434,7 +435,7 @@ test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절�
   ctas.forEach((el) => assert.equal(el.hidden, true));
   soons.forEach((el) => assert.equal(el.hidden, true));
   closeds.forEach((el) => assert.equal(el.hidden, false));
-  whens.forEach((el) => assert.match(el.textContent, /^1월 4일부터\s+·\s+정식 판매$/));
+  whens.forEach((el) => assert.equal(el.textContent, '1월 4일부터 정식 판매'));
   // 마감 뒤 가격 박스는 두 상품의 정가(기본형 24,900원, 프리미엄 59,900원)만 보인다.
   const priceOpens = doc.querySelectorAll('[data-prereg-price-open]');
   const priceCloseds = doc.querySelectorAll('[data-prereg-price-closed]');
@@ -451,18 +452,18 @@ test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절�
   priceCloseds.forEach((el) => assert.equal(el.hidden, true));
   closeds.forEach((el) => assert.equal(el.hidden, true));
   ctas.forEach((el) => assert.equal(el.hidden, false));
-  whens.forEach((el) => assert.match(el.textContent, /사전신청 무료\s+·\s+1\.4부터 구매$/, '다시 열면 원래 문구'));
-  // 가격은 12-27 확정가(기본형 24,900원→19,900원, 프리미엄 59,900원→49,900원)와 시안 3208:20526을 따른다.
+  whens.forEach((el) => assert.equal(el.textContent, '12.28 – 1.3 사전신청 무료', '다시 열면 원래 문구'));
+  // 가격은 12-27 확정가(기본형 24,900원→19,900원, 프리미엄 59,900원→49,900원)와 배너 수정안 3443:12239를 따른다.
+  // 할인 배지, 취소선 정가, 할인가 순서다. 취소선 정가는 화면 읽기에서 "정가"로 읽힌다.
   priceOpens.forEach((el) => {
     const t = el.textContent.replace(/\s+/g, ' ').trim();
-    assert.match(t, /기본형 ?24,900원 → 19,900원/);
-    assert.match(t, /프리미엄 ?59,900원 → 49,900원/);
+    assert.match(t, /기본형 ?5,000원 할인 ?정가 24,900원 ?19,900원/);
+    assert.match(t, /프리미엄 ?10,000원 할인 ?정가 59,900원 ?49,900원/);
   });
   assert.equal((doc.body.innerHTML.match(/24,900원/g) ?? []).length, 4, '기본형 정가(신청 중·마감 뒤, 데스크톱·모바일)');
   assert.equal((doc.body.innerHTML.match(/59,900원/g) ?? []).length, 4, '프리미엄 정가(신청 중·마감 뒤, 데스크톱·모바일)');
   assert.doesNotMatch(doc.body.innerHTML, /1[46],900원/);
-  assert.doesNotMatch(doc.body.innerHTML, /5~7세/, '나이 칩은 4~9세');
-  assert.equal((doc.body.innerHTML.match(/모험대 1기 · 4~9세/g) ?? []).length, 2);
+  assert.doesNotMatch(doc.body.innerHTML, /5~7세/, '예전 나이 칩');
 });
 
 test('QA가 ?app=admin·qa·dev로 열면 앱 링크가 그 주소로 가고 운영 통계는 보내지 않는다', async () => {

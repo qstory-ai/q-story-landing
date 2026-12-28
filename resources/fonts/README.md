@@ -25,6 +25,24 @@ The license is served at `/fonts/Nanum-OFL.txt`. Naver's current copyright notic
 is from https://help.naver.com/service/30016/contents/18088?lang=ko&osType=PC;
 the Nanum Gothic notice and OFL text are from Google Fonts' `ofl/nanumgothic/OFL.txt`.
 
+## Winter banner (Figma 3443:12239, 2026-12-28)
+
+The second hero slide uses two more OFL fonts. Like the files above, only their
+name records were changed with fontTools: Cafe24 Ssurround Bold became
+**QStory Title** and Nanum Pen Script became **QStory Pen**. Glyphs and metrics
+are unchanged. The app's winter detail page uses the same pair
+(FE `docs/adr/2026-12-28-겨울-상세-글꼴.md`). Figma's Ownglyph handwriting fonts
+are replaced by QStory Pen and Gmarket Sans by QStory Round for the same reason.
+
+| Vendored source | Upstream | Original SHA-256 |
+| --- | --- | --- |
+| `title-bold-source.woff2` | https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff | `a23ffb04c098fba24e3e96186a9d5e4c3b9ba9b34ab0b3b91bddd9d313c6d39b` |
+| `pen-regular-source.woff2` | https://raw.githubusercontent.com/google/fonts/main/ofl/nanumpenscript/NanumPenScript-Regular.ttf | `6f0d1ab29c7894010dc88831fb7a0a51edb79136e450344183de5b1a8b52bd43` |
+
+Licenses are `Cafe24Ssurround-OFL.txt` and `NanumPenScript-OFL.txt`, served
+from `/fonts/`. `npm run fonts:build` subsets these two only to the characters
+of elements whose CSS rules name the family, so they stay a few KiB.
+
 ## Earlier Pretendard design (unused sources retained)
 
 The source is Pretendard Variable 1.3.9, distributed under the SIL Open Font License in `OFL.txt`.

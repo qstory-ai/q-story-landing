@@ -88,6 +88,12 @@ const FONT = {
   'Noto_Sans_KR:DemiLight': ["'QStory Round','NanumSquareRound'", 700],
   'Noto_Sans_KR:Regular': ["'QStory Round','NanumSquareRound'", 700],
   'Pretendard:Bold': ["'QStory Round','NanumSquareRound'", 800],
+  // 겨울 배너 수정안(3443:12239). 큰 제목은 카페24 써라운드, 손글씨는 나눔손글씨 펜을 이름만 바꿔 싣는다(resources/fonts/README.md).
+  // 손글씨 자리(PDH, 류뚱체)와 주문서 제목(G마켓 산스)은 앱 상세 페이지와 같은 이유로 대신한다.
+  'Cafe24_Ssurround:Bold': ["'QStory Title','QStory Round','NanumSquareRound'", 700],
+  'Ownglyph_PDH:Regular': ["'QStory Pen','QStory Round','NanumSquareRound'", 400],
+  'Ownglyph_ryurue:Regular': ["'QStory Pen','QStory Round','NanumSquareRound'", 400],
+  'Gmarket_Sans_TTF:Bold': ["'QStory Round','NanumSquareRound'", 800],
 };
 
 // 디자인시스템(Figma 140:33 > Qstory > Typography 176:1439) 글씨 규격. 시안 크기를 가까운 단계로 옮긴다.
@@ -190,7 +196,8 @@ function convert(classList) {
           else set('color', v);
           break;
         case 'font': {
-          const name = v.replace(/^'|'$/g, '');
+          // 밑줄은 위에서 공백으로 바뀌므로 표의 이름(밑줄)으로 되돌려 찾는다.
+          const name = v.replace(/^'|'$/g, '').replace(/ /g, '_');
           if (FONT[name]) {
             set('font-family', FONT[name][0]);
             set('font-weight', FONT[name][1]);
@@ -294,6 +301,10 @@ function convert(classList) {
         case 'mask-size':
           set('mask-size', v);
           break;
+        // 겨울 배너 수정안 큰 제목의 그림자.
+        case 'text-shadow':
+          set('text-shadow', v);
+          break;
         default:
           if (process.env.LIST_UNKNOWN) { (globalThis.unk ??= new Set()).add(raw); break; }
           throw new Error(`unknown arbitrary class ${raw}`);
@@ -306,6 +317,31 @@ function convert(classList) {
         break;
       case 'decoration-solid':
         set('text-decoration-style', 'solid');
+        break;
+      // 겨울 배너 수정안(3443:12239)에서 새로 나온 클래스.
+      case 'line-through':
+        set('text-decoration-line', 'line-through');
+        break;
+      case 'border-dashed':
+        set('border-style', 'dashed');
+        break;
+      case 'leading-none':
+        set('line-height', '1');
+        break;
+      case 'opacity-18':
+        set('opacity', '0.18');
+        break;
+      case 'rotate-5':
+        set('rotate', '5deg');
+        break;
+      case 'rotate-10':
+        set('rotate', '10deg');
+        break;
+      case '-rotate-4':
+        set('rotate', '-4deg');
+        break;
+      case '-rotate-14':
+        set('rotate', '-14deg');
         break;
       case 'underline':
         set('text-decoration-line', 'underline');
