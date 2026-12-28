@@ -582,8 +582,6 @@ function convert(classList) {
         set('border-color', '#fff');
         break;
       default:
-        // rotate-7, -rotate-55 처럼 각도만 다른 회전 클래스는 한 번에 받는다.
-        if (/^-?rotate-\d+$/.test(raw)) { set('rotate', `${raw.startsWith('-') ? '-' : ''}${raw.match(/\d+/)[0]}deg`); break; }
         if (process.env.LIST_UNKNOWN) { (globalThis.unk ??= new Set()).add(raw); break; }
         throw new Error(`unknown class ${raw}`);
     }
