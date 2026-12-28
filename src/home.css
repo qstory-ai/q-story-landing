@@ -321,7 +321,8 @@ body {
   translate: -50% 0;
 }
 
-#top[data-hero-slide='0'] .hero-dots {
+#top[data-hero-slide='0'] .hero-dots,
+#top[data-hero-slide='3'] .hero-dots {
   top: 993px;
 }
 
@@ -367,6 +368,36 @@ body {
 
 #top[data-hero-slide='1'] .hero-dot[aria-current='true']::before {
   background: #5b45f5;
+}
+
+/* AD-01 수정안(3494:7212)의 진행 점 색 */
+#top[data-hero-slide='0'] .hero-dot::before {
+  background: #b9a8ff;
+}
+
+#top[data-hero-slide='0'] .hero-dot[aria-current='true']::before {
+  background: #ffe13a;
+}
+
+/* LP-02 수정안(3494:7763)은 바탕이 연분홍이라 점도 분홍으로 바꾼다. */
+#top[data-hero-slide='3'] .hero-dot::before {
+  background: #f3a9c2;
+}
+
+#top[data-hero-slide='3'] .hero-dot[aria-current='true']::before {
+  background: #e0457f;
+}
+
+#top[data-hero-slide='3'] .auto-toggle--hero {
+  background: rgba(224, 69, 127, 0.16);
+}
+
+#top[data-hero-slide='3'] .auto-toggle--hero .auto-toggle-icon {
+  border-color: #e0457f;
+}
+
+#top[data-hero-slide='3'] .auto-toggle--hero[aria-pressed='true'] .auto-toggle-icon {
+  border-color: transparent transparent transparent #e0457f;
 }
 
 /* 밝은 바탕에서는 흰 반투명 정지 버튼이 안 보이니 보라 반투명으로 바꾼다. */
@@ -688,19 +719,19 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   /* 알약 버튼: 올리면 2px 떠오르고, 누르면 살짝 눌린다. */
-  :is(.n-1656-1757, .n-1656-638, .n-1656-640, .n-1656-721, .n-1656-782, .n-1656-1291, .n-1656-1358, .n-1656-1385, .n-1656-1818, .n-1656-1820, .n-1656-1822, .menu-start, .m-btn) {
+  :is(.n-1656-1757, .n-1656-638, .n-1656-640, .n-3494-7546, .n-3494-7839, .n-1656-782, .n-1656-1291, .n-1656-1358, .n-1656-1385, .n-1656-1818, .n-1656-1820, .n-1656-1822, .menu-start, .m-btn) {
     transition:
       transform 0.2s ease,
       box-shadow 0.2s ease;
   }
 
   @media (hover: hover) {
-    :is(.n-1656-1757, .n-1656-638, .n-1656-640, .n-1656-721, .n-1656-782, .n-1656-1291, .n-1656-1358, .n-1656-1385, .n-1656-1818, .n-1656-1820, .n-1656-1822, .menu-start, .m-btn):hover {
+    :is(.n-1656-1757, .n-1656-638, .n-1656-640, .n-3494-7546, .n-3494-7839, .n-1656-782, .n-1656-1291, .n-1656-1358, .n-1656-1385, .n-1656-1818, .n-1656-1820, .n-1656-1822, .menu-start, .m-btn):hover {
       transform: translateY(-2px);
     }
   }
 
-  :is(.n-1656-1757, .n-1656-638, .n-1656-640, .n-1656-721, .n-1656-782, .n-1656-1291, .n-1656-1358, .n-1656-1385, .n-1656-1818, .n-1656-1820, .n-1656-1822, .menu-start, .m-btn):active {
+  :is(.n-1656-1757, .n-1656-638, .n-1656-640, .n-3494-7546, .n-3494-7839, .n-1656-782, .n-1656-1291, .n-1656-1358, .n-1656-1385, .n-1656-1818, .n-1656-1820, .n-1656-1822, .menu-start, .m-btn):active {
     transform: translateY(0) scale(0.98);
   }
 
