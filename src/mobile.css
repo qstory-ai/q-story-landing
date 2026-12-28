@@ -1177,6 +1177,11 @@
 .m-title--hero { margin-top: 11px !important; color: #fff; font-size: 27px; line-height: 40px; letter-spacing: -.27px; }
 .m-hero-slide[data-m-slide] .m-title { color: #fff; }
 .m-hero-slide[data-m-slide] .m-sub { margin-top: 16px; color: #f3f0f7; font-weight: 400; }
+/* 4번째 장은 바탕이 연분홍(#fff5f8)이 돼서 글자를 데스크톱 LP-02 수정안처럼 진하게 둔다. */
+.m-hero-slide[data-m-slide='3'] .m-title { color: #2a2350; }
+.m-hero-slide[data-m-slide='3'] .m-sub { color: #4a4458; }
+/* 두두 그림은 예전 진분홍 바탕이 네모로 들어 있어 원형 테 바깥을 잘라 낸다. */
+.m-hero-dudu { clip-path: circle(49%); }
 .m-hero .m-btns { position: relative; z-index: 1; margin-top: 24px; gap: 8px; }
 .m-hero .m-btn { width: auto; margin: 0; font-size: 15px; line-height: 22px; }
 .m-hero-slide > picture { width: calc(100% + 40px); margin: 8px -20px 0; }
@@ -1439,6 +1444,13 @@
 #top[data-hero-slide='1'] .auto-toggle--m-hero .auto-toggle-icon { border-color: #7550d3; }
 #top[data-hero-slide='0'] .auto-toggle--m-hero[aria-pressed='true'] .auto-toggle-icon,
 #top[data-hero-slide='1'] .auto-toggle--m-hero[aria-pressed='true'] .auto-toggle-icon { border-color: transparent transparent transparent #7550d3; }
+/* 4번째 장은 데스크톱 LP-02 수정안(3494:7763)을 따라 바탕이 연분홍(#fff5f8)이 됐다. 흰 점이 안 보여 분홍으로 바꾼다. */
+#top[data-hero-slide='3'] .m-hero-dot::before { background: #f3a9c2; }
+#top[data-hero-slide='3'] .m-hero-dot[aria-current='true']::before { background: #e0457f; }
+#top[data-hero-slide='3'] .m-hero-dot:focus-visible { outline-color: #e0457f; }
+#top[data-hero-slide='3'] .auto-toggle--m-hero { background: rgba(224, 69, 127, 0.16); }
+#top[data-hero-slide='3'] .auto-toggle--m-hero .auto-toggle-icon { border-color: #e0457f; }
+#top[data-hero-slide='3'] .auto-toggle--m-hero[aria-pressed='true'] .auto-toggle-icon { border-color: transparent transparent transparent #e0457f; }
 
 /* 겨울 배너 사전 신청 열기 전 안내 버튼. 링크가 아니라 누를 수 없다 */
 .m-btn.m-prereg-soon {

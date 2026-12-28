@@ -113,7 +113,7 @@ const carousel = document.querySelector('[data-carousel]');
 if (carousel) {
   const groups = [[...carousel.querySelectorAll('[data-slide]')], [...carousel.querySelectorAll('[data-m-slide]')]];
   const dots = [...carousel.querySelectorAll('[data-dot]')];
-  const HERO_BG = ['#ffffff', '#ffffff', '#7550d3', '#ff6685', '#7bd9a6']; // AD-01·겨울 배너(3443:12239)·LP-01~03 바탕색
+  const HERO_BG = ['#fffdf5', '#ffffff', '#7550d3', '#fff5f8', '#7bd9a6']; // AD-01 수정안(3494:7212)·겨울 배너(3443:12239)·LP-01·LP-02 수정안(3494:7763)·LP-03 바탕색
   const count = groups[0].length || groups[1].length;
   // 겨울 사전신청 장(1번, 수정안 3443:12239)은 늘 보인다. 열리기 전에는 버튼만 "12/28일부터 사전 신청 가능"으로 바뀐다(시안 2941:3418).
   // 한국 시간 12월 28일 0시가 지나면 저절로 신청 버튼이 열린다(winter-prereg.js).
