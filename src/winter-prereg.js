@@ -1,8 +1,8 @@
-// 겨울방학 그림책 모험대 사전신청이 열리는 시각(한국 시간 2026-12-28 0시). 겨울 배너 장(3443:12239)에 적힌 "12.28 – 1.3"과 같다.
+// 겨울방학 그림책 모험대 사전신청이 열리는 시각(한국 시간 2026-12-28 0시). 겨울 배너 장(3443:12239)에 적힌 "12.28 – 1.11"과 같다.
 // 이 시각이 지나면 배포 없이 방문자 브라우저에서 저절로 신청 버튼이 열린다. 날짜가 바뀌면 이 값만 고친다.
 export const WINTER_PREREG_OPENS_AT = Date.parse('2026-12-28T00:00:00+09:00');
-// 사전신청이 마감되는 시각(한국 시간 2027-01-04 0시). 앱 신청 API의 closesAt과 같다. 이때부터 신청 버튼 대신 마감 안내를 보인다.
-export const WINTER_PREREG_CLOSES_AT = Date.parse('2027-01-04T00:00:00+09:00');
+// 사전신청이 마감되는 시각(한국 시간 2027-01-12 0시). 12/28에 1/3에서 1/11까지로 늘렸다. 앱 신청 API의 closesAt과 같아야 한다. 이때부터 신청 버튼 대신 마감 안내를 보인다.
+export const WINTER_PREREG_CLOSES_AT = Date.parse('2027-01-12T00:00:00+09:00');
 
 /**
  * 지금 사전신청이 어느 단계인지. soon(열리기 전) · open(신청 중) · closed(마감).
@@ -24,7 +24,7 @@ export function isWinterPreregOpen(now = Date.now(), search = typeof location ==
 /**
  * 단계에 맞는 버튼 하나만 보인다. 열리기 전에는 "12/28일부터 사전 신청 가능"(시안 2941:3431),
  * 신청 중에는 신청 버튼, 마감 뒤에는 정식 구매 버튼.
- * 마감 뒤에는 가격 박스 위 "얼리버드 사전 신청" 줄도 data-prereg-when-closed에 적힌 "1월 4일부터 · 정식 판매"로 바꾼다.
+ * 마감 뒤에는 가격 박스 위 "얼리버드 사전 신청" 줄도 data-prereg-when-closed에 적힌 "사전 신청 마감"으로 바꾼다.
  * 예전 호출처럼 true/false를 넘기면 open/soon으로 읽는다.
  */
 export function applyWinterPreregState(root = document, phase = winterPreregPhase()) {
