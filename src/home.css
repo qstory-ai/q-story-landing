@@ -747,22 +747,22 @@ a.research-link:is(:hover, :focus-visible) {
 }
 
 
-/* ---- 사전 신청 띠 배너: 머리글 맨 위 황금색 줄(노션 사전신청 준비 "띠처럼 생긴 배너"). ---- */
+/* ---- 사전 신청 띠 배너: 머리글 맨 위 보라색 줄(시안 3518:12371, 1920 기준 높이 56). ---- */
 :root {
-  --winter-strip-h: 44px;
+  --winter-strip-h: 56px;
 }
 
 .winter-strip {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 26px;
   height: var(--winter-strip-h);
-  padding: 0 16px;
-  background: linear-gradient(90deg, #f6c648, #ffd96a 50%, #f6c648);
-  color: #3b2a00;
-  font-size: 16px;
-  font-weight: 700;
+  padding: 0 72px;
+  background: #8b3fe8;
+  box-shadow: 0 -6px 24px rgba(42, 35, 80, 0.22);
+  color: #fff;
+  font-family: 'NanumSquareRound', 'QStory Round', sans-serif;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -770,49 +770,113 @@ a.research-link:is(:hover, :focus-visible) {
   pointer-events: auto;
 }
 
-.winter-strip[hidden] {
+.winter-strip[hidden],
+.winter-strip-close[hidden] {
   display: none;
 }
 
-.winter-strip-chip {
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: #3b2a00;
-  color: #ffd96a;
-  font-size: 13px;
+.winter-strip-head {
+  font-size: 21px;
+  font-weight: 800;
 }
 
-.winter-strip-sub {
-  font-weight: 600;
+.winter-strip-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.winter-strip-plan {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.winter-strip-was {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.winter-strip-now {
+  font-size: 23px;
+  font-weight: 800;
+  color: #ffe27a;
 }
 
 .winter-strip-go {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  padding: 6px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.24);
+  font-size: 18px;
+  font-weight: 800;
+  transition: background-color 0.15s ease;
 }
 
 .winter-strip:hover .winter-strip-go,
 .winter-strip:focus-visible .winter-strip-go {
-  color: #000;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.winter-strip-close {
+  position: absolute;
+  top: calc((var(--winter-strip-h) - 40px) / 2);
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.winter-strip-close:hover,
+.winter-strip-close:focus-visible {
+  background: rgba(255, 255, 255, 0.36);
 }
 
 body.has-winter-strip {
   padding-top: var(--winter-strip-h);
 }
 
+/* 1100px 아래에서는 글자를 줄여 한 줄을 지킨다. */
+@media (max-width: 1099px) {
+  .winter-strip {
+    gap: 16px;
+    padding: 0 64px;
+  }
+
+  .winter-strip-head { font-size: 17px; }
+  .winter-strip-plan { font-size: 15px; }
+  .winter-strip-was { font-size: 14px; }
+  .winter-strip-now { font-size: 18px; }
+  .winter-strip-go { font-size: 15px; padding: 5px 12px; }
+}
+
+/* 모바일은 가격을 빼고 문구와 신청하기만 남긴다. */
 @media (max-width: 767px) {
   :root {
-    --winter-strip-h: 40px;
+    --winter-strip-h: 48px;
   }
 
   .winter-strip {
-    gap: 8px;
-    font-size: 13px;
+    gap: 10px;
+    padding: 0 56px 0 16px;
   }
 
-  .winter-strip-chip,
-  .winter-strip-sub {
-    display: none;
+  .winter-strip-head { font-size: 15px; }
+  .winter-strip-price { display: none; }
+  .winter-strip-go { font-size: 14px; padding: 5px 10px; border-radius: 8px; }
+
+  .winter-strip-close {
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    top: calc((var(--winter-strip-h) - 36px) / 2);
   }
 }
 

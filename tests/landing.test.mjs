@@ -409,6 +409,12 @@ test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절�
   assert.ok(strip, '머리글 맨 위 띠 배너');
   assert.equal(strip.dataset.ctaLocation, 'strip-banner');
   assert.match(strip.textContent, /1월 3일까지/);
+  // 보라색 띠(시안 3518:12371): 두 상품의 정가와 할인가, 그리고 닫기 버튼. 닫으면 이 탭에서는 다시 안 뜬다.
+  assert.match(strip.textContent, /기본형\s*정가 24,900원\s*할인가 19,900원/);
+  assert.match(strip.textContent, /프리미엄\s*정가 59,900원\s*할인가 49,900원/);
+  const stripClose = doc.querySelector('.site-header > .winter-strip-close[data-winter-strip-close]');
+  assert.ok(stripClose?.hidden, '닫기 버튼은 띠가 보일 때만 main.js가 꺼낸다');
+  assert.match(main, /sessionStorage\.setItem\(closeKey, '1'\)/);
   assert.match(main, /applyWinterPreregState\(header\)/);
   assert.match(main, /has-winter-strip/);
   assert.equal(soons.length, 2);
@@ -460,8 +466,8 @@ test('겨울 사전신청 버튼은 한국 시간 12월 28일 0시부터 저절�
     assert.match(t, /기본형 ?5,000원 할인 ?정가 24,900원 ?19,900원/);
     assert.match(t, /프리미엄 ?10,000원 할인 ?정가 59,900원 ?49,900원/);
   });
-  assert.equal((doc.body.innerHTML.match(/24,900원/g) ?? []).length, 4, '기본형 정가(신청 중·마감 뒤, 데스크톱·모바일)');
-  assert.equal((doc.body.innerHTML.match(/59,900원/g) ?? []).length, 4, '프리미엄 정가(신청 중·마감 뒤, 데스크톱·모바일)');
+  assert.equal((doc.body.innerHTML.match(/24,900원/g) ?? []).length, 5, '띠 배너, 기본형 정가(신청 중·마감 뒤, 데스크톱·모바일)');
+  assert.equal((doc.body.innerHTML.match(/59,900원/g) ?? []).length, 5, '띠 배너, 프리미엄 정가(신청 중·마감 뒤, 데스크톱·모바일)');
   assert.doesNotMatch(doc.body.innerHTML, /1[46],900원/);
   assert.doesNotMatch(doc.body.innerHTML, /5~7세/, '예전 나이 칩');
 });

@@ -9,11 +9,26 @@ wireCtas();
 wireMenu();
 wireMotion();
 
-// 머리글 위 황금색 띠 배너. 사전 신청 중일 때만 보이고, 보일 때는 본문을 띠 높이만큼 내린다(styles: home.css .has-winter-strip).
+// 머리글 위 보라색 띠 배너. 사전 신청 중일 때만 보이고, 보일 때는 본문을 띠 높이만큼 내린다(styles: home.css .has-winter-strip).
+// 닫기 버튼을 누르면 이 탭(sessionStorage)에서는 다시 띄우지 않는다.
 const header = document.querySelector('[data-header]');
-if (header?.querySelector('.winter-strip')) {
+const strip = header?.querySelector('.winter-strip');
+if (strip) {
+  const closeKey = 'qstory-winter-strip-closed';
+  const closeButton = header.querySelector('[data-winter-strip-close]');
+  const readClosed = () => { try { return sessionStorage.getItem(closeKey) === '1'; } catch { return false; } };
   applyWinterPreregState(header);
-  document.body.classList.toggle('has-winter-strip', !header.querySelector('.winter-strip').hidden);
+  if (readClosed()) strip.hidden = true;
+  const syncStrip = () => {
+    if (closeButton) closeButton.hidden = strip.hidden;
+    document.body.classList.toggle('has-winter-strip', !strip.hidden);
+  };
+  syncStrip();
+  closeButton?.addEventListener('click', () => {
+    strip.hidden = true;
+    try { sessionStorage.setItem(closeKey, '1'); } catch { /* 저장 못 해도 지금 화면에서는 닫는다 */ }
+    syncStrip();
+  });
 }
 
 trackLandingEvent('landing_view', {
