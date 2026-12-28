@@ -61,6 +61,9 @@
 }
 
 html {
+  /* iOS 사파리가 작은 글자를 멋대로 키우지 않게 한다. 시안을 zoom으로 줄이면 글자만 커져 줄이 겹친다. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overflow-x: clip;
   scroll-padding-top: var(--nav-h);
 }
