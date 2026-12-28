@@ -857,6 +857,28 @@ body.has-winter-strip {
   .winter-strip-go { font-size: 15px; padding: 5px 12px; }
 }
 
+/* 아이패드 세로(768~899px)는 닫기 버튼과 겹치지 않게 한 단계 더 줄인다. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .winter-strip {
+    gap: 10px;
+    padding: 0 60px 0 16px;
+  }
+
+  .winter-strip-head { font-size: 14px; }
+  .winter-strip-price { gap: 6px; }
+  .winter-strip-plan { font-size: 13px; }
+  .winter-strip-was { font-size: 12px; }
+  .winter-strip-now { font-size: 15px; }
+  .winter-strip-go { font-size: 13px; padding: 5px 10px; border-radius: 8px; }
+
+  .winter-strip-close {
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    top: calc((var(--winter-strip-h) - 36px) / 2);
+  }
+}
+
 /* 모바일은 가격을 빼고 문구와 신청하기만 남긴다. */
 @media (max-width: 767px) {
   :root {
