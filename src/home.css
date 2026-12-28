@@ -736,3 +736,84 @@ a.research-link:is(:hover, :focus-visible) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+
+/* ---- 사전 신청 띠 배너: 머리글 맨 위 황금색 줄(노션 사전신청 준비 "띠처럼 생긴 배너"). ---- */
+:root {
+  --winter-strip-h: 44px;
+}
+
+.winter-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: var(--winter-strip-h);
+  padding: 0 16px;
+  background: linear-gradient(90deg, #f6c648, #ffd96a 50%, #f6c648);
+  color: #3b2a00;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.winter-strip[hidden] {
+  display: none;
+}
+
+.winter-strip-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #3b2a00;
+  color: #ffd96a;
+  font-size: 13px;
+}
+
+.winter-strip-sub {
+  font-weight: 600;
+}
+
+.winter-strip-go {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.winter-strip:hover .winter-strip-go,
+.winter-strip:focus-visible .winter-strip-go {
+  color: #000;
+}
+
+body.has-winter-strip {
+  padding-top: var(--winter-strip-h);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --winter-strip-h: 40px;
+  }
+
+  .winter-strip {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .winter-strip-chip,
+  .winter-strip-sub {
+    display: none;
+  }
+}
+
+/* 띠가 있으면 메뉴로 섹션에 갈 때 띠 높이만큼 더 띄운다. */
+body.has-winter-strip .sec {
+  scroll-margin-top: calc(84px * var(--z) + var(--winter-strip-h));
+}
+
+@media (max-width: 767px) {
+  body.has-winter-strip .sec {
+    scroll-margin-top: calc(var(--m-bar) + var(--winter-strip-h));
+  }
+}
