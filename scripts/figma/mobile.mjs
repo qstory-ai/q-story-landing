@@ -47,7 +47,7 @@ export function mobileHeader(logoSrc) {
 export function mobileSections() {
   const s = {};
 
-  // 앞 두 장은 데스크톱 AD-01·AD-02(2874:1217·2874:1503)를 옮긴 것이다. 390px 광고 시안이 없어서 같은 문구를 모바일 부품(칩·제목·카드·버튼)으로 세로로 쌓았다.
+  // 앞 두 장은 데스크톱 AD-01(2874:1217)과 겨울 배너 수정안(3443:12239)을 옮긴 것이다. 390px 광고 시안이 없어서 같은 문구를 모바일 부품(칩·제목·카드·버튼)으로 세로로 쌓았다.
   s.top = `<div class="m m-hero" data-m-hero="">
         <div class="m-hero-track">
         <div class="m-hero-slide m-hero-slide--ad1 is-on" data-m-slide="0" role="group" aria-roledescription="슬라이드" aria-label="1 / 5: 지금 가입하면 동화 두 편이 무료!">
@@ -64,25 +64,27 @@ export function mobileSections() {
         <p class="m-ad-note">결제 정보 없이 무료로 가입할 수 있어요.</p>
         </div>
         <div class="m-hero-slide m-hero-slide--ad2" data-m-slide="1" role="group" aria-roledescription="슬라이드" aria-label="2 / 5: 겨울방학 그림책 모험대 1기" aria-hidden="true" inert="">
-        <p class="m-chip m-chip--camp">겨울방학 그림책 모험대 1기 · 4~9세</p>
-        <h2 class="m-title m-title--hero">방학 내내<br>“오늘은 또 뭐 해 주지?”</h2>
-        <p class="m-sub">책 고르기부터 독후놀이까지 준비했어요.</p>
-        <div class="m-ad-week">
-          <p class="m-ad-week-title">그림책 모험대의 한 주</p>
-          <ul>
-            <li><b>월</b><span>새 그림책을 펼쳐요.</span></li>
-            <li><b>수</b><span>아이의 질문에 그림책 주인공이 대답해요.</span></li>
-            <li><b>금</b><span>“나라면 이렇게 할래!” 아이가 직접 방법을 찾아요.</span></li>
-          </ul>
-          <div class="m-ad-price">
-            <p class="m-ad-price-when">12월 28일~1월 3일 · 얼리버드 사전 신청</p>
-            <p class="m-ad-price-row"><span class="m-ad-price-old">일반 구매가 <s>24,900원</s></span><span class="m-ad-price-new">사전 신청자 구매가 <strong>19,900원</strong></span></p>
-          </div>
-        </div>
+        <p class="m-chip m-chip--camp" data-prereg-when-closed="1월 4일부터 정식 판매">12.28 – 1.3 사전신청 무료</p>
+        <h2 class="m-title m-title--hero m-ad2-title">방학 동안<br><em>“오늘은 또<br>뭐 해 주지?”</em></h2>
+        <p class="m-sub">책 고르기부터 독후놀이까지<br>겨울방학 그림책 모험대가 준비했어요.</p>
         <div class="m-btns">
-          <a class="m-btn m-btn--purple" data-prereg-cta="" href="https://demo.qstory.ai.kr/winter" data-app-winter="" data-cta-location="hero-ad-camp-mobile" data-entry-from="landing">결제 없이 사전 신청하기 →</a>
-          <p class="m-btn m-btn--purple m-prereg-soon" data-prereg-soon="" hidden="">12/28일부터 사전 신청 가능</p>
+          <a class="m-btn m-ad2-cta" data-prereg-cta="" href="https://demo.qstory.ai.kr/winter" data-app-winter="" data-cta-location="hero-ad-camp-mobile" data-entry-from="landing">사전신청 혜택 보기 →</a>
+          <p class="m-btn m-ad2-cta m-prereg-soon" data-prereg-soon="" hidden="">12/28일부터 사전 신청 가능</p>
+          <a class="m-btn m-ad2-cta" data-prereg-closed="" hidden="" href="https://demo.qstory.ai.kr/winter" data-app-winter="" data-cta-location="hero-ad-camp-buy-mobile" data-entry-from="landing">그림책 모험대 구매하기 →</a>
         </div>
+        <div class="m-ad2-price" data-prereg-price-open="">
+          <div class="m-ad2-tier"><p class="m-ad2-tier-head"><span>기본형</span><span class="m-ad2-badge">5,000원 할인</span></p><p class="m-ad2-old"><span class="sr-only">정가 </span>24,900원</p><p class="m-ad2-new">19,900원</p></div>
+          <div class="m-ad2-tier m-ad2-tier--premium"><p class="m-ad2-tier-head"><span>프리미엄</span><span class="m-ad2-badge">10,000원 할인</span></p><p class="m-ad2-old"><span class="sr-only">정가 </span>59,900원</p><p class="m-ad2-new">49,900원</p></div>
+        </div>
+        <div class="m-ad2-price" data-prereg-price-closed="" hidden="">
+          <div class="m-ad2-tier"><p class="m-ad2-tier-head"><span>기본형</span></p><p class="m-ad2-new">24,900원</p></div>
+          <div class="m-ad2-tier m-ad2-tier--premium"><p class="m-ad2-tier-head"><span>프리미엄</span></p><p class="m-ad2-new">59,900원</p></div>
+        </div>
+        <ul class="m-ad2-days">
+          <li class="m-ad2-day m-ad2-day--mon"><span class="m-ad2-day-chip">월요일</span><span class="m-ad2-day-title">새 그림책을 펼쳐요</span></li>
+          <li class="m-ad2-day m-ad2-day--wed"><span class="m-ad2-day-chip">수요일</span><span class="m-ad2-day-title">아이의 질문에 주인공이 대답해요</span></li>
+          <li class="m-ad2-day m-ad2-day--fri"><span class="m-ad2-day-chip">금요일</span><span class="m-ad2-day-title">“나라면 이렇게 할래!” 직접 방법을 찾아요</span></li>
+        </ul>
         </div>
         <div class="m-hero-slide" data-m-slide="2" role="group" aria-roledescription="슬라이드" aria-label="3 / 5" aria-hidden="true" inert="">
         <p class="m-hero-lead">책은 읽어주고 싶은데, 오늘은 조금 쉬고 싶을 때</p>

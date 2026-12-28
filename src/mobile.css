@@ -1385,39 +1385,54 @@
   .m-together-card .m-card-body br { display: none; }
 }
 
-/* ---- 첫 화면 광고 두 장(AD-01 흰 바탕, AD-02 하늘색 #bfe4ff) ----
-   데스크톱 시안의 글자색을 따른다. 제목 #27222d, AD-01 강조와 버튼 보라, AD-02 안내문 #236089. */
-.m-hero-slide--ad1[data-m-slide] .m-title,
-.m-hero-slide--ad2[data-m-slide] .m-title { margin-top: 0 !important; color: #27222d; }
-.m-hero-slide--ad2[data-m-slide] .m-chip--camp + .m-title { margin-top: 11px !important; }
+/* ---- 첫 화면 광고 두 장(AD-01, 겨울 배너 수정안 3443:12239. 둘 다 흰 바탕) ----
+   데스크톱 시안의 글자색을 따른다. 제목 #27222d, AD-01 강조와 버튼 보라. */
+.m-hero-slide--ad1[data-m-slide] .m-title { margin-top: 0 !important; color: #27222d; }
 .m-hero-slide--ad1[data-m-slide] .m-sub { color: #5e5577; }
-.m-hero-slide--ad2[data-m-slide] .m-sub { color: #236089; }
-.m-hero-slide--ad1 .m-btn--purple,
-.m-hero-slide--ad2 .m-btn--purple { margin: 0; }
-.m-chip--camp { padding: 2px 15px 3px; color: #fff; background: #236089; }
+.m-hero-slide--ad1 .m-btn--purple { margin: 0; }
+/* 겨울 배너 수정안(3443:12239)을 세로로 옮긴 장. 색과 글꼴은 데스크톱 시안 값이다.
+   바탕의 연보라·하늘 원은 시안 배경 원 세 개(#d9d3ff, #c9c6ff, #9ccbff)를 흐린 원으로 대신한다. */
+.m-hero-slide--ad2 { position: relative; isolation: isolate; }
+.m-hero-slide--ad2::before { content: ''; position: absolute; z-index: -1; inset: -40px calc(-1 * var(--m-gutter)) -44px; background:
+  radial-gradient(circle at 100% 18%, #d6eaff 0 34%, transparent 34.5%),
+  radial-gradient(circle at 8% 62%, #e6e0ff 0 46%, transparent 46.5%),
+  radial-gradient(circle at 96% 92%, #cbe6ff 0 30%, transparent 30.5%), #fff; }
+.m-chip--camp { padding: 4px 14px; color: #fff; background: #5b45f5; font-weight: 800; }
+.m-hero-slide--ad2[data-m-slide] .m-ad2-title { margin-top: 14px !important; color: #5b45f5; font-family: 'QStory Title', 'QStory Round', 'NanumSquareRound'; font-weight: 700; font-size: 36px; line-height: 1.2; letter-spacing: -0.02em; text-shadow: 0 4px 8px #6a5ad84d; }
+.m-ad2-title em { color: #c445e8; }
+.m-hero-slide--ad2[data-m-slide] .m-sub { margin-top: 14px; color: #2a2350; font-weight: 800; }
+.m-hero-slide--ad2 .m-btns { margin-top: 20px; }
+.m-hero .m-btn.m-ad2-cta { padding: 13px 28px; border-radius: 999px; background: linear-gradient(#ffa23f, #ff7a1a); box-shadow: 0 4px 0 #d9560a; color: #fff !important; font-size: 18px; line-height: 24px; font-weight: 800; }
+.m-hero .m-btn.m-ad2-cta.m-prereg-soon { background: #94889f; box-shadow: none; }
+.m-ad2-price { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: 20px; padding: 16px 0; border-radius: 24px; background: #fff; box-shadow: 0 8px 14px #4a3f9a29; }
+.m-ad2-price[hidden] { display: none; }
+.m-ad2-tier { display: grid; gap: 1px; align-content: center; padding: 0 16px; min-width: 0; }
+.m-ad2-tier + .m-ad2-tier { border-left: 2px solid #e8e2ee; }
+.m-ad2-tier p { margin: 0; white-space: nowrap; }
+.m-ad2-tier-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: #2a2350; font-size: 16px; line-height: 22px; font-weight: 800; }
+.m-ad2-badge { padding: 1px 8px; border-radius: 999px; background: #ff7a1a; color: #fff; font-size: 12px; line-height: 18px; }
+.m-ad2-old { color: #8a85a0; font-size: 14px; line-height: 20px; font-weight: 800; text-decoration: line-through; }
+.m-ad2-new { color: #5b45f5; font-family: 'QStory Title', 'QStory Round', 'NanumSquareRound'; font-weight: 700; font-size: 29px; line-height: 1.15; letter-spacing: -0.02em; }
+.m-ad2-tier--premium .m-ad2-new { color: #c445e8; }
+.m-ad2-days { display: grid; gap: 8px; width: 100%; margin: 16px 0 20px; padding: 0; list-style: none; }
+.m-ad2-day { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 20px; background: #fff; box-shadow: 0 6px 14px #4a3f9a1f; }
+.m-ad2-day--wed { background: #ffd9e5; }
+.m-ad2-day--fri { background: #ffe9a6; }
+.m-ad2-day-chip { flex: none; padding: 3px 10px; border-radius: 999px; background: #5b45f5; color: #fff; font-size: 13px; line-height: 18px; font-weight: 800; }
+.m-ad2-day--wed .m-ad2-day-chip { background: #e0457f; }
+.m-ad2-day--fri .m-ad2-day-chip { background: #ff7a1a; }
+.m-ad2-day-title { color: #2a2350; font-family: 'QStory Title', 'QStory Round', 'NanumSquareRound'; font-weight: 700; font-size: 16px; line-height: 22px; word-break: keep-all; }
 .m-ad-benefits { display: grid; gap: 8px; width: 100%; margin: 20px 0 0; padding: 0; list-style: none; }
 .m-ad-benefits li { display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid #e8e2ee; border-radius: 16px; background: #faf8fc; color: #27222d; font-size: 15px; line-height: 22px; font-weight: 700; word-break: keep-all; }
 .m-ad-benefits .m-chip { flex: none; }
 .m-ad-note { margin-top: 12px; color: #766b80; font-size: 13px; line-height: 20px; font-weight: 700; }
-.m-ad-week { display: grid; gap: 12px; width: 100%; margin-top: 20px; padding: 20px; border-radius: 24px; background: #fff; color: #27222d; }
-.m-ad-week-title { font-size: 17px; line-height: 24px; font-weight: 800; }
-.m-ad-week ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.m-ad-week li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 22px; font-weight: 700; word-break: keep-all; }
-.m-ad-week li b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #2f7cb0; color: #fff; font-size: 12px; line-height: 1; }
-.m-ad-price { display: grid; gap: 4px; padding: 12px 15px; border-radius: 16px; background: #f1f9ff; }
-.m-ad-price-when { color: #4299d8; font-size: 13px; line-height: 20px; font-weight: 700; }
-.m-ad-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; line-height: 20px; font-weight: 700; color: #766b80; }
-.m-ad-price-old s { text-decoration-thickness: 2px; }
-.m-ad-price-new { color: #27222d; }
-.m-ad-price-new strong { color: #2f7cb0; font-size: 22px; line-height: 30px; font-weight: 800; }
-.m-ad-price-row[hidden] { display: none; }
-.m-ad-tier { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 8px; color: #27222d; font-size: 15px; line-height: 24px; }
-.m-ad-tier strong { color: #6340c0; font-size: 18px; line-height: 26px; font-weight: 800; white-space: nowrap; }
 /* 광고 장은 바탕이 밝아 점과 정지 버튼을 보라로 바꾼다. 색은 데스크톱 AD 시안의 진행 점(#7550d3, #d5c5f5)이다. */
 #top[data-hero-slide='0'] .m-hero-dot::before,
 #top[data-hero-slide='1'] .m-hero-dot::before { background: #d5c5f5; }
 #top[data-hero-slide='0'] .m-hero-dot[aria-current='true']::before,
 #top[data-hero-slide='1'] .m-hero-dot[aria-current='true']::before { background: #7550d3; }
+#top[data-hero-slide='1'] .m-hero-dot::before { background: #a99ee2; }
+#top[data-hero-slide='1'] .m-hero-dot[aria-current='true']::before { background: #5b45f5; }
 #top[data-hero-slide='0'] .auto-toggle--m-hero,
 #top[data-hero-slide='1'] .auto-toggle--m-hero { background: rgba(117, 80, 211, 0.18); }
 #top[data-hero-slide='0'] .auto-toggle--m-hero .auto-toggle-icon,
@@ -1425,7 +1440,7 @@
 #top[data-hero-slide='0'] .auto-toggle--m-hero[aria-pressed='true'] .auto-toggle-icon,
 #top[data-hero-slide='1'] .auto-toggle--m-hero[aria-pressed='true'] .auto-toggle-icon { border-color: transparent transparent transparent #7550d3; }
 
-/* AD-02 사전 신청 열기 전 안내 버튼. 링크가 아니라 누를 수 없다 */
+/* 겨울 배너 사전 신청 열기 전 안내 버튼. 링크가 아니라 누를 수 없다 */
 .m-btn.m-prereg-soon {
   background: #94889f;
   cursor: default;

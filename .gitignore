@@ -12,3 +12,5 @@ public/fonts/Nanum-OFL.txt
 !.env.example
 .DS_Store
 scripts/figma/out/
+public/fonts/Cafe24Ssurround-OFL.txt
+public/fonts/NanumPenScript-OFL.txt

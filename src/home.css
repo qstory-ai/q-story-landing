@@ -360,6 +360,15 @@ body {
   background: #7550d3;
 }
 
+/* 겨울 배너 수정안(3443:12239)의 진행 점 색 */
+#top[data-hero-slide='1'] .hero-dot::before {
+  background: #a99ee2;
+}
+
+#top[data-hero-slide='1'] .hero-dot[aria-current='true']::before {
+  background: #5b45f5;
+}
+
 /* 밝은 바탕에서는 흰 반투명 정지 버튼이 안 보이니 보라 반투명으로 바꾼다. */
 #top[data-hero-slide='0'] .auto-toggle--hero,
 #top[data-hero-slide='1'] .auto-toggle--hero {
