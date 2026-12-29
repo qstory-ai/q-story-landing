@@ -750,6 +750,25 @@ a.research-link:is(:hover, :focus-visible) {
 }
 
 
+/* ---- 겨울 배너(3443:12239) 손글씨 글꼴. 온글잎 글꼴은 파일 수정·재배포가 금지라 서브셋을 만들지 않고 원본 woff2를 그대로 쓴다(resources/fonts/README.md).
+   preload는 하지 않는다. 이 글꼴을 쓰는 요소(편지 봉투 이름, 책 표지 제목)가 그려질 때만 내려받는다. ---- */
+@font-face {
+  font-family: 'Ownglyph PDH';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../resources/fonts/Ownglyph_ParkDaHyun.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Ownglyph ryurue';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../resources/fonts/Ownglyph_ryurue-Rg.woff2') format('woff2');
+}
+
+
 /* ---- 사전 신청 띠 배너: 머리글 맨 위 보라색 줄(시안 3518:12371, 1920 기준 높이 56). ---- */
 :root {
   --winter-strip-h: 56px;

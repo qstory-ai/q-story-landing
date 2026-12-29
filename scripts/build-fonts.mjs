@@ -91,8 +91,6 @@ const textUsing = (family) => {
 for (const [name, family, weight] of [
   ['title-bold', 'QStory Title', 700],
   ['pen-regular', 'QStory Pen', 400],
-  ['pen-pdh', 'Ownglyph PDH', 400],
-  ['pen-ryurue', 'Ownglyph ryurue', 400],
 ]) {
   const used = [...new Set([...textUsing(family)].map(char => char.codePointAt(0)))].filter(point => point > 32).sort((a, b) => a - b);
   if (!used.length) throw new Error(`${family}: 이 글꼴을 쓰는 글자를 찾지 못했다`);
