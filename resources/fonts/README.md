@@ -31,8 +31,18 @@ The second hero slide uses two more OFL fonts. Like the files above, only their
 name records were changed with fontTools: Cafe24 Ssurround Bold became
 **QStory Title** and Nanum Pen Script became **QStory Pen**. Glyphs and metrics
 are unchanged. The app's winter detail page uses the same pair
-(FE `docs/adr/2026-12-28-겨울-상세-글꼴.md`). Figma's Ownglyph handwriting fonts
-are replaced by QStory Pen and Gmarket Sans by QStory Round for the same reason.
+(FE `docs/adr/2026-12-28-겨울-상세-글꼴.md`). Gmarket Sans is replaced by
+QStory Round for the same reason.
+
+Since 2026-12-29 the handwriting follows Figma: the envelope names use Ownglyph
+PDH (온글잎 박다현체) and the book cover title uses Ownglyph ryurue (온글잎 류뚱체).
+QStory Pen stays next in the font stack as a fallback. These are not OFL fonts;
+the files are used as distributed, with no renaming.
+
+| Vendored source | Upstream |
+| --- | --- |
+| `pen-pdh-source.woff2` | Ownglyph_ParkDaHyun.woff2, noonnu jsDelivr distribution (user approved, 2026-12-29) |
+| `pen-ryurue-source.woff2` | FE `src/app/fonts/Ownglyph_ryurue-Rg.subset.woff2` (already a subset) |
 
 | Vendored source | Upstream | Original SHA-256 |
 | --- | --- | --- |
