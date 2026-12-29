@@ -31,17 +31,24 @@ The second hero slide uses two more OFL fonts. Like the files above, only their
 name records were changed with fontTools: Cafe24 Ssurround Bold became
 **QStory Title** and Nanum Pen Script became **QStory Pen**. Glyphs and metrics
 are unchanged. The app's winter detail page uses the same pair
-(FE `docs/adr/2026-12-28-겨울-상세-글꼴.md`). Figma's Ownglyph handwriting fonts
-are replaced by QStory Pen and Gmarket Sans by QStory Round for the same reason.
+(FE `docs/adr/2026-12-28-겨울-상세-글꼴.md`). Gmarket Sans is replaced by
+QStory Round for the same reason.
 
-| Vendored source | Upstream | Original SHA-256 |
+Since 2026-12-29 the handwriting follows Figma: the envelope names use Ownglyph
+PDH (온글잎 박다현체) and the book cover title uses Ownglyph ryurue (온글잎 류류체).
+QStory Pen stays next in the font stack as a fallback.
+
+These two are not OFL. The noonnu license notice forbids modifying, copying,
+redistributing or selling the font files, so the files are kept byte for byte as
+downloaded: no subsetting, no renaming, no conversion. `fonts:build` does not touch
+them. `src/home.css` declares them with `font-display: swap` and Vite serves the
+original files under a hashed name. They are not preloaded. Do not run them through
+`subset-font` or fontTools.
+
+| File | Upstream | SHA-256 |
 | --- | --- | --- |
-| `title-bold-source.woff2` | https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff | `a23ffb04c098fba24e3e96186a9d5e4c3b9ba9b34ab0b3b91bddd9d313c6d39b` |
-| `pen-regular-source.woff2` | https://raw.githubusercontent.com/google/fonts/main/ofl/nanumpenscript/NanumPenScript-Regular.ttf | `6f0d1ab29c7894010dc88831fb7a0a51edb79136e450344183de5b1a8b52bd43` |
-
-Licenses are `Cafe24Ssurround-OFL.txt` and `NanumPenScript-OFL.txt`, served
-from `/fonts/`. `npm run fonts:build` subsets these two only to the characters
-of elements whose CSS rules name the family, so they stay a few KiB.
+| `Ownglyph_ParkDaHyun.woff2` | noonnu jsDelivr distribution (user approved, 2026-12-29) | `7bff40b561f5da1129b247e4e0834cc6cfa31059e8c992d5bd56d8afdfad4544` |
+| `Ownglyph_ryurue-Rg.woff2` | noonnu original (user approved, 2026-12-29) | `7b6071ab97a538b51b499a5e7c7356822856d212d877f70cdf026794efca2403` |
 
 ## Earlier Pretendard design (unused sources retained)
 
